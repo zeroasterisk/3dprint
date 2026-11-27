@@ -1,0 +1,54 @@
+[
+  {
+    "file": "astronaut_knob_standard.stl",
+    "tris": 8867,
+    "size_kb": 1032.2,
+    "dims": [
+      37.8,
+      49.0,
+      18.8
+    ],
+    "title": "Astronaut Lamp Knob (Standard / M)",
+    "category": "Knobs",
+    "color": "#e8edf5"
+  },
+  {
+    "file": "astronaut_knob_snug.stl",
+    "tris": 8868,
+    "size_kb": 1032.5,
+    "dims": [
+      37.8,
+      49.0,
+      18.8
+    ],
+    "title": "Astronaut Lamp Knob (Snug / S)",
+    "category": "Knobs",
+    "color": "#cfd8e6"
+  },
+  {
+    "file": "astronaut_knob_loose.stl",
+    "tris": 8862,
+    "size_kb": 1030.8,
+    "dims": [
+      37.8,
+      49.0,
+      18.8
+    ],
+    "title": "Astronaut Lamp Knob (Loose / L)",
+    "category": "Knobs",
+    "color": "#dce4f0"
+  },
+  {
+    "file": "shaft_fit_test_gauge.stl",
+    "tris": 609,
+    "size_kb": 78.0,
+    "dims": [
+      27.0,
+      11.4,
+      5.7
+    ],
+    "title": "Mini Shaft Fit Test Gauge (S / M / L)",
+    "category": "Fit Gauge",
+    "color": "#4ea1f3"
+  }
+]

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Floating Astronaut Lamp Knob — Interactive 3D STL Visualizer</title>
+  <style>
+    :root { --bg:#0e1117; --surface:#161b24; --surface2:#1e2533; --border:#2a3346; --text:#eaf0fa; --muted:#93a0b8; --accent:#4ea1f3; --gold:#e8b93c; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
+    a { color:var(--accent); text-decoration:none; }
+    header { border-bottom:1px solid var(--border); padding:1.4rem 1.5rem; background:#141924; }
+    .wrap { max-width:1240px; margin:0 auto; }
+    h1 { font-size:1.75rem; font-weight:800; margin:0.4rem 0 0.25rem; }
+    main { padding:1.6rem 1.5rem 3rem; }
+    .layout { display:grid; grid-template-columns:300px 1fr; gap:1.1rem; }
+    @media (max-width:860px) { .layout { grid-template-columns:1fr; } }
+    .panel { background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+    .list { padding:0.5rem; max-height:560px; overflow-y:auto; }
+    .item { display:flex; align-items:center; gap:0.6rem; padding:0.55rem 0.65rem; border-radius:8px; cursor:pointer; border:1px solid transparent; }
+    .item:hover { background:var(--surface2); }
+    .item.active { background:rgba(78,161,243,0.16); border-color:rgba(78,161,243,0.5); }
+    .dot { width:11px; height:11px; border-radius:3px; flex-shrink:0; }
+    .bar { padding:0.75rem 1rem; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; }
+    .btn { padding:0.45rem 0.85rem; border-radius:8px; border:1px solid var(--border); background:var(--surface2); color:var(--text); font-size:0.84rem; font-weight:600; cursor:pointer; }
+    .btn.primary { background:var(--gold); border-color:var(--gold); color:#14120c; }
+    #viewport { width:100%; height:500px; background:radial-gradient(circle at 50% 42%, #1d2536 0%, #0d1016 80%); }
+    .gallery { margin-top:1.4rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1rem; }
+    .shot { background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+    .shot img { width:100%; display:block; aspect-ratio:4/3; object-fit:cover; }
+    .shot figcaption { padding:0.65rem 0.85rem; font-size:0.82rem; color:var(--muted); }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div style="font-size:0.85rem;color:var(--muted);"><a href="../index.html">← All 3D Print Projects</a> / Floating Astronaut Lamp Knob</div>
+      <h1>Floating Astronaut Lamp Knob (6 mm T18 Knurled Shaft)</h1>
+      <p style="color:var(--muted);font-size:0.92rem;">Under-2" zero-G spacewalker rotary switch knob (0% supports, 0 glue) with 3 T18 spline tolerances + ultra-compact ~3-min fit test gauge.</p>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <div class="layout">
+        <aside class="panel"><div class="list" id="list"></div></aside>
+        <section class="panel">
+          <div class="bar">
+            <strong id="title">Loading...</strong>
+            <div style="display:flex;gap:0.4rem;align-items:center;">
+              <span id="dims" style="font-size:0.82rem;color:var(--muted);"></span>
+              <a class="btn" href="PRINT_GUIDE.md">Print Guide</a>
+              <a class="btn primary" id="dl" download>Download STL ↓</a>
+            </div>
+          </div>
+          <div id="viewport"></div>
+        </section>
+      </div>
+
+      <div class="gallery">
+        <figure class="shot">
+          <img src="renders/render_on_lamp_pole.png" alt="Astronaut mounted on black lamp pole" loading="lazy" />
+          <figcaption>Mounted on a Ø38 mm black lamp pole — tumbles in zero-G as you turn the switch.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="renders/render_front_3quarter.png" alt="Astronaut knob and mini fit gauge" loading="lazy" />
+          <figcaption>Under-2" Floating Astronaut Knob alongside the ultra-compact S/M/L fit test gauge.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="renders/render_back_socket.png" alt="Back flat bed and T18 knurled socket" loading="lazy" />
+          <figcaption>Flat Z=0 print base with 18-spline T18 knurled bore and 45° lead-in chamfer.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { STLLoader } from "three/addons/loaders/STLLoader.js";
+
+    const vp = document.getElementById("viewport");
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, vp.clientWidth / vp.clientHeight, 0.5, 2000);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(vp.clientWidth, vp.clientHeight);
+    vp.appendChild(renderer.domElement);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 1.4;
+    scene.add(new THREE.HemisphereLight(0xf2f6ff, 0x2c3448, 0.95));
+    const kl = new THREE.DirectionalLight(0xfff8eb, 1.5); kl.position.set(100, 180, 140); scene.add(kl);
+    scene.add(new THREE.GridHelper(120, 24, 0x3b4963, 0x222a3a));
+
+    const loader = new STLLoader();
+    let mesh = null;
+    function load(m) {
+      document.getElementById("title").textContent = m.title;
+      document.getElementById("dims").textContent = `${m.dims[0]}×${m.dims[1]}×${m.dims[2]} mm · ${m.tris.toLocaleString()} tris`;
+      document.getElementById("dl").href = `stl/${encodeURIComponent(m.file)}`;
+      loader.load(`stl/${encodeURIComponent(m.file)}`, (g) => {
+        if (mesh) { scene.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); }
+        g.rotateX(-Math.PI / 2); g.computeBoundingBox();
+        const c = new THREE.Vector3(); g.boundingBox.getCenter(c);
+        g.translate(-c.x, -g.boundingBox.min.y, -c.z); g.computeVertexNormals(); g.computeBoundingSphere();
+        mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: m.color, roughness: 0.38, metalness: 0.08 }));
+        scene.add(mesh);
+        const d = Math.max(24, g.boundingSphere.radius * 2.6);
+        camera.position.set(d * 0.75, d * 0.7, d * 0.95);
+        controls.target.set(0, g.boundingSphere.radius * 0.25, 0);
+        controls.update();
+      });
+    }
+    (function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+    const models = await fetch("models.json").then(r => r.json());
+    const list = document.getElementById("list");
+    let active = models[0].file;
+    function render() {
+      list.innerHTML = "";
+      for (const m of models) {
+        const d = document.createElement("div");
+        d.className = "item" + (m.file === active ? " active" : "");
+        d.innerHTML = `<span class="dot" style="background:${m.color}"></span><div><div style="font-size:0.85rem;font-weight:650;">${m.title}</div><div style="font-size:0.73rem;color:var(--muted);">${m.category} · ${m.size_kb} KB</div></div>`;
+        d.onclick = () => { active = m.file; render(); load(m); };
+        list.appendChild(d);
+      }
+    }
+    render(); load(models[0]);
+  </script>
+</body>
+</html>
