@@ -34,8 +34,8 @@
   <header>
     <div class="wrap">
       <div style="font-size:0.85rem;color:var(--muted);"><a href="../index.html">← All 3D Print Projects</a> / Wandering Towers</div>
-      <h1>Wandering Towers — 3D Tiles &amp; Wizards</h1>
-      <p style="color:var(--muted);font-size:0.92rem;">4 interlocking octagonal Voronoi cobblestone tiles, 4 distinct Wizard figurines, and Raven insert tokens.</p>
+      <h1>Wandering Towers — 3D Towers, Tiles &amp; Wizards</h1>
+      <p style="color:var(--muted);font-size:0.92rem;">Stackable hexagonal towers &amp; Ravenskeep (<a href="https://makerworld.com/en/models/1079687-wandering-towers-upgrade#profileId-1071238" target="_blank" rel="noopener">MakerWorld source ↗</a>), 4 interlocking octagonal Voronoi cobblestone tiles, 4 distinct Wizard figurines, and Raven insert tokens.</p>
     </div>
   </header>
   <main>
@@ -98,7 +98,15 @@
     let active = models[0].file;
     function render() {
       list.innerHTML = "";
+      let lastCat = null;
       for (const m of models) {
+        if (m.category !== lastCat) {
+          lastCat = m.category;
+          const h = document.createElement("div");
+          h.style.cssText = "font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);padding:0.55rem 0.65rem 0.25rem;";
+          h.textContent = m.category;
+          list.appendChild(h);
+        }
         const d = document.createElement("div");
         d.className = "item" + (m.file === active ? " active" : "");
         d.innerHTML = `<span class="dot" style="background:${m.color}"></span><div><div style="font-size:0.85rem;font-weight:650;">${m.title}</div><div style="font-size:0.73rem;color:var(--muted);">${m.category} · ${m.size_kb} KB</div></div>`;
@@ -106,6 +114,11 @@
         list.appendChild(d);
       }
     }
+    window.addEventListener("resize", () => {
+      camera.aspect = vp.clientWidth / vp.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(vp.clientWidth, vp.clientHeight);
+    });
     render(); load(models[0]);
   </script>
 </body>

@@ -1,29 +1,55 @@
 [
   {
-    "file": "Raven_Insert_Token.stl",
-    "tris": 1180,
-    "size_kb": 57.7,
+    "file": "Tower_Ravenskeep.stl",
+    "tris": 63046,
+    "size_kb": 3078.5,
     "dims": [
-      27.4,
-      25.4,
-      0.5
+      67.9,
+      61.2,
+      60.1
     ],
-    "title": "Raven Insert Token",
-    "category": "Tokens",
+    "title": "Ravenskeep (1x)",
+    "category": "Towers",
     "color": "#2c2f36"
   },
   {
-    "file": "Raven_Inserts_4x_Set.stl",
-    "tris": 4720,
-    "size_kb": 230.6,
+    "file": "Tower_Raven.stl",
+    "tris": 48096,
+    "size_kb": 2348.5,
     "dims": [
-      61.4,
-      55.4,
-      0.5
+      65.0,
+      65.0,
+      40.7
     ],
-    "title": "Raven Inserts 4x Set",
-    "category": "Tokens",
-    "color": "#2c2f36"
+    "title": "Raven Tower (5x)",
+    "category": "Towers",
+    "color": "#b89f7d"
+  },
+  {
+    "file": "Tower_Plain.stl",
+    "tris": 48040,
+    "size_kb": 2345.8,
+    "dims": [
+      65.0,
+      65.0,
+      40.7
+    ],
+    "title": "Plain Tower (4x)",
+    "category": "Towers",
+    "color": "#b89f7d"
+  },
+  {
+    "file": "Tower_Hex_Cap.stl",
+    "tris": 272,
+    "size_kb": 13.4,
+    "dims": [
+      55.3,
+      48.5,
+      16.0
+    ],
+    "title": "Tower Hex Cap",
+    "category": "Towers",
+    "color": "#8b95a5"
   },
   {
     "file": "Tile_1_Ravenskeep_Coast.stl",
@@ -141,5 +167,31 @@
     "title": "Wizards Full Set 24x",
     "category": "Wizards",
     "color": "#5a4fcf"
+  },
+  {
+    "file": "Raven_Insert_Token.stl",
+    "tris": 1180,
+    "size_kb": 57.7,
+    "dims": [
+      27.4,
+      25.4,
+      0.5
+    ],
+    "title": "Raven Insert Token",
+    "category": "Tokens",
+    "color": "#2c2f36"
+  },
+  {
+    "file": "Raven_Inserts_4x_Set.stl",
+    "tris": 4720,
+    "size_kb": 230.6,
+    "dims": [
+      61.4,
+      55.4,
+      0.5
+    ],
+    "title": "Raven Inserts 4x Set",
+    "category": "Tokens",
+    "color": "#2c2f36"
   }
 ]
