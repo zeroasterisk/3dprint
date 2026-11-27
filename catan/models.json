@@ -1,0 +1,866 @@
+[
+  {
+    "file": "CK_Barbarian_Ship.stl",
+    "tris": 876,
+    "size_kb": 42.9,
+    "dims": [
+      19.2,
+      15.0,
+      24.2
+    ],
+    "title": "Barbarian Longship",
+    "category": "Shared Figures",
+    "qty": 1,
+    "color": "#2a2c32",
+    "filament": "Black / Charcoal",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Support-free Viking dragon-prow longship with lofted billowing sail & 6 gunwale shields."
+  },
+  {
+    "file": "CK_Barbarian_Track.stl",
+    "tris": 6006,
+    "size_kb": 293.3,
+    "dims": [
+      188.0,
+      55.9,
+      9.3
+    ],
+    "title": "8-Space Barbarian Track",
+    "category": "Sea Frame & Track",
+    "qty": 1,
+    "color": "#1f6fb2",
+    "filament": "Ocean Blue",
+    "layer_height": "0.20mm",
+    "m600": null,
+    "desc": "Official 7-move (8-space) clip-on sea track with START, chevrons & RAID! crossed-axes bay."
+  },
+  {
+    "file": "CK_City_Wall.stl",
+    "tris": 272,
+    "size_kb": 13.4,
+    "dims": [
+      18.2,
+      18.2,
+      5.5
+    ],
+    "title": "City Wall",
+    "category": "Player Pieces",
+    "qty": 12,
+    "color": "#c82620",
+    "filament": "4 Player Colors",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Concentric 18.2 mm crenelated octagonal bastion (uniform 2.0 mm wall, 14.2 mm socket)."
+  },
+  {
+    "file": "CK_Defender_VP.stl",
+    "tris": 964,
+    "size_kb": 47.2,
+    "dims": [
+      24.0,
+      24.0,
+      3.5
+    ],
+    "title": "Defender of Catan (1 VP)",
+    "category": "Board Tokens",
+    "qty": 6,
+    "color": "#d9ae38",
+    "filament": "Charcoal + Gold",
+    "layer_height": "0.16mm",
+    "m600": "2.90mm (L20)",
+    "desc": "Heater-shield 1 VP medallion designed for single-pause M600 contrast swap."
+  },
+  {
+    "file": "CK_Improvement_Board.stl",
+    "tris": 13858,
+    "size_kb": 676.7,
+    "dims": [
+      184.0,
+      94.0,
+      8.8
+    ],
+    "title": "City Improvement Dashboard",
+    "category": "Player Dashboards",
+    "qty": 4,
+    "color": "#30343c",
+    "filament": "Charcoal + White",
+    "layer_height": "0.20mm",
+    "m600": "8.00mm (L41)",
+    "desc": "Rigid 184\u00d794 mm tracker with 1-2..1-6 die cues, Lv3 abilities, M/M+ crowns & Reserve Silos."
+  },
+  {
+    "file": "CK_Knight_Active_Ring.stl",
+    "tris": 322,
+    "size_kb": 15.8,
+    "dims": [
+      16.3,
+      16.3,
+      5.0
+    ],
+    "title": "Active Knight Collar",
+    "category": "Knights & Collars",
+    "qty": 24,
+    "color": "#e0ae2e",
+    "filament": "Silk Gold",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Exclusively Silk Gold crenelated pedestal lifting Active Knights +2.5 mm for instant contrast."
+  },
+  {
+    "file": "CK_Knight_Lv1.stl",
+    "tris": 460,
+    "size_kb": 22.5,
+    "dims": [
+      12.0,
+      12.0,
+      21.0
+    ],
+    "title": "Knight Lv1 (Basic)",
+    "category": "Knights & Collars",
+    "qty": 8,
+    "color": "#eceae2",
+    "filament": "4 Player Colors",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "21 mm foot-soldier domed helm with pointed V-bottom shield (I)."
+  },
+  {
+    "file": "CK_Knight_Lv2.stl",
+    "tris": 734,
+    "size_kb": 35.9,
+    "dims": [
+      12.4,
+      12.0,
+      25.4
+    ],
+    "title": "Knight Lv2 (Strong)",
+    "category": "Knights & Collars",
+    "qty": 8,
+    "color": "#eceae2",
+    "filament": "4 Player Colors",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "25.4 mm knight with flared pauldrons, mohawk crest & shield (II)."
+  },
+  {
+    "file": "CK_Knight_Lv3.stl",
+    "tris": 824,
+    "size_kb": 40.3,
+    "dims": [
+      13.2,
+      12.2,
+      29.0
+    ],
+    "title": "Knight Lv3 (Mighty)",
+    "category": "Knights & Collars",
+    "qty": 8,
+    "color": "#eceae2",
+    "filament": "4 Player Colors",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "29 mm royal knight with 3-point crown, tall plume, cape & greatshield (III)."
+  },
+  {
+    "file": "CK_Merchant.stl",
+    "tris": 614,
+    "size_kb": 30.1,
+    "dims": [
+      13.0,
+      13.0,
+      22.0
+    ],
+    "title": "Merchant",
+    "category": "Shared Figures",
+    "qty": 1,
+    "color": "#7c2aa0",
+    "filament": "Purple",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Hooded merchant pawn with flared coin-pouch satchel (flat base for coplanar tokens)."
+  },
+  {
+    "file": "CK_Metropolis_Politics.stl",
+    "tris": 722,
+    "size_kb": 35.3,
+    "dims": [
+      13.0,
+      13.2,
+      20.0
+    ],
+    "title": "Politics Metropolis",
+    "category": "Shared Figures",
+    "qty": 1,
+    "color": "#2462c8",
+    "filament": "Royal Blue",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Stepped civic rotunda + colonnade + senate spire with inverted City socket."
+  },
+  {
+    "file": "CK_Metropolis_Science.stl",
+    "tris": 884,
+    "size_kb": 43.2,
+    "dims": [
+      13.0,
+      13.0,
+      18.5
+    ],
+    "title": "Science Metropolis",
+    "category": "Shared Figures",
+    "qty": 1,
+    "color": "#2a9e48",
+    "filament": "Emerald Green",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Celestial observatory dome + scholar turret with inverted City socket."
+  },
+  {
+    "file": "CK_Metropolis_Trade.stl",
+    "tris": 834,
+    "size_kb": 40.8,
+    "dims": [
+      13.0,
+      13.0,
+      18.5
+    ],
+    "title": "Trade Metropolis",
+    "category": "Shared Figures",
+    "qty": 1,
+    "color": "#e8bd28",
+    "filament": "Yellow / Gold",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Fluted market dome + 4 corner minarets with inverted 45\u00b0 support-free City socket."
+  },
+  {
+    "file": "CK_Tracker_Peg.stl",
+    "tris": 228,
+    "size_kb": 11.2,
+    "dims": [
+      10.2,
+      10.2,
+      11.5
+    ],
+    "title": "Upgrade Tracker Peg",
+    "category": "Player Dashboards",
+    "qty": 12,
+    "color": "#e8bd28",
+    "filament": "Yellow / Blue / Green",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Octagonal stem + faceted grip knob clearing Metropolis crown rings without hiding badges."
+  },
+  {
+    "file": "Harbor_3to1.stl",
+    "tris": 920,
+    "size_kb": 45.0,
+    "dims": [
+      25.4,
+      17.4,
+      4.0
+    ],
+    "title": "Harbor 3:1 (Any)",
+    "category": "Board Tokens",
+    "qty": 4,
+    "color": "#e8e0cc",
+    "filament": "Cream + Ocean Blue",
+    "layer_height": "0.16mm",
+    "m600": "3.40mm (L23)",
+    "desc": "Swappable trapezoidal ocean dock (Harbor 3:1 (Any)) with coplanar raised frame, reading upright from outside."
+  },
+  {
+    "file": "Harbor_Brick.stl",
+    "tris": 2108,
+    "size_kb": 103.0,
+    "dims": [
+      25.4,
+      17.4,
+      4.0
+    ],
+    "title": "Harbor 2:1 Brick",
+    "category": "Board Tokens",
+    "qty": 1,
+    "color": "#e8e0cc",
+    "filament": "Cream + Ocean Blue",
+    "layer_height": "0.16mm",
+    "m600": "3.40mm (L23)",
+    "desc": "Swappable trapezoidal ocean dock (Harbor 2:1 Brick) with coplanar raised frame, reading upright from outside."
+  },
+  {
+    "file": "Harbor_Ore.stl",
+    "tris": 1520,
+    "size_kb": 74.3,
+    "dims": [
+      25.4,
+      17.4,
+      4.0
+    ],
+    "title": "Harbor 2:1 Ore",
+    "category": "Board Tokens",
+    "qty": 1,
+    "color": "#e8e0cc",
+    "filament": "Cream + Ocean Blue",
+    "layer_height": "0.16mm",
+    "m600": "3.40mm (L23)",
+    "desc": "Swappable trapezoidal ocean dock (Harbor 2:1 Ore) with coplanar raised frame, reading upright from outside."
+  },
+  {
+    "file": "Harbor_Wheat.stl",
+    "tris": 840,
+    "size_kb": 41.1,
+    "dims": [
+      25.4,
+      17.4,
+      4.0
+    ],
+    "title": "Harbor 2:1 Wheat",
+    "category": "Board Tokens",
+    "qty": 1,
+    "color": "#e8e0cc",
+    "filament": "Cream + Ocean Blue",
+    "layer_height": "0.16mm",
+    "m600": "3.40mm (L23)",
+    "desc": "Swappable trapezoidal ocean dock (Harbor 2:1 Wheat) with coplanar raised frame, reading upright from outside."
+  },
+  {
+    "file": "Harbor_Wood.stl",
+    "tris": 1940,
+    "size_kb": 94.8,
+    "dims": [
+      25.4,
+      17.4,
+      4.0
+    ],
+    "title": "Harbor 2:1 Wood",
+    "category": "Board Tokens",
+    "qty": 1,
+    "color": "#e8e0cc",
+    "filament": "Cream + Ocean Blue",
+    "layer_height": "0.16mm",
+    "m600": "3.40mm (L23)",
+    "desc": "Swappable trapezoidal ocean dock (Harbor 2:1 Wood) with coplanar raised frame, reading upright from outside."
+  },
+  {
+    "file": "Harbor_Wool.stl",
+    "tris": 1556,
+    "size_kb": 76.1,
+    "dims": [
+      25.4,
+      17.4,
+      4.0
+    ],
+    "title": "Harbor 2:1 Wool",
+    "category": "Board Tokens",
+    "qty": 1,
+    "color": "#e8e0cc",
+    "filament": "Cream + Ocean Blue",
+    "layer_height": "0.16mm",
+    "m600": "3.40mm (L23)",
+    "desc": "Swappable trapezoidal ocean dock (Harbor 2:1 Wool) with coplanar raised frame, reading upright from outside."
+  },
+  {
+    "file": "Hex_Desert.stl",
+    "tris": 1064,
+    "size_kb": 52.0,
+    "dims": [
+      79.5,
+      91.8,
+      21.2
+    ],
+    "title": "Desert Hex (Robber Arena)",
+    "category": "Terrain Biomes",
+    "qty": 1,
+    "color": "#d2b880",
+    "filament": "Sand / Tan",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Flowing S-curved sand dunes, sunken oasis ring, obelisk & flat Robber arena."
+  },
+  {
+    "file": "Hex_Fields.stl",
+    "tris": 1866,
+    "size_kb": 91.2,
+    "dims": [
+      79.5,
+      91.8,
+      16.4
+    ],
+    "title": "Fields Hex (Wheat)",
+    "category": "Terrain Biomes",
+    "qty": 4,
+    "color": "#dca828",
+    "filament": "Golden Yellow",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Sweeping curved wheat furrows, 45\u00b0 gabled barn, grain silo & haystacks."
+  },
+  {
+    "file": "Hex_Forest.stl",
+    "tris": 3474,
+    "size_kb": 169.7,
+    "dims": [
+      79.5,
+      91.8,
+      20.4
+    ],
+    "title": "Forest Hex (Wood)",
+    "category": "Terrain Biomes",
+    "qty": 4,
+    "color": "#256d3b",
+    "filament": "Dark Green",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "12 support-free <=45\u00b0 tiered conifers, mossy boulders & woodcutter stump."
+  },
+  {
+    "file": "Hex_Gold_River.stl",
+    "tris": 1154,
+    "size_kb": 56.4,
+    "dims": [
+      79.5,
+      91.8,
+      16.0
+    ],
+    "title": "Seafarers Gold River Hex",
+    "category": "Seafarers & Bonus",
+    "qty": 0,
+    "color": "#d4a63a",
+    "filament": "Gold / Tan",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Meandering carved riverbed flanked by faceted canyon cliffs & gold crystal outcrops."
+  },
+  {
+    "file": "Hex_Hills.stl",
+    "tris": 1200,
+    "size_kb": 58.7,
+    "dims": [
+      79.5,
+      91.8,
+      17.4
+    ],
+    "title": "Hills Hex (Brick)",
+    "category": "Terrain Biomes",
+    "qty": 3,
+    "color": "#b5482e",
+    "filament": "Terracotta",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Asymmetric terraced clay mesas, stacked brick pallets & 45\u00b0 corbeled kiln."
+  },
+  {
+    "file": "Hex_Mountains.stl",
+    "tris": 956,
+    "size_kb": 46.8,
+    "dims": [
+      79.5,
+      91.8,
+      22.2
+    ],
+    "title": "Mountains Hex (Ore)",
+    "category": "Terrain Biomes",
+    "qty": 3,
+    "color": "#646972",
+    "filament": "Slate Gray",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Ridge-connected alpine peaks with 45\u00b0 timber-framed mine portal."
+  },
+  {
+    "file": "Hex_Ocean.stl",
+    "tris": 856,
+    "size_kb": 41.9,
+    "dims": [
+      79.5,
+      91.8,
+      8.4
+    ],
+    "title": "Seafarers Ocean Hex",
+    "category": "Seafarers & Bonus",
+    "qty": 0,
+    "color": "#1f6fb2",
+    "filament": "Ocean Blue",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Sculpted sinusoidal ocean wave hex matching the 79.5 mm hex standard."
+  },
+  {
+    "file": "Hex_Pasture.stl",
+    "tris": 2768,
+    "size_kb": 135.2,
+    "dims": [
+      79.5,
+      91.8,
+      13.3
+    ],
+    "title": "Pasture Hex (Wool)",
+    "category": "Terrain Biomes",
+    "qty": 4,
+    "color": "#72a83c",
+    "filament": "Lime Green",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Rolling terraced hills, cobbled dry-stone walls & 4 solid-base grazing sheep."
+  },
+  {
+    "file": "Piece_City.stl",
+    "tris": 498,
+    "size_kb": 24.4,
+    "dims": [
+      13.6,
+      13.6,
+      17.8
+    ],
+    "title": "City Keep",
+    "category": "Player Pieces",
+    "qty": 16,
+    "color": "#c82620",
+    "filament": "4 Player Colors",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Stepped Gothic keep on 13.6 mm octagonal plinth with upward Metropolis turret post."
+  },
+  {
+    "file": "Piece_Road.stl",
+    "tris": 108,
+    "size_kb": 5.4,
+    "dims": [
+      22.0,
+      5.2,
+      4.2
+    ],
+    "title": "Road",
+    "category": "Player Pieces",
+    "qty": 60,
+    "color": "#c82620",
+    "filament": "4 Player Colors",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "22 mm cobblestone road bar seating cleanly in 6.0 mm hex & coastal troughs."
+  },
+  {
+    "file": "Piece_Robber.stl",
+    "tris": 476,
+    "size_kb": 23.3,
+    "dims": [
+      14.0,
+      14.0,
+      25.0
+    ],
+    "title": "Robber",
+    "category": "Shared Figures",
+    "qty": 1,
+    "color": "#353840",
+    "filament": "Dark Charcoal",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Menacing cloaked bandit pawn with flat \u00d814 mm base."
+  },
+  {
+    "file": "Piece_Settlement.stl",
+    "tris": 64,
+    "size_kb": 3.2,
+    "dims": [
+      11.5,
+      9.5,
+      12.0
+    ],
+    "title": "Settlement",
+    "category": "Player Pieces",
+    "qty": 20,
+    "color": "#c82620",
+    "filament": "4 Player Colors",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Stylized medieval cottage with 45\u00b0 gabled roof & chimney."
+  },
+  {
+    "file": "Sea_Border_A.stl",
+    "tris": 1202,
+    "size_kb": 58.8,
+    "dims": [
+      89.9,
+      228.5,
+      9.1
+    ],
+    "title": "Sea Border A (2-Harbor)",
+    "category": "Sea Frame & Track",
+    "qty": 3,
+    "color": "#1f6fb2",
+    "filament": "Ocean Blue",
+    "layer_height": "0.20mm",
+    "m600": null,
+    "desc": "Serrated 5-edge coastal frame with 2 recessed harbor bays & convex-peak dovetails."
+  },
+  {
+    "file": "Sea_Border_B.stl",
+    "tris": 1092,
+    "size_kb": 53.4,
+    "dims": [
+      89.9,
+      228.5,
+      9.1
+    ],
+    "title": "Sea Border B (1-Harbor + Dock)",
+    "category": "Sea Frame & Track",
+    "qty": 3,
+    "color": "#1f6fb2",
+    "filament": "Ocean Blue",
+    "layer_height": "0.20mm",
+    "m600": null,
+    "desc": "Serrated 5-edge coastal frame with 1 harbor bay & exterior Barbarian Track dock."
+  },
+  {
+    "file": "Sea_Border_Dock_Plug.stl",
+    "tris": 42,
+    "size_kb": 2.1,
+    "dims": [
+      16.0,
+      11.9,
+      8.5
+    ],
+    "title": "Sea Border Dock Plug",
+    "category": "Sea Frame & Track",
+    "qty": 2,
+    "color": "#1f6fb2",
+    "filament": "Ocean Blue",
+    "layer_height": "0.20mm",
+    "m600": null,
+    "desc": "Flush dovetail cap for closing the 2 unused exterior Barbarian Track docks."
+  },
+  {
+    "file": "Sea_Border_Straight_1x.stl",
+    "tris": 298,
+    "size_kb": 14.6,
+    "dims": [
+      89.9,
+      60.7,
+      8.5
+    ],
+    "title": "Seafarers Straight Border (1x)",
+    "category": "Seafarers & Bonus",
+    "qty": 0,
+    "color": "#1f6fb2",
+    "filament": "Ocean Blue",
+    "layer_height": "0.20mm",
+    "m600": null,
+    "desc": "80 mm pitch straight sea extension with matching convex-peak perpendicular dovetails."
+  },
+  {
+    "file": "Test_RollingMagnet_12x5x3_Base.stl",
+    "tris": 292,
+    "size_kb": 14.3,
+    "dims": [
+      79.5,
+      91.8,
+      10.6
+    ],
+    "title": "Rolling-Magnet Base (12\u00d75\u00d73)",
+    "category": "Seafarers & Bonus",
+    "qty": 0,
+    "color": "#b86b38",
+    "filament": "Any PLA",
+    "layer_height": "0.20mm",
+    "m600": null,
+    "desc": "Optional test base: \u00d87.0 mm teardrop tunnels let 12\u00d75\u00d73 mm bar magnets roll 180\u00b0 to auto-align."
+  },
+  {
+    "file": "Test_RollingMagnet_12x5x3_Cap.stl",
+    "tris": 358,
+    "size_kb": 17.6,
+    "dims": [
+      76.8,
+      88.5,
+      1.1
+    ],
+    "title": "Rolling-Magnet Snap Cap",
+    "category": "Seafarers & Bonus",
+    "qty": 0,
+    "color": "#b86b38",
+    "filament": "Any PLA",
+    "layer_height": "0.20mm",
+    "m600": null,
+    "desc": "Snap-in bottom retention ring with 6 gentle press-fit friction nubs."
+  },
+  {
+    "file": "Token_Num_10.stl",
+    "tris": 1336,
+    "size_kb": 65.3,
+    "dims": [
+      26.0,
+      26.0,
+      2.8
+    ],
+    "title": "Number Token 10",
+    "category": "Board Tokens",
+    "qty": 2,
+    "color": "#e8e0cc",
+    "filament": "Cream + Black",
+    "layer_height": "0.16mm",
+    "m600": "2.20mm (L15)",
+    "desc": "\u00d826 mm coplanar-rim number token (10) with probability pips \u2014 Robber/Merchant stand 100% flat."
+  },
+  {
+    "file": "Token_Num_11.stl",
+    "tris": 884,
+    "size_kb": 43.2,
+    "dims": [
+      26.0,
+      26.0,
+      2.8
+    ],
+    "title": "Number Token 11",
+    "category": "Board Tokens",
+    "qty": 2,
+    "color": "#e8e0cc",
+    "filament": "Cream + Black",
+    "layer_height": "0.16mm",
+    "m600": "2.20mm (L15)",
+    "desc": "\u00d826 mm coplanar-rim number token (11) with probability pips \u2014 Robber/Merchant stand 100% flat."
+  },
+  {
+    "file": "Token_Num_12.stl",
+    "tris": 1152,
+    "size_kb": 56.3,
+    "dims": [
+      26.0,
+      26.0,
+      2.8
+    ],
+    "title": "Number Token 12",
+    "category": "Board Tokens",
+    "qty": 1,
+    "color": "#e8e0cc",
+    "filament": "Cream + Black",
+    "layer_height": "0.16mm",
+    "m600": "2.20mm (L15)",
+    "desc": "\u00d826 mm coplanar-rim number token (12) with probability pips \u2014 Robber/Merchant stand 100% flat."
+  },
+  {
+    "file": "Token_Num_2.stl",
+    "tris": 1060,
+    "size_kb": 51.8,
+    "dims": [
+      26.0,
+      26.0,
+      2.8
+    ],
+    "title": "Number Token 2",
+    "category": "Board Tokens",
+    "qty": 1,
+    "color": "#e8e0cc",
+    "filament": "Cream + Black",
+    "layer_height": "0.16mm",
+    "m600": "2.20mm (L15)",
+    "desc": "\u00d826 mm coplanar-rim number token (2) with probability pips \u2014 Robber/Merchant stand 100% flat."
+  },
+  {
+    "file": "Token_Num_3.stl",
+    "tris": 1312,
+    "size_kb": 64.1,
+    "dims": [
+      26.0,
+      26.0,
+      2.8
+    ],
+    "title": "Number Token 3",
+    "category": "Board Tokens",
+    "qty": 2,
+    "color": "#e8e0cc",
+    "filament": "Cream + Black",
+    "layer_height": "0.16mm",
+    "m600": "2.20mm (L15)",
+    "desc": "\u00d826 mm coplanar-rim number token (3) with probability pips \u2014 Robber/Merchant stand 100% flat."
+  },
+  {
+    "file": "Token_Num_4.stl",
+    "tris": 824,
+    "size_kb": 40.3,
+    "dims": [
+      26.0,
+      26.0,
+      2.8
+    ],
+    "title": "Number Token 4",
+    "category": "Board Tokens",
+    "qty": 2,
+    "color": "#e8e0cc",
+    "filament": "Cream + Black",
+    "layer_height": "0.16mm",
+    "m600": "2.20mm (L15)",
+    "desc": "\u00d826 mm coplanar-rim number token (4) with probability pips \u2014 Robber/Merchant stand 100% flat."
+  },
+  {
+    "file": "Token_Num_5.stl",
+    "tris": 1204,
+    "size_kb": 58.9,
+    "dims": [
+      26.0,
+      26.0,
+      2.8
+    ],
+    "title": "Number Token 5",
+    "category": "Board Tokens",
+    "qty": 2,
+    "color": "#e8e0cc",
+    "filament": "Cream + Black",
+    "layer_height": "0.16mm",
+    "m600": "2.20mm (L15)",
+    "desc": "\u00d826 mm coplanar-rim number token (5) with probability pips \u2014 Robber/Merchant stand 100% flat."
+  },
+  {
+    "file": "Token_Num_6.stl",
+    "tris": 1456,
+    "size_kb": 71.2,
+    "dims": [
+      26.0,
+      26.0,
+      2.8
+    ],
+    "title": "Number Token 6",
+    "category": "Board Tokens",
+    "qty": 2,
+    "color": "#c82620",
+    "filament": "Cream + Red",
+    "layer_height": "0.16mm",
+    "m600": "2.20mm (L15)",
+    "desc": "\u00d826 mm coplanar-rim number token (6) with probability pips \u2014 Robber/Merchant stand 100% flat."
+  },
+  {
+    "file": "Token_Num_8.stl",
+    "tris": 1660,
+    "size_kb": 81.1,
+    "dims": [
+      26.0,
+      26.0,
+      2.8
+    ],
+    "title": "Number Token 8",
+    "category": "Board Tokens",
+    "qty": 2,
+    "color": "#c82620",
+    "filament": "Cream + Red",
+    "layer_height": "0.16mm",
+    "m600": "2.20mm (L15)",
+    "desc": "\u00d826 mm coplanar-rim number token (8) with probability pips \u2014 Robber/Merchant stand 100% flat."
+  },
+  {
+    "file": "Token_Num_9.stl",
+    "tris": 1388,
+    "size_kb": 67.9,
+    "dims": [
+      26.0,
+      26.0,
+      2.8
+    ],
+    "title": "Number Token 9",
+    "category": "Board Tokens",
+    "qty": 2,
+    "color": "#e8e0cc",
+    "filament": "Cream + Black",
+    "layer_height": "0.16mm",
+    "m600": "2.20mm (L15)",
+    "desc": "\u00d826 mm coplanar-rim number token (9) with probability pips \u2014 Robber/Merchant stand 100% flat."
+  }
+]

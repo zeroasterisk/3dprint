@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catan: Cities &amp; Knights — Interactive 3D STL Visualizer</title>
+  <style>
+    :root {
+      --bg: #0e1117;
+      --surface: #161b24;
+      --surface2: #1e2533;
+      --border: #2a3346;
+      --text: #eaf0fa;
+      --muted: #93a0b8;
+      --accent: #e8b93c;
+      --blue: #4ea1f3;
+      --green: #45c486;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #171d29 0%, #0e1117 100%);
+      padding: 1.6rem 1.5rem 2rem;
+    }
+    .wrap { max-width: 1320px; margin: 0 auto; }
+    .crumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.9rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.8rem; align-items: center; }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+    h1 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.6rem; }
+    .hero-desc { color: var(--muted); font-size: 0.98rem; margin-bottom: 1rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.1rem; }
+    .pill {
+      font-size: 0.76rem; font-weight: 650; padding: 0.24rem 0.62rem; border-radius: 999px;
+      background: var(--surface2); border: 1px solid var(--border); color: #cdd8ec;
+    }
+    .pill.gold { color: var(--accent); border-color: rgba(232,185,60,0.38); background: rgba(232,185,60,0.1); }
+    .pill.green { color: var(--green); border-color: rgba(69,196,134,0.38); background: rgba(69,196,134,0.08); }
+    .hero-img {
+      border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45); cursor: pointer;
+    }
+    .hero-img img { width: 100%; display: block; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.5rem 0.95rem; border-radius: 9px; font-size: 0.86rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface2); color: var(--text); cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--blue); }
+    .btn.primary { background: var(--accent); color: #14120c; border-color: var(--accent); }
+    .btn.active { border-color: var(--accent); background: rgba(232,185,60,0.16); color: var(--accent); }
+
+    main { padding: 2rem 1.5rem 4rem; }
+    .section-hdr { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1rem; }
+    .section-hdr h2 { font-size: 1.35rem; font-weight: 750; }
+    .section-hdr span { color: var(--muted); font-size: 0.88rem; }
+
+    /* Interactive 3D Workspace */
+    .viewer-layout {
+      display: grid; grid-template-columns: 340px 1fr; gap: 1.2rem;
+      margin-bottom: 2.8rem;
+    }
+    @media (max-width: 960px) { .viewer-layout { grid-template-columns: 1fr; } }
+    .sidebar {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      display: flex; flex-direction: column; max-height: 640px; overflow: hidden;
+    }
+    .search-box { padding: 0.8rem; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.55rem; }
+    .search-box input {
+      width: 100%; padding: 0.52rem 0.75rem; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.88rem;
+    }
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 0.32rem; }
+    .cat-btn {
+      font-size: 0.72rem; font-weight: 600; padding: 0.22rem 0.52rem; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--surface2); color: var(--muted); cursor: pointer;
+    }
+    .cat-btn.active { background: var(--accent); color: #14120c; border-color: var(--accent); }
+    .model-list { overflow-y: auto; flex: 1; padding: 0.45rem; }
+    .model-item {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.55rem 0.65rem; border-radius: 9px; cursor: pointer;
+      border: 1px solid transparent; transition: background 0.12s;
+    }
+    .model-item:hover { background: var(--surface2); }
+    .model-item.active { background: rgba(232,185,60,0.12); border-color: rgba(232,185,60,0.45); }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.22); }
+    .m-info { flex: 1; min-width: 0; }
+    .m-title { font-size: 0.86rem; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .m-sub { font-size: 0.74rem; color: var(--muted); }
+    .m-qty {
+      font-size: 0.72rem; font-weight: 700; padding: 0.12rem 0.42rem; border-radius: 5px;
+      background: var(--bg); color: var(--muted); border: 1px solid var(--border);
+    }
+
+    .stage-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .stage-bar {
+      padding: 0.75rem 1rem; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem;
+    }
+    .stage-title { font-size: 1.05rem; font-weight: 750; }
+    .stage-controls { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    #viewport {
+      width: 100%; height: 470px; position: relative;
+      background: radial-gradient(circle at 50% 42%, #1d2536 0%, #0d1016 80%);
+    }
+    #loading-badge {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      background: rgba(14,17,23,0.88); border: 1px solid var(--border);
+      padding: 0.5rem 1rem; border-radius: 9px; font-size: 0.85rem; color: var(--accent);
+      pointer-events: none; display: none;
+    }
+    .hint-overlay {
+      position: absolute; bottom: 10px; left: 12px; font-size: 0.74rem; color: rgba(255,255,255,0.48);
+      pointer-events: none;
+    }
+    .meta-footer {
+      padding: 0.9rem 1.1rem; border-top: 1px solid var(--border); background: #131822;
+      display: grid; grid-template-columns: 1fr auto; gap: 0.8rem; align-items: center;
+    }
+    @media (max-width: 700px) { .meta-footer { grid-template-columns: 1fr; } }
+    .meta-desc { color: var(--muted); font-size: 0.88rem; margin-bottom: 0.45rem; }
+    .meta-specs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+    /* Render Gallery */
+    .gallery {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.9rem; margin-bottom: 2.8rem;
+    }
+    .gal-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; cursor: pointer; transition: transform 0.16s, border-color 0.16s;
+    }
+    .gal-item:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .gal-item img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .gal-cap { padding: 0.55rem 0.75rem; font-size: 0.8rem; font-weight: 600; color: #ccd6e8; }
+
+    /* M600 Table */
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface2); color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    tr:last-child td { border-bottom: none; }
+    code { background: var(--surface2); padding: 0.12rem 0.38rem; border-radius: 5px; font-size: 0.83rem; color: #f0d07a; }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed; inset: 0; background: rgba(6,8,12,0.92); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; z-index: 999; padding: 1.5rem;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img { max-width: 94vw; max-height: 88vh; border-radius: 12px; border: 1px solid var(--border); }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="crumb">
+        <span><a href="../index.html">← All 3D Print Projects</a> / Catan: Cities &amp; Knights</span>
+        <span>
+          <a href="PRINT_GUIDE.md" target="_blank">PRINT_GUIDE.md</a> ·
+          <a href="DESIGN_SPEC.md" target="_blank">DESIGN_SPEC.md</a> ·
+          <a href="https://github.com/zeroasterisk/3dprint/tree/main/catan" target="_blank" rel="noopener">GitHub Source ↗</a>
+        </span>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <h1>Catan: Cities &amp; Knights — 3D Printable Suite</h1>
+          <p class="hero-desc">
+            A complete 4-player (Seafarers-ready) tabletop rebuild engineered for the <strong>Artillery Sidewinder X2</strong>:
+            zero magnets required, zero supports (<code>≤ 45°</code>), zero glue, and single-extruder <code>M600</code> 2-color relief tokens &amp; dashboards.
+          </p>
+          <div class="pills">
+            <span class="pill gold">48 Manifold STLs · 239 Core Pieces</span>
+            <span class="pill green">9.7/10 Independent Review</span>
+            <span class="pill">0% Supports · 0 Glue</span>
+            <span class="pill">80 mm Hex Pitch</span>
+            <span class="pill">Seafarers Modular</span>
+          </div>
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+            <a class="btn primary" href="#visualizer">Launch 3D Model Visualizer ↓</a>
+            <a class="btn" href="#gallery">Studio Renders</a>
+            <a class="btn" href="#m600">M600 Swap Guide</a>
+          </div>
+        </div>
+        <div class="hero-img" onclick="openLightbox('renders/final_full_game_hero.png')">
+          <img src="renders/final_full_game_hero.png" alt="Full Catan Cities and Knights 3D Printed Assembly" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <!-- INTERACTIVE 3D STL VISUALIZER -->
+      <section id="visualizer">
+        <div class="section-hdr">
+          <h2>Interactive 3D STL Visualizer (All 48 Parts)</h2>
+          <span>Click any part to inspect in real-time 3D · Drag to orbit · Scroll to zoom</span>
+        </div>
+
+        <div class="viewer-layout">
+          <aside class="sidebar">
+            <div class="search-box">
+              <input id="searchInput" type="text" placeholder="Filter 48 STLs (e.g. Knight, Metropolis, Harbor)..." />
+              <div class="cat-pills" id="catPills"></div>
+            </div>
+            <div class="model-list" id="modelList"></div>
+          </aside>
+
+          <div class="stage-card">
+            <div class="stage-bar">
+              <div class="stage-title" id="activeTitle">Loading model...</div>
+              <div class="stage-controls">
+                <button class="btn active" id="btnRotate" title="Toggle auto-rotate">Auto-Rotate</button>
+                <button class="btn" id="btnWire" title="Toggle wireframe">Wireframe</button>
+                <button class="btn active" id="btnGrid" title="Toggle build plate grid">Bed Grid</button>
+                <button class="btn" id="btnReset" title="Reset camera">Reset View</button>
+                <a class="btn primary" id="btnDownload" download>Download STL ↓</a>
+              </div>
+            </div>
+            <div id="viewport">
+              <div id="loading-badge">Loading STL mesh...</div>
+              <div class="hint-overlay">Left-drag: Orbit · Right-drag: Pan · Scroll: Zoom</div>
+            </div>
+            <div class="meta-footer">
+              <div>
+                <div class="meta-desc" id="activeDesc"></div>
+                <div class="meta-specs" id="activeSpecs"></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.4rem;">
+                <span style="font-size:0.76rem;color:var(--muted);">Filament Preview:</span>
+                <input type="color" id="colorPicker" value="#1f6fb2" style="width:32px;height:28px;border:none;background:none;cursor:pointer;" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDIO RENDERS GALLERY -->
+      <section id="gallery">
+        <div class="section-hdr">
+          <h2>Cycles Studio Renders</h2>
+          <span>Click any render to zoom full-screen</span>
+        </div>
+        <div class="gallery">
+          <div class="gal-item" onclick="openLightbox('renders/final_full_game_hero.png')">
+            <img src="renders/final_full_game_hero.png" loading="lazy" alt="Full Live-Game Hero" />
+            <div class="gal-cap">Full 4-Player Live-Game Hero</div>
+          </div>
+          <div class="gal-item" onclick="openLightbox('renders/final_gameplay_closeup.png')">
+            <img src="renders/final_gameplay_closeup.png" loading="lazy" alt="Gameplay Action Close-Up" />
+            <div class="gal-cap">Walled Metropolis, Gold Collars &amp; Road Troughs</div>
+          </div>
+          <div class="gal-item" onclick="openLightbox('renders/board_biomes_closeup.png')">
+            <img src="renders/board_biomes_closeup.png" loading="lazy" alt="All 8 Terrain Biomes" />
+            <div class="gal-cap">All 6 Biomes + Seafarers Ocean &amp; Gold River</div>
+          </div>
+          <div class="gal-item" onclick="openLightbox('renders/board_joints_closeup.png')">
+            <img src="renders/board_joints_closeup.png" loading="lazy" alt="Sea Border Joints & Barbarian Track" />
+            <div class="gal-cap">Convex-Peak Dovetails, Harbors &amp; Barbarian Track</div>
+          </div>
+          <div class="gal-item" onclick="openLightbox('renders/board_tokens_and_magnet.png')">
+            <img src="renders/board_tokens_and_magnet.png" loading="lazy" alt="Tokens & Rolling Magnet Test" />
+            <div class="gal-cap">M600 Number/Harbor/VP Tokens &amp; Rolling-Magnet Base</div>
+          </div>
+          <div class="gal-item" onclick="openLightbox('renders/pieces_city_stack_showcase.png')">
+            <img src="renders/pieces_city_stack_showcase.png" loading="lazy" alt="Interlocking City Stack" />
+            <div class="gal-cap">3-Tier Interlocking Wall + City + 3 Metropolises</div>
+          </div>
+          <div class="gal-item" onclick="openLightbox('renders/pieces_knights_and_figures.png')">
+            <img src="renders/pieces_knights_and_figures.png" loading="lazy" alt="Knights, Ship, Merchant & Robber" />
+            <div class="gal-cap">Lv1–Lv3 Knights + Gold Collars, Ship, Merchant &amp; Robber</div>
+          </div>
+          <div class="gal-item" onclick="openLightbox('renders/pieces_improvement_board.png')">
+            <img src="renders/pieces_improvement_board.png" loading="lazy" alt="City Improvement Dashboard" />
+            <div class="gal-cap">Personal City Improvement Dashboard &amp; Reserve Silos</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- M600 QUICK REFERENCE -->
+      <section id="m600">
+        <div class="section-hdr">
+          <h2>Single-Extruder M600 Filament Swap Quick Reference</h2>
+          <span>Always verify the first relief-only layer in your slicer preview</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Part Family</th>
+                <th>Base Filament</th>
+                <th>Top Relief Filament</th>
+                <th>Relief Starts (Z)</th>
+                <th>First Relief-Only Layer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Token_Num_2..12.stl</code> (×18)</td>
+                <td>Cream / Ivory</td>
+                <td>Black <em>(Red for 6 &amp; 8)</em></td>
+                <td><code>2.20 mm</code></td>
+                <td><strong>Layer 15</strong> @ 0.16 mm <em>(or Layer 12 @ 0.20 mm, exact)</em></td>
+              </tr>
+              <tr>
+                <td><code>Harbor_*.stl</code> (×9)</td>
+                <td>Cream / Ivory</td>
+                <td>Ocean / Navy Blue</td>
+                <td><code>3.40 mm</code></td>
+                <td><strong>Layer 23</strong> @ 0.16 mm <em>(or Layer 18 @ 0.20 mm, exact)</em></td>
+              </tr>
+              <tr>
+                <td><code>CK_Defender_VP.stl</code> (×6)</td>
+                <td>Charcoal / Black</td>
+                <td>Silk / Metallic Gold</td>
+                <td><code>2.90 mm</code></td>
+                <td><strong>Layer 20</strong> @ 0.16 mm</td>
+              </tr>
+              <tr>
+                <td><code>CK_Improvement_Board.stl</code> (×4)</td>
+                <td>Dark Charcoal</td>
+                <td>White / Cream</td>
+                <td><code>8.00 mm</code></td>
+                <td><strong>Layer 41</strong> @ 0.20 mm <em>(exact)</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" src="" alt="Full size render" />
+  </div>
+
+  <script>
+    window.openLightbox = (src) => {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    };
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") document.getElementById("lightbox").classList.remove("open");
+    });
+  </script>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { STLLoader } from "three/addons/loaders/STLLoader.js";
+
+    const container = document.getElementById("viewport");
+    const loadingBadge = document.getElementById("loading-badge");
+    const colorPicker = document.getElementById("colorPicker");
+
+    // Three.js Scene
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.5, 4000);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 1.4;
+
+    // Studio Lighting
+    scene.add(new THREE.HemisphereLight(0xf2f6ff, 0x2c3448, 0.95));
+    const keyLight = new THREE.DirectionalLight(0xfff8eb, 1.55);
+    keyLight.position.set(140, 220, 160);
+    scene.add(keyLight);
+    const fillLight = new THREE.DirectionalLight(0xc8dcff, 0.75);
+    fillLight.position.set(-160, 120, -120);
+    scene.add(fillLight);
+
+    // Subtle 10mm build-plate grid
+    const grid = new THREE.GridHelper(300, 30, 0x3b4963, 0x222a3a);
+    scene.add(grid);
+
+    const loader = new STLLoader();
+    let currentMesh = null;
+    let wireframeMode = false;
+    let lastRadius = 50;
+
+    function fitCamera(radius) {
+      lastRadius = radius;
+      const d = Math.max(26, radius * 2.45);
+      camera.position.set(d * 0.82, d * 0.72, d * 0.92);
+      controls.target.set(0, radius * 0.22, 0);
+      controls.update();
+    }
+
+    function loadModel(item) {
+      loadingBadge.style.display = "block";
+      document.getElementById("activeTitle").textContent = item.title;
+      document.getElementById("activeDesc").textContent = item.desc;
+      document.getElementById("btnDownload").href = `stl/${encodeURIComponent(item.file)}`;
+      document.getElementById("btnDownload").setAttribute("download", item.file);
+      colorPicker.value = item.color;
+
+      const specs = [
+        `<span class="pill">${item.dims[0]} × ${item.dims[1]} × ${item.dims[2]} mm</span>`,
+        `<span class="pill">Print Qty: ${item.qty > 0 ? "×" + item.qty : "Optional"}</span>`,
+        `<span class="pill">${item.filament}</span>`,
+        `<span class="pill">${item.layer_height} layers</span>`,
+        `<span class="pill">${item.tris.toLocaleString()} tris · ${item.size_kb} KB</span>`,
+      ];
+      if (item.m600) specs.push(`<span class="pill gold">M600 Swap @ ${item.m600}</span>`);
+      document.getElementById("activeSpecs").innerHTML = specs.join("");
+
+      loader.load(
+        `stl/${encodeURIComponent(item.file)}`,
+        (geom) => {
+          if (currentMesh) {
+            scene.remove(currentMesh);
+            currentMesh.geometry.dispose();
+            currentMesh.material.dispose();
+          }
+          // Blender STLs are Z-up; rotate -90 deg X into Three.js Y-up!
+          geom.rotateX(-Math.PI / 2);
+          geom.computeBoundingBox();
+          const box = geom.boundingBox;
+          const center = new THREE.Vector3();
+          box.getCenter(center);
+          geom.translate(-center.x, -box.min.y, -center.z);
+          geom.computeVertexNormals();
+          geom.computeBoundingSphere();
+
+          const isMetallic = item.filament.toLowerCase().includes("gold");
+          const mat = new THREE.MeshStandardMaterial({
+            color: new THREE.Color(item.color),
+            roughness: isMetallic ? 0.30 : 0.44,
+            metalness: isMetallic ? 0.55 : 0.06,
+            wireframe: wireframeMode,
+          });
+          currentMesh = new THREE.Mesh(geom, mat);
+          scene.add(currentMesh);
+          fitCamera(geom.boundingSphere.radius);
+          loadingBadge.style.display = "none";
+        },
+        undefined,
+        (err) => {
+          loadingBadge.textContent = "Error loading STL";
+          console.error(err);
+        }
+      );
+    }
+
+    // Controls
+    document.getElementById("btnRotate").addEventListener("click", (e) => {
+      controls.autoRotate = !controls.autoRotate;
+      e.target.classList.toggle("active", controls.autoRotate);
+    });
+    document.getElementById("btnWire").addEventListener("click", (e) => {
+      wireframeMode = !wireframeMode;
+      e.target.classList.toggle("active", wireframeMode);
+      if (currentMesh) currentMesh.material.wireframe = wireframeMode;
+    });
+    document.getElementById("btnGrid").addEventListener("click", (e) => {
+      grid.visible = !grid.visible;
+      e.target.classList.toggle("active", grid.visible);
+    });
+    document.getElementById("btnReset").addEventListener("click", () => fitCamera(lastRadius));
+    colorPicker.addEventListener("input", (e) => {
+      if (currentMesh) currentMesh.material.color.set(e.target.value);
+    });
+
+    window.addEventListener("resize", () => {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+
+    (function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    })();
+
+    // Load models.json & build sidebar
+    const models = await fetch("models.json").then((r) => r.json());
+    const categories = ["All", ...new Set(models.map((m) => m.category))];
+    let activeCat = "All";
+    let activeFile = "Hex_Mountains.stl";
+
+    const catPills = document.getElementById("catPills");
+    const modelList = document.getElementById("modelList");
+    const searchInput = document.getElementById("searchInput");
+
+    function renderCats() {
+      catPills.innerHTML = "";
+      for (const c of categories) {
+        const b = document.createElement("button");
+        b.className = "cat-btn" + (c === activeCat ? " active" : "");
+        b.textContent = c === "All" ? `All (${models.length})` : c;
+        b.onclick = () => { activeCat = c; renderCats(); renderList(); };
+        catPills.appendChild(b);
+      }
+    }
+
+    function renderList() {
+      const q = searchInput.value.trim().toLowerCase();
+      modelList.innerHTML = "";
+      const filtered = models.filter((m) =>
+        (activeCat === "All" || m.category === activeCat) &&
+        (!q || m.title.toLowerCase().includes(q) || m.file.toLowerCase().includes(q) || m.category.toLowerCase().includes(q))
+      );
+      for (const m of filtered) {
+        const div = document.createElement("div");
+        div.className = "model-item" + (m.file === activeFile ? " active" : "");
+        div.innerHTML = `
+          <span class="swatch" style="background:${m.color}"></span>
+          <div class="m-info">
+            <div class="m-title">${m.title}</div>
+            <div class="m-sub">${m.dims[0]}×${m.dims[1]}×${m.dims[2]} mm · ${m.category}</div>
+          </div>
+          <span class="m-qty">${m.qty > 0 ? "×" + m.qty : "OPT"}</span>
+        `;
+        div.onclick = () => {
+          activeFile = m.file;
+          renderList();
+          loadModel(m);
+        };
+        modelList.appendChild(div);
+      }
+    }
+
+    searchInput.addEventListener("input", renderList);
+    renderCats();
+    renderList();
+    const initial = models.find((m) => m.file === activeFile) || models[0];
+    if (initial) loadModel(initial);
+  </script>
+</body>
+</html>

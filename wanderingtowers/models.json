@@ -1,0 +1,145 @@
+[
+  {
+    "file": "Raven_Insert_Token.stl",
+    "tris": 1180,
+    "size_kb": 57.7,
+    "dims": [
+      27.4,
+      25.4,
+      0.5
+    ],
+    "title": "Raven Insert Token",
+    "category": "Tokens",
+    "color": "#2c2f36"
+  },
+  {
+    "file": "Raven_Inserts_4x_Set.stl",
+    "tris": 4720,
+    "size_kb": 230.6,
+    "dims": [
+      61.4,
+      55.4,
+      0.5
+    ],
+    "title": "Raven Inserts 4x Set",
+    "category": "Tokens",
+    "color": "#2c2f36"
+  },
+  {
+    "file": "Tile_1_Ravenskeep_Coast.stl",
+    "tris": 23312,
+    "size_kb": 1138.4,
+    "dims": [
+      243.9,
+      171.9,
+      6.8
+    ],
+    "title": "Tile 1 Ravenskeep Coast",
+    "category": "Board Tiles",
+    "color": "#4a7c59"
+  },
+  {
+    "file": "Tile_2_Whispering_Forest.stl",
+    "tris": 27562,
+    "size_kb": 1345.9,
+    "dims": [
+      243.9,
+      171.9,
+      6.9
+    ],
+    "title": "Tile 2 Whispering Forest",
+    "category": "Board Tiles",
+    "color": "#4a7c59"
+  },
+  {
+    "file": "Tile_3_Golden_Farmland.stl",
+    "tris": 23378,
+    "size_kb": 1141.6,
+    "dims": [
+      243.9,
+      171.9,
+      6.3
+    ],
+    "title": "Tile 3 Golden Farmland",
+    "category": "Board Tiles",
+    "color": "#4a7c59"
+  },
+  {
+    "file": "Tile_4_Mountain_Pass.stl",
+    "tris": 23648,
+    "size_kb": 1154.8,
+    "dims": [
+      244.3,
+      171.9,
+      6.6
+    ],
+    "title": "Tile 4 Mountain Pass",
+    "category": "Board Tiles",
+    "color": "#4a7c59"
+  },
+  {
+    "file": "Wizard_1_Spellbook.stl",
+    "tris": 5198,
+    "size_kb": 253.9,
+    "dims": [
+      12.0,
+      12.0,
+      22.9
+    ],
+    "title": "Wizard 1 Spellbook",
+    "category": "Wizards",
+    "color": "#5a4fcf"
+  },
+  {
+    "file": "Wizard_2_Alchemist.stl",
+    "tris": 5202,
+    "size_kb": 254.1,
+    "dims": [
+      12.0,
+      12.0,
+      22.5
+    ],
+    "title": "Wizard 2 Alchemist",
+    "category": "Wizards",
+    "color": "#5a4fcf"
+  },
+  {
+    "file": "Wizard_3_StaffMage.stl",
+    "tris": 5290,
+    "size_kb": 258.4,
+    "dims": [
+      12.0,
+      12.0,
+      23.0
+    ],
+    "title": "Wizard 3 StaffMage",
+    "category": "Wizards",
+    "color": "#5a4fcf"
+  },
+  {
+    "file": "Wizard_4_Apprentice.stl",
+    "tris": 5012,
+    "size_kb": 244.8,
+    "dims": [
+      12.0,
+      12.0,
+      22.3
+    ],
+    "title": "Wizard 4 Apprentice",
+    "category": "Wizards",
+    "color": "#5a4fcf"
+  },
+  {
+    "file": "Wizards_Full_Set_24x.stl",
+    "tris": 124212,
+    "size_kb": 6065.1,
+    "dims": [
+      82.0,
+      99.5,
+      23.0
+    ],
+    "title": "Wizards Full Set 24x",
+    "category": "Wizards",
+    "color": "#5a4fcf"
+  }
+]
