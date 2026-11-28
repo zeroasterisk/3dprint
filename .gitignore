@@ -12,7 +12,6 @@ legacy_gcode/
 
 # Exclude large third-party reference archives & downloads
 catan/inspiration/
-food/
 *.zip
 *.3mf
 *.pdf

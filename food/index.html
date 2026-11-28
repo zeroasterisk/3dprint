@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Fidgets &amp; Playsets — zeroasterisk/3dprint</title>
+  <style>
+    :root {
+      --bg: #0f1218;
+      --surface: #171c26;
+      --surface2: #1f2634;
+      --border: #2a3345;
+      --text: #e8ecf4;
+      --muted: #98a4bc;
+      --accent: #e8b93c;
+      --blue: #4ea1f3;
+      --green: #45c486;
+      --orange: #f39c4e;
+      --red: #e85d5d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #161b26 0%, #0f1218 100%);
+      padding: 2.2rem 1.5rem 2rem;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; }
+    .crumb { font-size: 0.86rem; color: var(--muted); margin-bottom: 0.7rem; }
+    h1 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.45rem; }
+    .subtitle { color: var(--muted); max-width: 780px; font-size: 0.98rem; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
+    .pill {
+      font-size: 0.76rem; font-weight: 600; color: #c7d2e6;
+      background: var(--surface2); border: 1px solid var(--border);
+      padding: 0.22rem 0.6rem; border-radius: 7px; display: inline-flex; align-items: center; gap: 0.3rem;
+    }
+    .pill.good { color: var(--green); border-color: rgba(69,196,134,0.35); background: rgba(69,196,134,0.09); }
+    .pill.warn { color: var(--orange); border-color: rgba(243,156,78,0.35); background: rgba(243,156,78,0.09); }
+    .pill.bad  { color: var(--red); border-color: rgba(232,93,93,0.35); background: rgba(232,93,93,0.09); }
+    .pill.gold { color: var(--accent); border-color: rgba(232,185,60,0.35); background: rgba(232,185,60,0.1); }
+
+    main { padding: 2rem 1.5rem 4rem; }
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; justify-content: space-between;
+      margin-bottom: 1.4rem;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .filter-btn {
+      padding: 0.48rem 0.9rem; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .filter-btn:hover { border-color: #425374; color: var(--text); }
+    .filter-btn.active { background: var(--accent); color: #14120c; border-color: var(--accent); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.35rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { border-color: #425374; transform: translateY(-2px); box-shadow: 0 14px 32px rgba(0,0,0,0.35); }
+    .card.s-tier { border-color: rgba(69,196,134,0.4); }
+    .card.hw-tier { border-color: rgba(243,156,78,0.38); }
+    .card.skip-tier { border-color: rgba(232,93,93,0.35); }
+
+    .preview-box {
+      position: relative; aspect-ratio: 16 / 10; background: #07090d;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .preview-box img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 0.4rem; }
+    .tier-badge {
+      position: absolute; top: 10px; left: 10px;
+      font-size: 0.72rem; font-weight: 750; letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 0.24rem 0.6rem; border-radius: 999px; backdrop-filter: blur(8px);
+      background: rgba(15,18,24,0.88); border: 1px solid rgba(255,255,255,0.14);
+    }
+    .tier-badge.s-tier { color: var(--green); border-color: rgba(69,196,134,0.5); }
+    .tier-badge.a-tier { color: var(--accent); border-color: rgba(232,185,60,0.5); }
+    .tier-badge.b-tier { color: var(--blue); border-color: rgba(78,161,243,0.45); }
+    .tier-badge.hw-tier { color: var(--orange); border-color: rgba(243,156,78,0.5); }
+    .tier-badge.skip-tier { color: var(--red); border-color: rgba(232,93,93,0.5); }
+
+    .plate-caption {
+      position: absolute; bottom: 8px; right: 10px;
+      font-size: 0.72rem; color: #c8d3e8; background: rgba(15,18,24,0.82);
+      padding: 0.18rem 0.5rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1);
+      max-width: 78%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .plate-bar {
+      display: flex; flex-wrap: wrap; gap: 0.3rem;
+      padding: 0.55rem 0.9rem; background: #131720; border-bottom: 1px solid var(--border);
+    }
+    .plate-btn {
+      font-size: 0.72rem; font-weight: 650; padding: 0.18rem 0.5rem; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--surface2); color: var(--muted); cursor: pointer;
+    }
+    .plate-btn:hover { color: var(--text); border-color: var(--blue); }
+    .plate-btn.active { background: rgba(78,161,243,0.18); color: var(--blue); border-color: rgba(78,161,243,0.6); }
+
+    .card-body { padding: 1.15rem 1.25rem 1.25rem; display: flex; flex-direction: column; gap: 0.72rem; flex: 1; }
+    .card-head h2 { font-size: 1.15rem; font-weight: 750; line-height: 1.3; }
+    .creator { font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+    .summary { color: #cbd4e6; font-size: 0.9rem; }
+    .meta-grid { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .swatches { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .swatch {
+      display: inline-flex; align-items: center; gap: 0.32rem;
+      font-size: 0.74rem; color: var(--muted); background: #131822;
+      border: 1px solid var(--border); padding: 0.14rem 0.45rem; border-radius: 6px;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28); flex-shrink: 0; }
+    .notes {
+      font-size: 0.82rem; color: var(--muted); background: #131822;
+      border-left: 3px solid var(--border); padding: 0.55rem 0.75rem; border-radius: 0 8px 8px 0;
+      margin-top: auto;
+    }
+    .card.hw-tier .notes { border-left-color: var(--orange); }
+    .card.skip-tier .notes { border-left-color: var(--red); }
+    .card.s-tier .notes { border-left-color: var(--green); }
+
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+      padding-top: 0.45rem; border-top: 1px solid rgba(42,51,69,0.7); flex-wrap: wrap;
+    }
+    .dims { font-size: 0.74rem; color: var(--muted); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.42rem 0.8rem; border-radius: 8px; font-size: 0.82rem; font-weight: 650;
+      border: 1px solid var(--border); background: var(--surface2); color: var(--text);
+      text-decoration: none;
+    }
+    .btn:hover { border-color: var(--blue); text-decoration: none; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #14120c; }
+
+    .section-box {
+      margin-top: 2.4rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.5rem;
+    }
+    .section-box h2 { font-size: 1.2rem; font-weight: 750; margin-bottom: 0.85rem; }
+    .bom-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; }
+    .bom-card {
+      background: #131822; border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem;
+    }
+    .bom-card h3 { font-size: 0.98rem; margin-bottom: 0.5rem; }
+    .bom-card ul { padding-left: 1.15rem; color: var(--muted); font-size: 0.87rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .bom-card li strong { color: var(--text); }
+    footer {
+      border-top: 1px solid var(--border); padding: 1.6rem 1.5rem;
+      color: var(--muted); font-size: 0.85rem; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="crumb"><a href="../index.html">← All 3D Print Projects</a> / Food Fidgets &amp; Playsets</div>
+      <h1>Food Fidgets &amp; Playsets (10 MakerWorld Prints)</h1>
+      <p class="subtitle">
+        Curated breakdown of 10 MakerWorld food prints—inspected directly from their <code>.3mf</code> profiles for
+        plate counts, AMS requirements, mid-print pauses, hidden hardware, and slicer gotchas.
+      </p>
+      <div class="hero-stats">
+        <span class="pill good">4 Print-First Standouts (S/A-Tier)</span>
+        <span class="pill">8 Zero-Hardware Prints</span>
+        <span class="pill warn">2 Hardware Projects (Magnets / Mesh Fabric)</span>
+        <span class="pill gold">Interactive Plate Previews</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="controls">
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-filter="all">All (10)</button>
+          <button class="filter-btn" data-filter="print-first">Print First (4)</button>
+          <button class="filter-btn" data-filter="zero-hardware">Zero Hardware (8)</button>
+          <button class="filter-btn" data-filter="hardware">Needs Hardware (2)</button>
+          <button class="filter-btn" data-filter="ams">Uses AMS (2)</button>
+        </div>
+        <a class="btn" href="#shopping-list">Hardware Shopping List ↓</a>
+      </div>
+
+      <div class="grid" id="grid"></div>
+
+      <section class="section-box" id="shopping-list">
+        <h2>Hardware Shopping List &amp; Print Order</h2>
+        <div class="bom-grid">
+          <div class="bom-card">
+            <h3>🥚 Egg Set (MakerWorld #516001)</h3>
+            <ul>
+              <li><strong>White 100% Polyester Mosquito Netting</strong> (avoid craft tulle &amp; PE mesh—they tear):
+                <a href="https://www.amazon.com/dp/B000KBLD0K" target="_blank" rel="noopener">Coghlan's 48"×72" (~$9.28) ↗</a> ·
+                <a href="https://www.amazon.com/dp/B09QQ3WWWY" target="_blank" rel="noopener">SJHmoo 0.8mm Hex ↗</a> ·
+                <a href="https://www.amazon.com/dp/B07RHNRPMJ" target="_blank" rel="noopener">Zonon 1mm Bulk ↗</a>
+              </li>
+              <li><strong>6×3 mm Neodymium Magnets:</strong> 4 per egg (2 per shell half, embedded at <code>z = 3.6 mm</code> pause).</li>
+              <li><strong>Painter's tape or bed magnets:</strong> Hold the netting drum-tight over the plate at the <code>z = 0.6 mm</code> pause.</li>
+            </ul>
+          </div>
+          <div class="bom-card">
+            <h3>🎂 Birthday Cake (MakerWorld #2861474)</h3>
+            <ul>
+              <li><strong>8×3 mm Neodymium Magnets:</strong> 10 total for a 5-slice cake (5 in stand + 1 per slice, <code>z = 3.8 mm</code> pause).</li>
+              <li><strong>1.4×16 mm Rubber Bands:</strong> 5 total (1 per slice piston — Bambu <code>RA001</code> or mini 16 mm loom bands).</li>
+              <li><strong>Optional (separate profile):</strong> 5× Bambu Magnetic Control Switch Warm LEDs + <code>8×2 mm</code> magnets for interactive candles &amp; matches.</li>
+            </ul>
+          </div>
+          <div class="bom-card">
+            <h3>🚀 Recommended Print Order</h3>
+            <ul>
+              <li><strong>Start tonight (zero hardware):</strong> ☕ Coffee Mug + 🌽 Corn Cob (2 plates each, no AMS, instant fidget payoff).</li>
+              <li><strong>Next up:</strong> 🍝 Pasta Playset (remove the leftover Plate 3 pause) or 🫒 Olive Oil Bottle (98 MB file, zero supports).</li>
+              <li><strong>Save for hardware delivery:</strong> 🎂 Birthday Cake &amp; 🥚 Egg Set.</li>
+              <li><strong>Re-slice before printing:</strong> 🫐 Blueberries (turn off auto tree supports on the 81 berries).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    Plate previews extracted from local MakerWorld <code>.3mf</code> profiles (not redistributed in git) ·
+    <a href="../index.html">Back to zeroasterisk/3dprint</a>
+  </footer>
+
+  <script>
+    let allModels = [];
+    let currentFilter = "all";
+
+    function matchesFilter(m) {
+      if (currentFilter === "all") return true;
+      return m.tags.includes(currentFilter);
+    }
+
+    function render() {
+      const grid = document.getElementById("grid");
+      grid.innerHTML = "";
+      for (const m of allModels.filter(matchesFilter)) {
+        const card = document.createElement("article");
+        card.className = `card ${m.tier_class}`;
+
+        const firstPlate = m.plates[0];
+        const amsClass = m.ams_needed ? "warn" : "good";
+        const hwClass = m.hardware_needed ? "warn" : "good";
+        const supClass = m.id === "blueberries" ? "bad" : "";
+
+        card.innerHTML = `
+          <div class="preview-box">
+            <img src="${firstPlate.img}" alt="${m.title} — Plate 1" loading="lazy" />
+            <span class="tier-badge ${m.tier_class}">${m.tier}</span>
+            <span class="plate-caption">P${firstPlate.num}: ${firstPlate.name}</span>
+          </div>
+          <div class="plate-bar">
+            ${m.plates.map((p, i) => `<button class="plate-btn${i === 0 ? " active" : ""}" data-idx="${i}" title="${p.name}">P${p.num}</button>`).join("")}
+          </div>
+          <div class="card-body">
+            <div class="card-head">
+              <h2>${m.emoji} ${m.title}</h2>
+              <div class="creator">by ${m.creator} · MakerWorld #${m.makerworld_id}</div>
+            </div>
+            <p class="summary">${m.summary}</p>
+            <div class="meta-grid">
+              <span class="pill">${m.plates_count} Plates</span>
+              <span class="pill ${amsClass}">AMS: ${m.ams_label}</span>
+              <span class="pill ${supClass}">Supports: ${m.supports}</span>
+              <span class="pill ${hwClass}">Hardware: ${m.hardware_label}</span>
+            </div>
+            <div class="swatches">
+              ${m.colors.map(c => `<span class="swatch"><span class="dot" style="background:${c.hex}"></span>${c.name}</span>`).join("")}
+            </div>
+            <div class="notes">${m.notes}</div>
+            <div class="card-footer">
+              <span class="dims">${m.dims}</span>
+              <a class="btn primary" href="${m.makerworld_url}" target="_blank" rel="noopener">MakerWorld ↗</a>
+            </div>
+          </div>
+        `;
+
+        const imgEl = card.querySelector(".preview-box img");
+        const capEl = card.querySelector(".plate-caption");
+        card.querySelectorAll(".plate-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const p = m.plates[Number(btn.dataset.idx)];
+            imgEl.src = p.img;
+            imgEl.alt = `${m.title} — Plate ${p.num}`;
+            capEl.textContent = `P${p.num}: ${p.name}`;
+            card.querySelectorAll(".plate-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+          });
+        });
+
+        grid.appendChild(card);
+      }
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        render();
+      });
+    });
+
+    fetch("models.json")
+      .then(r => r.json())
+      .then(data => { allModels = data; render(); });
+  </script>
+</body>
+</html>
