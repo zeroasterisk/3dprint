@@ -63,16 +63,33 @@ When the user asks to prepare, review, or slice a model (especially downloaded `
 
 ---
 
-## OctoPi Remote Printing & Monitoring
+## OctoPi Remote Printing & Proactive Monitoring Protocol
 
 * **Host:** `http://octopi.local` (Tailscale IP `100.117.250.121`, OctoPrint 2.x)
-* **Credentials (single source of truth):** `~/.config/octopi/config.json` (`chmod 600`, never commit)
-* **CLI Tool:** `wanderingtowers/scripts/octopi.py`
+* **Credentials (secret, local-only):** `~/.config/octopi/config.json` (`chmod 600`, never commit)
+* **CLI Tool (committed in repo):** `wanderingtowers/scripts/octopi.py`
   * Check status: `python3 scripts/octopi.py status`
   * Check bed via webcam: `python3 scripts/octopi.py snapshot /tmp/bed.jpg`
   * Upload & select: `python3 scripts/octopi.py upload <file.gcode> --folder alan --select`
   * Start print: `python3 scripts/octopi.py job start`
-* **Workflow rule:** Once the user asks to prep and print (e.g., purge + bed level before printing), chain straight into starting the print after prep finishes instead of pausing for a second confirmation.
+
+### Proactive Print Lifecycle Checklist
+1. **Before Starting Any Print:**
+   * **Verify webcam snapshot:** Inspect the bed image to confirm it is clear of prior prints/debris.
+   * **Verify filament & temperature:** Confirm which filament/spool is loaded and **ask Alan for the spool's printed temperature range** whenever filament changes or is unconfirmed before slicing/printing.
+   * **Extruder purge (when uncertain or after spool change):** If the loaded filament color/state is unknown or freshly swapped, run a front-left corner purge (`X5 Y5 Z70`, `+5 °C` over print temp, `E50 F180`, `E-2 F1500`) to flush the nozzle.
+   * **Auto-bed-leveling (`G29`):** Default to running `G28` + `G29` ABL (in start G-code or prior to print + `M500`) whenever in doubt—especially after bed clearing, tape changes, or long idle periods.
+   * **No unnecessary stalling:** Once Alan approves prepping and printing, chain straight from purge/ABL into starting the print rather than waiting for a second confirmation.
+2. **During the Print (Proactive Checkpoints):**
+   * Inspect webcam snapshots at critical checkpoints:
+     * **First layers (~5–15 min in):** Check bed adhesion, skirt/first-layer squish, and flat emblem/base quality.
+     * **Mid-print (~25–50% or first major overhang/corbel/vault transition):** Check for stringing, layer shifts, or detachment; pause/cancel immediately if a failure is visible.
+     * **Near completion (~85–95%):** Verify top battlements/features are clean.
+   * Use `schedule` (one-shot timers) when monitoring an active print in a live session so check-ins happen automatically without polling.
+3. **After the Print:**
+   * Inspect a **final webcam snapshot** to verify clean completion, confirm heaters are off (`0 °C`), and remind Alan to let the glass bed cool (`<= 28–30 °C`) before removal.
+4. **Repo Discipline (Nothing Local-Only Except Secrets):**
+   * **Always commit and push** updates to `skills/3dprinter/SKILL.md`, CLI tools (`scripts/octopi.py`, generator scripts), slicer profiles (`profiles/`), and non-secret config changes to `zeroasterisk/3dprint` (and `registry.toml` in `zeroasterisk/skills` when adding skills). Only credentials/API keys stay local-only.
 
 ---
 
