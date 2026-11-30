@@ -53,6 +53,8 @@ These rules exist to prevent the three most common Sidewinder X2 print failures 
 When the user asks to prepare, review, or slice a model (especially downloaded `.3mf` / `.stl` files or `.gcode` outputs):
 
 1. **Verify Printer Profile in G-code / Slicer:** Confirm `Artillery Sidewinder X2` (not X1), `300×300` bed, `0.8 mm` retraction.
+   * **CuraEngine CLI gotcha:** When slicing directly with `CuraEngine`, ALWAYS pass `-s cool_min_temperature=<print_temp>` (and `default_material_print_temperature`, `material_initial_print_temperature`, `material_final_print_temperature`) and `grep M104` on the output G-code to verify ZERO mid-print temperature drops! Without `cool_min_temperature`, raw `CuraEngine` defaults it to `0 °C` and cools the nozzle down on small upper layers.
+   * **CuraEngine CLI gotcha:** When slicing directly with `CuraEngine`, ALWAYS pass `-s cool_min_temperature=<print_temp>` (and `default_material_print_temperature`, `material_initial_print_temperature`, `material_final_print_temperature`) and `grep M104` on the output G-code to verify ZERO mid-print temperature drops! Without `cool_min_temperature`, raw `CuraEngine` defaults it to `0 °C` and cools the nozzle down on small upper layers.
 2. **Verify `support_enable = False`:** If supports are ON, stop and check whether the model is already "NoSupport" or can be made support-free via a `45°` corbel / vaulted ceiling in Blender.
 3. **Verify `adhesion_type = skirt`** (not `brim`) unless narrow footprint requires a brim.
 4. **Verify Mesh Integrity in Blender 5.3:**
