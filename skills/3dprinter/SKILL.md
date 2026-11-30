@@ -63,6 +63,18 @@ When the user asks to prepare, review, or slice a model (especially downloaded `
 
 ---
 
+## OctoPi Remote Printing & Monitoring
+
+* **Host:** `http://octopi.local` (Tailscale IP `100.117.250.121`, OctoPrint 2.x)
+* **Credentials:** `~/.config/octopi/config.json` (used by `scripts/octopi.py`) and `~/.config/octoprint/config.env` (`chmod 600`, never commit)
+* **CLI Tool:** `wanderingtowers/scripts/octopi.py`
+  * Check status: `python3 scripts/octopi.py status`
+  * Check bed via webcam: `python3 scripts/octopi.py snapshot /tmp/bed.jpg`
+  * Upload & select (safe default): `python3 scripts/octopi.py upload <file.gcode> --folder alan --select`
+  * Start print (only after confirming bed is clear + correct filament loaded): `python3 scripts/octopi.py job start`
+
+---
+
 ## Publishing Convention (`zeroasterisk/3dprint`)
 
 Every project in `~/Workspaces/3dprint/<project>/` follows:
