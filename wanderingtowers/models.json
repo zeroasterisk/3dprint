@@ -1,5 +1,44 @@
 [
   {
+    "file": "Tower_Ravenskeep_Reinforced.stl",
+    "tris": 61434,
+    "size_kb": 2999.8,
+    "dims": [
+      67.9,
+      61.2,
+      60.1
+    ],
+    "title": "Ravenskeep (Thick / Zero-Support)",
+    "category": "Towers (Reinforced)",
+    "color": "#2c2f36"
+  },
+  {
+    "file": "Tower_Raven_Vaulted.stl",
+    "tris": 49152,
+    "size_kb": 2400.1,
+    "dims": [
+      65.0,
+      65.0,
+      40.7
+    ],
+    "title": "Raven Tower (Thick / Vaulted Ceiling)",
+    "category": "Towers (Reinforced)",
+    "color": "#c9a97c"
+  },
+  {
+    "file": "Tower_Plain_Vaulted.stl",
+    "tris": 49074,
+    "size_kb": 2396.3,
+    "dims": [
+      65.0,
+      65.0,
+      40.7
+    ],
+    "title": "Plain Tower (Thick / Vaulted Ceiling)",
+    "category": "Towers (Reinforced)",
+    "color": "#c9a97c"
+  },
+  {
     "file": "Tower_Ravenskeep.stl",
     "tris": 63046,
     "size_kb": 3078.5,
