@@ -16,6 +16,7 @@
 - [x] **Wandering Towers — 9 Core Towers** (`ASX1_WanderingTowersNoSupport.gcode`, Nov 29, `53.8h`).
 - [x] **Wandering Towers — Reinforced Ravenskeep + 10× Raven Inserts** (`ASX2_Ravenskeep_And_10x_Ravens.gcode`, Nov 30, `4.9h`, Black PLA).
 - [x] **Catan — Barbarian Ship + Robber** (`ASX2_Catan_Black_Ship_And_Robber.gcode`, Nov 30, `35 min`, Black PLA).
+- [x] **Wandering Towers — Board Tiles 1 & 2** (`ASX2_Tiles_1_And_2.gcode`, Dec 1, `12h 24m`, Grey PLA).
 
 ---
 
@@ -39,17 +40,19 @@
 ### Spool Run 1: **Black / Charcoal** *(Done — Nov 30)*
 - [x] **Done:** Catan `1× CK_Barbarian_Ship.stl` + `1× Piece_Robber.stl` (`catan/gcode/ASX2_Catan_Black_Ship_And_Robber.gcode`, `0.16 mm`, 4 walls, 0 supports).
 
-### Spool Run 2: **Grey (`200–210 °C` PLA — Currently Loaded)** *(Wandering Towers Board + Pasta Fork + Optional Catan Mountains)*
-- [ ] **In Progress (Nov 30 `~6:00 PM` → Dec 1 `~5:45 AM`, `11h 41m`, `~107 g`):** Wandering Towers `Tile_1_Ravenskeep_Coast.stl` + `Tile_2_Whispering_Forest.stl` (`wanderingtowers/ASX2_Tiles_1_And_2.gcode`, `205 °C / 60 °C`, nested `247.9 × 247.9 mm`).
-- [ ] **Day 2 Morning (`8:30 AM`, ~1 hr):** **Pasta Playset Plate 5** — Funny Fork (`111 mm`, Silver/Grey).
-- [ ] **Day 2 Overnight (`~6:00–9:30 PM`, ~11.5 hrs, ~107 g):** Wandering Towers `Tile_3_Golden_Farmland.stl` + `Tile_4_Mountain_Pass.stl` *(finishes the entire Wandering Towers board!)*.
-- [ ] *(Optional if enough Grey remains, ~6.5 hrs overnight)* Catan `3× Hex_Mountains` (`0.16 mm`).
+### Spool Run 2: **Grey (`200–210 °C` PLA — Done / Low Spool Saved for Small Parts)**
+- [x] **Done (Dec 1, `12h 24m`, `~107 g`):** Wandering Towers `Tile_1_Ravenskeep_Coast.stl` + `Tile_2_Whispering_Forest.stl` (`wanderingtowers/ASX2_Tiles_1_And_2.gcode`, `205 °C / 60 °C`, nested `247.9 × 247.9 mm`).
 
-### Spool Run 3: **Matte Blue** *(Catan Tolerance Gate + Barilla-Blue Pasta Box + Sea Frame)*
-- [ ] **Daytime (~3.5 hrs):** **TOLERANCE GATE — Catan Plate 0** (`0.20 mm`, 4 walls, 0 supports) — verify dovetail, 3-tier city stack, and knight collar.
-- [ ] **Daytime (~3–4 hrs):** **Pasta Playset Plates 1 & 2** — Pasta Box + Box Bottom (classic Barilla-blue! Combine both on `300×300` bed; external tree supports on box only).
+### Spool Run 3: **Matte Blue (`190–230 °C` PLA — Currently Loaded)** *(Catan Tolerance Gate + Barilla-Blue Pasta Box + Sea Frame)*
+- [ ] **In Progress (Dec 1 `~9:30 AM` → `~8:30 PM`, `10h 31m`, `~110 g`):** **TOLERANCE GATE — Catan Plate 0** (`catan/gcode/ASX2_Catan_Plate_0_Tolerance_Gate.gcode`, `210 °C / 60 °C`, `0.20 mm`, 4 walls, 0 supports) — `1× Sea_Border_A`, `1× Sea_Border_B`, `1× CK_City_Wall`, `1× Piece_City`, `1× CK_Metropolis_Politics`, `1× CK_Knight_Lv3`, `1× CK_Knight_Active_Ring`.
+- [ ] **Tonight / Tomorrow Daytime (~3–4 hrs):** **Pasta Playset Plates 1 & 2** — Pasta Box + Box Bottom (classic Barilla-blue! Combine both on `300×300` bed; external tree supports on box only).
 - [ ] **Daytime (~4 hrs):** **Catan Blue Player Set** (`0.16 mm` — 33 pcs + `4× Blue Pegs`).
-- [ ] **Overnight (~9 hrs):** **Catan Remaining Sea Frame** (`0.20 mm` — `2× Sea_Border_A`, `2× Sea_Border_B`, `1× CK_Barbarian_Track`, `2× Dock_Plug`).
+- [ ] **Overnight (~18–20 hrs or split into 2 plates):** **Catan Remaining Sea Frame** (`0.20 mm` — `2× Sea_Border_A`, `2× Sea_Border_B`, `1× CK_Barbarian_Track`, `2× Dock_Plug`).
+
+### Spool Run 4: **Silver** *(Finish Wandering Towers Board + Pasta Funny Fork + Catan Mountains)*
+- [ ] **Daytime (~1 hr):** **Pasta Playset Plate 5** — Funny Fork (`111 mm`, stainless-steel Silver).
+- [ ] **Overnight (`~12 hrs`, `~107 g`):** Wandering Towers `Tile_3_Golden_Farmland.stl` + `Tile_4_Mountain_Pass.stl` *(alternating Grey/Silver stone quadrants — finishes the entire Wandering Towers board!)*.
+- [ ] **Overnight (`~6.5 hrs`):** Catan `3× Hex_Mountains` (`0.16 mm`).
 
 ### Spool Run 4: **Silk Blue+White / White** *(Finish Wandering Towers Wizards + Pasta Bowl)*
 - [ ] **Daytime (~3.5 hrs):** Wandering Towers `Wizards_Full_Set_24x.stl` *(shimmering Silk Blue+White robes, or split into 4 color squads)*.
