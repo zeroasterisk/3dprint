@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+"""Safe Artillery Sidewinder X2 CuraEngine CLI wrapper.
+
+Enforces:
+- Mandatory --temp (prevents slicing without confirming spool temp range)
+- Sidewinder X2 300x300x400 bed, 0.8mm direct-drive retraction, 0 Z-hop
+- G28 + G29 + M420 S1 ABL + prime line
+- Crowned-glass Layer 0 armor (0.24mm, 105% flow, 15mm/s, 65C -> 60C bed)
+- Locked cool_min_temperature (prevents CuraEngine CLI mid-print nozzle cooldown!)
+- Automatic M104 audit (exits non-zero if any mid-print temp drop exists)
+- Automatic CuraEngine header patching (;TIME, ;Filament used, bounds)
+- Tall-part 4mm brim guardrail (--preset tall locks xy_offset_layer_0 = 0.0)
+"""
+
+import argparse
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+CURA_APP = Path("/Applications/UltiMaker Cura.app")
+CURA_ENGINE = CURA_APP / "Contents/Frameworks/CuraEngine"
+CURA_RES = CURA_APP / "Contents/Resources/share/cura/resources"
+
+PRESETS = {
+    "flat": {
+        "layer_height": 0.20,
+        "wall_line_count": 3,
+        "top_layers": 4,
+        "bottom_layers": 4,
+        "infill_sparse_density": 15,
+        "material_flow": 100,
+        "xy_offset": 0.0,
+        "xy_offset_layer_0": 0.0,
+        "adhesion_type": "skirt",
+        "brim_width": 0.0,
+        "speed_print": 40,
+    },
+    "interlock": {
+        "layer_height": 0.20,
+        "wall_line_count": 4,
+        "top_layers": 4,
+        "bottom_layers": 4,
+        "infill_sparse_density": 15,
+        "material_flow": 100,
+        "xy_offset": -0.10,
+        "xy_offset_layer_0": -0.05,
+        "adhesion_type": "skirt",
+        "brim_width": 0.0,
+        "speed_print": 40,
+    },
+    "tall": {
+        "layer_height": 0.16,
+        "wall_line_count": 4,
+        "top_layers": 5,
+        "bottom_layers": 5,
+        "infill_sparse_density": 25,
+        "material_flow": 100,
+        "xy_offset": -0.10,
+        "xy_offset_layer_0": 0.0,
+        "adhesion_type": "brim",
+        "brim_width": 4.0,
+        "speed_print": 35,
+    },
+}
+
+
+def build_start_gcode(temp: int, bed_l0: int) -> str:
+    return (
+        f"M140 S{bed_l0}\n"
+        "M105\n"
+        f"M190 S{bed_l0}\n"
+        f"M104 S{temp}\n"
+        "M105\n"
+        f"M109 S{temp}\n"
+        "G28 ; home all axes\n"
+        "G29 ; Sidewinder X2 autolevel\n"
+        "M420 S1 ; ensure ABL mesh active\n"
+        "M117 Purge extruder\n"
+        "G92 E0\n"
+        "G1 Z1.0 F3000\n"
+        "G1 X2 Y20 Z0.3 F5000.0\n"
+        "G1 X2 Y200.0 Z0.3 F1500.0 E15\n"
+        "G1 X2 Y200.0 Z0.4 F5000.0\n"
+        "G1 X2 Y20 Z0.4 F1500.0 E30\n"
+        "G92 E0\n"
+        "G1 Z1.0 F3000\n"
+        "M82 ;absolute extrusion mode"
+    )
+
+
+END_GCODE = (
+    "M140 S0\n"
+    "M107\n"
+    "G91 ; relative positioning\n"
+    "G1 Z5.0 F3000 ; lift nozzle safely\n"
+    "G90 ; absolute positioning\n"
+    "G1 X0 Y280 F1500 ; present finished print\n"
+    "M104 S0 ; turn off hotend\n"
+    "M140 S0 ; turn off bed\n"
+    "M106 S0 ; turn off fan\n"
+    "M84 ; disable motors\n"
+    "M82 ;absolute extrusion mode"
+)
+
+
+def audit_gcode(gcode_path: Path, expected_temp: int) -> None:
+    text = gcode_path.read_text(errors="replace")
+    lines = text.splitlines()
+    # Check for ANY mid-print M104 below expected_temp (before end gcode)
+    end_idx = max(0, len(lines) - 25)
+    bad = []
+    for idx, line in enumerate(lines[:end_idx], start=1):
+        m = re.match(r"^M104\s+S([0-9.]+)", line.strip())
+        if m:
+            t = float(m.group(1))
+            if t < expected_temp - 0.5:
+                bad.append((idx, line.strip()))
+    if bad:
+        print(f"ERROR: Found mid-print M104 temp drop(s) in {gcode_path}: {bad[:5]}", file=sys.stderr)
+        sys.exit(2)
+
+
+def patch_header(gcode_path: Path, stdout_text: str) -> dict:
+    info = {}
+    for key in ("TIME", "Filament used", "MINX", "MINY", "MINZ", "MAXX", "MAXY", "MAXZ"):
+        m = re.search(rf";{re.escape(key)}:([^\r\n]+)", stdout_text)
+        if m:
+            info[key] = m.group(1).strip()
+
+    s = gcode_path.read_text(errors="replace")
+    replacements = {
+        ";TIME:6666": f";TIME:{info.get('TIME', '6666')}",
+        ";Filament used: 0m": f";Filament used: {info.get('Filament used', '0m')}",
+        ";MINX:2.14748e+06": f";MINX:{info.get('MINX', '0')}",
+        ";MINY:2.14748e+06": f";MINY:{info.get('MINY', '0')}",
+        ";MINZ:2.14748e+06": f";MINZ:{info.get('MINZ', '0')}",
+        ";MAXX:-2.14748e+06": f";MAXX:{info.get('MAXX', '0')}",
+        ";MAXY:-2.14748e+06": f";MAXY:{info.get('MAXY', '0')}",
+        ";MAXZ:-2.14748e+06": f";MAXZ:{info.get('MAXZ', '0')}",
+    }
+    for k, v in replacements.items():
+        s = s.replace(k, v, 1)
+    gcode_path.write_text(s)
+    return info
+
+
+def main():
+    p = argparse.ArgumentParser(description="Safe Artillery Sidewinder X2 CuraEngine Slicer")
+    p.add_argument("stl", help="Input binary STL path")
+    p.add_argument("-o", "--output", required=True, help="Output .gcode path")
+    p.add_argument("--temp", type=int, required=True, help="Nozzle print temperature in C (confirm spool range!)")
+    p.add_argument("--preset", choices=sorted(PRESETS.keys()), default="interlock", help="Slicer preset")
+    p.add_argument("--bed", type=int, default=60, help="Body bed temp in C (default: 60)")
+    p.add_argument("--bed-l0", type=int, default=65, help="Layer 0 bed temp in C (default: 65)")
+    p.add_argument("--layer-height", type=float, help="Override layer height (mm)")
+    p.add_argument("--walls", type=int, help="Override wall_line_count")
+    p.add_argument("--infill", type=int, help="Override infill_sparse_density (%%)")
+    p.add_argument("--xy-offset", type=float, help="Override body xy_offset (mm)")
+    p.add_argument("--brim", type=float, help="Enable brim with width in mm (forces xy_offset_layer_0=0)")
+    p.add_argument("--supports", action="store_true", help="Enable supports (off by default)")
+    args = p.parse_args()
+
+    if not CURA_ENGINE.is_file():
+        print(f"CuraEngine not found at {CURA_ENGINE}", file=sys.stderr)
+        sys.exit(1)
+
+    stl_path = Path(args.stl)
+    if not stl_path.is_file():
+        print(f"STL not found: {stl_path}", file=sys.stderr)
+        sys.exit(1)
+
+    out_path = Path(args.output)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+
+    cfg = dict(PRESETS[args.preset])
+    if args.layer_height is not None:
+        cfg["layer_height"] = args.layer_height
+    if args.walls is not None:
+        cfg["wall_line_count"] = args.walls
+    if args.infill is not None:
+        cfg["infill_sparse_density"] = args.infill
+    if args.xy_offset is not None:
+        cfg["xy_offset"] = args.xy_offset
+    if args.brim is not None and args.brim > 0:
+        cfg["adhesion_type"] = "brim"
+        cfg["brim_width"] = args.brim
+        cfg["xy_offset_layer_0"] = 0.0
+
+    env = os.environ.copy()
+    env["CURA_ENGINE_SEARCH_PATH"] = f"{CURA_RES / 'definitions'}:{CURA_RES / 'extruders'}"
+
+    cmd = [
+        str(CURA_ENGINE),
+        "slice",
+        "-j",
+        str(CURA_RES / "definitions/artillery_sidewinder_x1.def.json"),
+        "-s", "machine_name=Artillery Sidewinder X2",
+        "-s", "machine_width=300",
+        "-s", "machine_depth=300",
+        "-s", "machine_height=400",
+        "-s", f"machine_start_gcode={build_start_gcode(args.temp, args.bed_l0)}",
+        "-s", f"machine_end_gcode={END_GCODE}",
+        "-s", "roofing_layer_count=0",
+        "-s", "flooring_layer_count=0",
+        "-s", f"layer_height={cfg['layer_height']}",
+        "-s", "layer_height_0=0.24",
+        "-s", f"wall_line_count={cfg['wall_line_count']}",
+        "-s", f"top_layers={cfg['top_layers']}",
+        "-s", f"bottom_layers={cfg['bottom_layers']}",
+        "-s", f"infill_sparse_density={cfg['infill_sparse_density']}",
+        "-s", "infill_pattern=gyroid",
+        "-s", f"infill_sparse_thickness={cfg['layer_height']}",
+        "-s", "material_diameter=1.75",
+        "-s", f"default_material_print_temperature={args.temp}",
+        "-s", f"material_print_temperature={args.temp}",
+        "-s", f"material_print_temperature_layer_0={args.temp}",
+        "-s", f"material_initial_print_temperature={args.temp}",
+        "-s", f"material_final_print_temperature={args.temp}",
+        "-s", f"cool_min_temperature={args.temp}",
+        "-s", f"material_bed_temperature={args.bed}",
+        "-s", f"material_bed_temperature_layer_0={args.bed_l0}",
+        "-s", f"material_flow={cfg['material_flow']}",
+        "-s", "material_flow_layer_0=105",
+        "-s", f"xy_offset={cfg['xy_offset']}",
+        "-s", f"xy_offset_layer_0={cfg['xy_offset_layer_0']}",
+        "-s", "retraction_enable=true",
+        "-s", "retraction_amount=0.8",
+        "-s", "retraction_speed=25",
+        "-s", "retraction_hop_enabled=false",
+        "-s", f"speed_print={cfg['speed_print']}",
+        "-s", "speed_wall_0=25",
+        "-s", "speed_wall_x=35",
+        "-s", "speed_infill=45",
+        "-s", "speed_layer_0=15",
+        "-s", "speed_travel=150",
+        "-s", "cool_fan_enabled=true",
+        "-s", "cool_fan_speed=90",
+        "-s", "cool_fan_full_layer=5",
+        "-s", "cool_min_layer_time=8",
+        "-s", f"support_enable={'true' if args.supports else 'false'}",
+        "-s", f"adhesion_type={cfg['adhesion_type']}",
+        "-s", "skirt_line_count=2",
+        "-s", "skirt_gap=4",
+        "-s", f"brim_width={cfg['brim_width']}",
+        "-s", "center_object=true",
+        "-e0",
+        "-s", "material_diameter=1.75",
+        "-s", "machine_nozzle_size=0.4",
+        "-l", str(stl_path),
+        "-o", str(out_path),
+    ]
+
+    res = subprocess.run(cmd, env=env, capture_output=True, text=True)
+    combined = res.stdout + "\n" + res.stderr
+    if res.returncode != 0:
+        print(combined[-2000:], file=sys.stderr)
+        sys.exit(res.returncode)
+
+    info = patch_header(out_path, combined)
+    audit_gcode(out_path, args.temp)
+
+    sec = int(info.get("TIME", "0"))
+    fil = info.get("Filament used", "?")
+    grams = "?"
+    if fil.endswith("m"):
+        try:
+            grams = f"{float(fil[:-1]) * 2.98:.1f}g"
+        except ValueError:
+            pass
+
+    print(
+        f"OK: {out_path} | preset={args.preset} temp={args.temp}C bed={args.bed_l0}->{args.bed}C "
+        f"| time={sec // 3600}h {(sec % 3600) // 60}m | filament={fil} (~{grams}) "
+        f"| X=[{info.get('MINX')},{info.get('MAXX')}] Y=[{info.get('MINY')},{info.get('MAXY')}] Z=[{info.get('MINZ')},{info.get('MAXZ')}] "
+        f"| M104 audit: PASS"
+    )
+
+
+if __name__ == "__main__":
+    main()

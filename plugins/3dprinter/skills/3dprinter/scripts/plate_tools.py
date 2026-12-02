@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""Zero-dependency binary STL inspection and safe Sidewinder X2 bed packing tools."""
+
+import argparse
+import math
+import struct
+import sys
+from pathlib import Path
+
+
+def read_stl(path: Path):
+    with path.open("rb") as f:
+        f.read(80)
+        n = struct.unpack("<I", f.read(4))[0]
+        return [struct.unpack("<12fH", f.read(50)) for _ in range(n)]
+
+
+def write_stl(path: Path, tris, header_text: str):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("wb") as f:
+        f.write(header_text.encode("ascii", errors="ignore")[:80].ljust(80, b"\x00"))
+        f.write(struct.pack("<I", len(tris)))
+        for t in tris:
+            f.write(struct.pack("<12fH", *t))
+
+
+def bbox(tris):
+    xs = [t[i] for t in tris for i in (3, 6, 9)]
+    ys = [t[i + 1] for t in tris for i in (3, 6, 9)]
+    zs = [t[i + 2] for t in tris for i in (3, 6, 9)]
+    return min(xs), max(xs), min(ys), max(ys), min(zs), max(zs)
+
+
+def shift_tris(tris, dx: float, dy: float, dz: float = 0.0):
+    return [
+        (
+            t[0], t[1], t[2],
+            t[3] + dx, t[4] + dy, t[5] + dz,
+            t[6] + dx, t[7] + dy, t[8] + dz,
+            t[9] + dx, t[10] + dy, t[11] + dz,
+            t[12],
+        )
+        for t in tris
+    ]
+
+
+def count_non_manifold(tris) -> int:
+    edges = {}
+    for t in tris:
+        v1 = (round(t[3], 4), round(t[4], 4), round(t[5], 4))
+        v2 = (round(t[6], 4), round(t[7], 4), round(t[8], 4))
+        v3 = (round(t[9], 4), round(t[10], 4), round(t[11], 4))
+        for a, b in ((v1, v2), (v2, v3), (v3, v1)):
+            edges[(a, b)] = edges.get((a, b), 0) + 1
+    return sum(1 for (a, b), cnt in edges.items() if cnt != 1 or edges.get((b, a), 0) != 1)
+
+
+def cmd_inspect(args):
+    exit_code = 0
+    for item in args.files:
+        p = Path(item)
+        if not p.is_file():
+            print(f"MISSING: {p}", file=sys.stderr)
+            exit_code = 1
+            continue
+        tris = read_stl(p)
+        x0, x1, y0, y1, z0, z1 = bbox(tris)
+        dx, dy, dz = x1 - x0, y1 - y0, z1 - z0
+        flags = []
+        if abs(z0) > 0.02:
+            flags.append(f"Z0_NOT_FLUSH({z0:.2f})")
+            exit_code = 1
+        if min(dx, dy) < 20.0 and dz > 15.0:
+            flags.append("TALL_NARROW->USE_BRIM(--preset tall)")
+        if max(dx, dy) > 270.0:
+            flags.append("NEAR_BED_LIMIT(>270mm)")
+        nm_str = ""
+        if args.watertight:
+            nm = count_non_manifold(tris)
+            nm_str = f" | non_manifold={nm}"
+            if nm > 0:
+                flags.append("NON_MANIFOLD")
+                exit_code = 1
+        flag_str = " | " + ", ".join(flags) if flags else " | OK"
+        print(f"{p.name:36s} | tris={len(tris):6d} | {dx:5.1f}x{dy:5.1f}x{dz:5.1f}mm | Z0={z0:.2f}{nm_str}{flag_str}")
+    return exit_code
+
+
+def cmd_pack(args):
+    """Simple shelf-packer that centers parts on the 300x300 bed and enforces >= gap clearance."""
+    items = []
+    for spec in args.parts:
+        if "*" in spec and not Path(spec).exists():
+            qty_s, path_s = spec.split("*", 1)
+            qty = int(qty_s)
+        else:
+            qty, path_s = 1, spec
+        p = Path(path_s)
+        tris = read_stl(p)
+        x0, x1, y0, y1, z0, z1 = bbox(tris)
+        # Normalize each mesh so minX=0, minY=0, minZ=0
+        norm = shift_tris(tris, -x0, -y0, -z0)
+        for k in range(qty):
+            items.append((f"{p.stem}_{k}", norm, x1 - x0, y1 - y0))
+
+    # Sort tallest Y first for clean row packing
+    items.sort(key=lambda it: it[3], reverse=True)
+    max_w = args.bed_limit
+    gap = args.gap
+    cur_x, cur_y, row_h = 0.0, 0.0, 0.0
+    placed = []
+    boxes = []
+    for name, tris, w, h in items:
+        if cur_x > 0 and cur_x + w > max_w:
+            cur_x = 0.0
+            cur_y += row_h + gap
+            row_h = 0.0
+        placed.extend(shift_tris(tris, cur_x, cur_y))
+        boxes.append((name, cur_x, cur_x + w, cur_y, cur_y + h))
+        cur_x += w + gap
+        row_h = max(row_h, h)
+
+    x0, x1, y0, y1, z0, z1 = bbox(placed)
+    span_x, span_y = x1 - x0, y1 - y0
+    if span_x > max_w or span_y > max_w:
+        print(f"ERROR: Packed span {span_x:.1f}x{span_y:.1f}mm exceeds --bed-limit {max_w}mm!", file=sys.stderr)
+        return 1
+
+    cx, cy = (x0 + x1) / 2.0, (y0 + y1) / 2.0
+    centered = shift_tris(placed, -cx, -cy)
+    out = Path(args.output)
+    write_stl(out, centered, f"Packed plate ({len(items)} parts, gap={gap}mm)")
+    print(f"OK: {out} | parts={len(items)} | tris={len(centered)} | span={span_x:.1f}x{span_y:.1f}x{z1-z0:.1f}mm | gap>={gap}mm")
+    return 0
+
+
+def main():
+    p = argparse.ArgumentParser(description="STL inspect & safe Sidewinder X2 plate packer")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    pi = sub.add_parser("inspect", help="Inspect STL dimensions, Z=0 flush, and brim warnings")
+    pi.add_argument("files", nargs="+", help="Binary STL file(s)")
+    pi.add_argument("--watertight", action="store_true", help="Also verify non_manifold == 0 edges")
+
+    pp = sub.add_parser("pack", help="Pack STLs onto a centered 300x300 plate (supports N*file.stl syntax)")
+    pp.add_argument("parts", nargs="+", help="STL paths, optionally prefixed with N* (e.g. 5*Piece_Settlement.stl)")
+    pp.add_argument("-o", "--output", required=True, help="Output combined plate STL")
+    pp.add_argument("--gap", type=float, default=8.0, help="Minimum XY clearance between parts in mm (default: 8)")
+    pp.add_argument("--bed-limit", type=float, default=260.0, help="Max XY footprint in mm (default: 260)")
+
+    args = p.parse_args()
+    sys.exit(cmd_inspect(args) if args.cmd == "inspect" else cmd_pack(args))
+
+
+if __name__ == "__main__":
+    main()

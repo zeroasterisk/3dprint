@@ -1,0 +1,16 @@
+{
+  "name": "3dprint",
+  "metadata": {
+    "pluginRoot": "./plugins"
+  },
+  "plugins": [
+    {
+      "name": "3dprinter",
+      "source": "./plugins/3dprinter",
+      "description": "Artillery Sidewinder X2 FDM 3D printing workflow: safe CuraEngine slicing, STL inspection/packing, OctoPi remote printing & webcam monitoring, and support-free Blender CAD rules.",
+      "skills": [
+        "./plugins/3dprinter/skills/3dprinter"
+      ]
+    }
+  ]
+}
