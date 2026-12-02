@@ -123,10 +123,13 @@ def make_gabled_prism_obj(name, cx, cy, z0, length, width, wall_h, roof_h, rot_z
 
 
 # ---------------------------------------------------------------------------
-# Dovetail Joint Builder (Perpendicular, Chunky, 0.28 mm Clearance)
+# Dovetail Joint Builder (Perpendicular, Chunky, Sidewinder X2 Calibrated)
 # ---------------------------------------------------------------------------
 def make_dovetail_prism(name, origin_2d, radial_dir, protrude_dir, z0, z1, is_female=False):
-    c = 0.14 if is_female else -0.14
+    # Calibrated via 3mm curved dovetail test on Sidewinder X2 Matte PLA (2-curve winner):
+    # Female kept at +0.14 (matches Plate 0); Male shrunk by -0.68 (-0.14 base - 0.54 extra)
+    # so new borders slide effortlessly into both new AND Plate 0 female sockets.
+    c = 0.14 if is_female else -0.68
     neck_h = 4.2 + c
     tail_h = 7.0 + c
     depth = 10.0 + c
