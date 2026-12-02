@@ -325,6 +325,17 @@ def cmd_purge(args, cfg):
     return 1
 
 
+def cmd_present(args, cfg):
+    """Lift Z and slide bed forward out from under the gantry for an unobstructed webcam view."""
+    cmds = ["G91", "G1 Z15 F600", "G90", "G1 X0 Y260 F1500"]
+    st, data = api_request(cfg, "POST", "/api/printer/command", data={"commands": cmds})
+    if st == 204:
+        print("Presented bed forward (Z+15, X0 Y260).")
+        return 0
+    print(f"HTTP {st}: {data}", file=sys.stderr)
+    return 1
+
+
 def cmd_snapshot(args, cfg):
     st, data = api_request(cfg, "GET", "/webcam/?action=snapshot", timeout=15)
     if st != 200 or not isinstance(data, bytes):
@@ -386,6 +397,8 @@ def main():
     p_snap = sub.add_parser("snapshot", help="Download a webcam snapshot")
     p_snap.add_argument("output", help="Output JPEG path")
 
+    sub.add_parser("present", help="Lift Z+15 and slide bed forward for unobstructed webcam view")
+
     p_url = sub.add_parser("set-url", help="Persist OctoPi base URL in config")
     p_url.add_argument("url", help="Base URL, e.g. http://octopi.local")
 
@@ -404,6 +417,7 @@ def main():
         "job": cmd_job,
         "gcode": cmd_gcode,
         "purge": cmd_purge,
+        "present": cmd_present,
         "snapshot": cmd_snapshot,
         "set-url": cmd_set_url,
     }

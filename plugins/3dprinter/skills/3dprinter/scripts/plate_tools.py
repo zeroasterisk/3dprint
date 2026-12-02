@@ -134,6 +134,29 @@ def cmd_pack(args):
     return 0
 
 
+def cmd_ztest(args):
+    """Generate a 40x40x0.24mm single-layer first-layer squish verification square."""
+    half = args.size / 2.0
+    x0, x1, y0, y1, z0, z1 = -half, half, -half, half, 0.0, args.height
+    v = [
+        (x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0),
+        (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1),
+    ]
+    faces = [
+        ((0, 0, -1), 0, 2, 1), ((0, 0, -1), 0, 3, 2),
+        ((0, 0,  1), 4, 5, 6), ((0, 0,  1), 4, 6, 7),
+        ((0, -1, 0), 0, 1, 5), ((0, -1, 0), 0, 5, 4),
+        ((0,  1, 0), 2, 3, 7), ((0,  1, 0), 2, 7, 6),
+        ((-1, 0, 0), 3, 0, 4), ((-1, 0, 0), 3, 4, 7),
+        (( 1, 0, 0), 1, 2, 6), (( 1, 0, 0), 1, 6, 5),
+    ]
+    tris = [(*nrm, *v[a], *v[b], *v[c], 0) for nrm, a, b, c in faces]
+    out = Path(args.output)
+    write_stl(out, tris, f"{args.size:.0f}x{args.size:.0f}x{args.height:.2f}mm First-Layer Z-Test")
+    print(f"OK: {out} | {args.size:.0f}x{args.size:.0f}x{args.height:.2f}mm (12 tris, watertight)")
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser(description="STL inspect & safe Sidewinder X2 plate packer")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -148,8 +171,18 @@ def main():
     pp.add_argument("--gap", type=float, default=8.0, help="Minimum XY clearance between parts in mm (default: 8)")
     pp.add_argument("--bed-limit", type=float, default=260.0, help="Max XY footprint in mm (default: 260)")
 
+    pz = sub.add_parser("ztest", help="Generate a fast single-layer Z-offset squish test square")
+    pz.add_argument("-o", "--output", default="/tmp/Test_FirstLayer_Square_40mm.stl", help="Output STL path")
+    pz.add_argument("--size", type=float, default=40.0, help="Square width/depth in mm (default: 40)")
+    pz.add_argument("--height", type=float, default=0.24, help="Layer height in mm (default: 0.24)")
+
     args = p.parse_args()
-    sys.exit(cmd_inspect(args) if args.cmd == "inspect" else cmd_pack(args))
+    if args.cmd == "inspect":
+        sys.exit(cmd_inspect(args))
+    elif args.cmd == "pack":
+        sys.exit(cmd_pack(args))
+    else:
+        sys.exit(cmd_ztest(args))
 
 
 if __name__ == "__main__":

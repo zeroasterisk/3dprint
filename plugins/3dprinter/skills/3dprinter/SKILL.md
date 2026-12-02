@@ -32,13 +32,15 @@ All paths are relative to this skill directory (`plugins/3dprinter/skills/3dprin
 # 1. Inspect STLs (bbox, Z=0 flush, watertight, flags tall/narrow bases needing brim)
 scripts/plate_tools.py inspect <file1.stl> [file2.stl ...]
 scripts/plate_tools.py pack <a.stl> <b.stl> -o plate.stl [--gap 10]
+scripts/plate_tools.py ztest -o /tmp/ztest.stl   # 2-min 40x40x0.24mm Layer-0 squish check
 
 # 2. Safe Sidewinder X2 slicer (enforces cool_min_temperature, M104 audit, header patch)
 scripts/slice_x2.py <input.stl> -o <out.gcode> --temp <C> --preset <flat|interlock|tall>
 
-# 3. OctoPi control, real gyroid-aware ETA, history, webcam, and nozzle purge
+# 3. OctoPi control, real gyroid-aware ETA, history, webcam, bed present, and nozzle purge
 scripts/octopi.py status
 scripts/octopi.py snapshot /tmp/bed.jpg
+scripts/octopi.py present                    # Lift Z+15 & slide bed forward for clear view
 scripts/octopi.py eta <local.gcode>          # True layer + real ETA (immune to gyroid byte-bias)
 scripts/octopi.py history                    # Recent OctoPi prints & durations
 scripts/octopi.py upload <file.gcode> --folder alan --select --print
@@ -61,5 +63,8 @@ scripts/octopi.py purge --temp 220 --amount 50
 1. **Pre-Start:** Inspect `octopi.py snapshot` to confirm a clear bed. Once Alan approves prepping + starting, chain straight into upload & start without stalling.
 2. **Early-Layer Watchdog (Critical First 30 Min):** Use `schedule` (`*/5 * * * *`, `MaxIterations: 6`) to inspect webcam snapshots every 5 minutes through Layer 0–1. Verify solid fill (not wispy outlines) and zero lifting — cancel immediately if peeling or spaghetti appears.
 3. **Mid-Print & Completion:** Once Layers 0–1 are solid, switch to hourly checks and use `octopi.py eta <local.gcode>` for real time remaining (OctoPrint's built-in ETA lies wildly on gyroid infill). At completion, confirm heaters `0 °C`, inspect final snapshot, and remind Alan to let the glass bed cool to `<= 30 °C`.
-4. **Webcam Humility:** The single top-down camera cannot see directly beneath the extruder head at front-left — never diagnose a clog purely from a blocked purge view; check Layer 0 fill across the open bed instead.
+4. **Failure Triage & Z-Offset Walkthrough (Walk Alan Through Basics Clearly):**
+   * **Webcam humility:** The single top-down camera cannot see directly beneath the extruder head at front-left — never diagnose a clog from a blocked purge view; run `octopi.py present` + `snapshot` to inspect the open bed.
+   * **Mid-air extrude OK + translucent/ghostly Layer 0 tracks = `Z-offset` too low** (nozzle sealed against glass), NOT a clog. Guide Alan step-by-step on the touchscreen (**`ReadyPrint > Tool > More`** — note `Z+0.025` gives no number/beep!): paper on center → tap **`Z=0`** → tap **`Z+0.025`** (UP) or **`Z-0.025`** (DOWN) until light scratchy drag → tap **`EEPROM SAVE` (`M500`)**.
+   * **Verify before long runs:** After any Z-offset or bed adjustment, run a 2-minute `plate_tools.py ztest` square and confirm solid opaque Layer 0 on webcam before starting multi-hour prints.
 5. **Repo Discipline:** Commit and push skill, script, profile, and STL updates to `zeroasterisk/3dprint`. Only `~/.config/octopi/config.json` stays local.
