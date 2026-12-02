@@ -43,7 +43,9 @@ These rules exist to prevent the three most common Sidewinder X2 print failures 
    * Bottom elephant-foot chamfer: `0.40–0.50 mm` at `45°` on all base perimeters so first-layer squish never binds joints.
 
 4. **Bed Adhesion & Safe Removal on the Glass Bed**
-   * **Use `Skirt` (`2` loops, `4 mm` distance) — NOT `Brim`** for flat tiles, towers, and wide-base prints (`brim_width = 0`). Only enable a small brim for tall, narrow-footprint parts.
+   * **Wide flat parts** (tiles, sea borders, terrain hexes, towers): **Use `Skirt` (`2` loops, `4 mm` distance) — NOT `Brim`** (`brim_width = 0`).
+   * **Tall / narrow-footprint figures** (base `< 20 mm`, height `> 15 mm` — e.g. Catan Knights, Cities, Metropolis, Wizards): **ALWAYS enable a `4 mm` brim** (`adhesion_type = brim`, `brim_width = 4.0`) and keep **`xy_offset_layer_0 = 0.0`**. Never shrink Layer 0 (`xy_offset_layer_0 < 0`) without a brim on small chamfered bases, or nozzle drag will pop them loose and cause spaghetti.
+   * **Interlocking Precision Parts (Catan / Matte PLA):** Use **`material_flow = 100%`** + **`xy_offset = -0.10 mm`** (`4` walls, `25%` gyroid, `5` top/bottom layers) for durable, smooth-fitting joints instead of `103%` flow (which swells Matte PLA walls by `~0.10–0.15 mm` per side).
    * **Release technique:** Always let the tempered glass bed cool completely (`<= 28–30 °C`) before prying — PLA self-releases cleanly once cool. Painter's tape / blue tape or thin glue stick can also be used as a release interface.
 
 ---
