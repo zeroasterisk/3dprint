@@ -21,7 +21,7 @@ Use the bundled zero-dependency CLIs in `scripts/` instead of writing ad-hoc she
 ## Hardware Profile (Source of Truth)
 
 * **Printer:** Artillery Sidewinder X2 *(never X1)* · `300 × 300 × 400 mm` · `0.4 mm` Volcano direct-drive (`0.8 mm` retraction @ `25 mm/s`, `0` Z-hop)
-* **Bed:** Tempered glass ultrabase with slight center crown → always run `G28` + `G29` + `M420 S1` ABL, wipe with IPA after ~5–6 prints, and print **Layer 0** at `0.24 mm`, `105%` flow, `15 mm/s`, `65 °C` (`60 °C` body) so outer edges stick cleanly.
+* **Bed:** Tempered glass ultrabase with slight center crown → always run `G28` + `G29` + `M420 S1` ABL, wipe with IPA after ~5–6 prints, and print **Layer 0** at `0.24 mm`, `100%` flow, `15 mm/s`, `65 °C` (`60 °C` body) so outer edges stick cleanly.
 * **OctoPi:** `http://octopi.local` (Tailscale `100.117.250.121`), creds local-only in `~/.config/octopi/config.json` (`chmod 600`).
 
 ## Bundled CLI Utilities

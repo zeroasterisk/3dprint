@@ -222,7 +222,7 @@ def main():
         "-s", f"material_bed_temperature={args.bed}",
         "-s", f"material_bed_temperature_layer_0={args.bed_l0}",
         "-s", f"material_flow={cfg['material_flow']}",
-        "-s", "material_flow_layer_0=105",
+        "-s", "material_flow_layer_0=100",
         "-s", f"xy_offset={cfg['xy_offset']}",
         "-s", f"xy_offset_layer_0={cfg['xy_offset_layer_0']}",
         "-s", "retraction_enable=true",
