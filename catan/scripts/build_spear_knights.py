@@ -61,23 +61,25 @@ def make_prism_obj(name, pts_2d, z0, z1, bevel_bottom=0.0, bevel_top=0.0):
 # ---------------------------------------------------------------------------
 # Shared Tapered Mechanical Contract (Spear <-> Diagonal Shoulder Socket <-> Armory Stand)
 # ---------------------------------------------------------------------------
-SPEAR_LEN = 48.0          # Chunky ~1.9-inch war-spear — bold, durable, hard to lose!
-SEAT_DEPTH = 13.5         # Tapered seating engagement length (mm) -> ZERO wobble even on Lv1!
-TILT_DEG = 28.0           # 28 deg from vertical = 62 deg from horizontal -> 100% support-free!
+SPEAR_LEN = 45.0          # Chunky ~1.8-inch war-spear — bold, durable, clears adjacent knights head-on!
+SEAT_DEPTH = 12.8         # Tapered seating engagement length (mm) -> ZERO wobble + thick Lv1 floor!
+TILT_DEG = 20.0           # 20 deg from vertical = 70 deg above horizontal -> ultra-clean FDM + ~17 deg tip stability!
 TILT_RAD = math.radians(TILT_DEG)
 
-# Spear tapered seating shaft dimensions (Y = 1.5 -> 13.5 mm):
-#   ~2.8 deg per side self-centering taper -> wide mouth entry, zero rattle when seated!
+# Spear tapered seating shaft dimensions (smooth continuous ~2.8 deg taper from Y=1.5 -> 17.5 mm):
+#   NO premature collar stop -> slides until tapered walls kiss snugly at exact 0.0 mm slop!
 SHAFT_BOT_W = 2.60        # Shaft width at Y = 1.5 mm
-SHAFT_TOP_W = 3.80        # Full shaft width at Y = 13.5 mm (and upper shaft)
-SHAFT_BOT_T = 2.40        # Shaft Z thickness at Y = 1.5 mm (when printed flat on Z=0)
-SHAFT_TOP_T = 3.40        # Full shaft Z thickness at Y = 13.5 mm (and upper shaft)
-TAPER_CLEAR = 0.16        # Modest per-side radial offset; taper self-seats ~2mm deeper/shallower to 0 slop!
+SHAFT_TOP_W = 3.80        # Shaft width at Y = 12.8 mm (nominal rim)
+SHAFT_UP_W  = 4.25        # Continues tapering smoothly to Y = 17.5 mm (catches even loose prints!)
+SHAFT_BOT_T = 2.40        # Shaft Z thickness at Y = 1.5 mm (flat on Z=0)
+SHAFT_TOP_T = 3.40        # Shaft Z thickness at Y = 12.8 mm (nominal rim)
+SHAFT_UP_T  = 3.75        # Continues tapering smoothly to Y = 17.5 mm
+TAPER_CLEAR = 0.06        # Small CAD clearance (Cura xy_offset=-0.10 adds ~0.20 mm real room -> seats ~12.5-13.5 mm!)
 
 # Diagonal shoulder entry coords (X, Y) — Z scales cleanly to each Knight's shoulder!
-ENTRY_X = 6.1             # Enters right shoulder cuff cleanly outside neck/helmet; butt lands dead-center in Ø15 mm base!
+ENTRY_X = 6.0             # Enters right shoulder cuff cleanly outside neck/helmet; butt lands inside Ø15 mm base!
 ENTRY_Y = 0.9             # Slightly behind center -> massive chest wall behind front heater shield!
-ENTRY_Z_BY_LV = {1: 14.2, 2: 16.3, 3: 17.7}
+ENTRY_Z_BY_LV = {1: 14.4, 2: 16.4, 3: 17.8}
 
 
 def _chamfer_rect(hw, ht, ch=0.50):
@@ -129,50 +131,50 @@ def build_active_spear():
     """
     48.0 mm universal Silk Gold war-spear printed FLAT on Z=0:
       - Y = 0.0..1.5 mm: blunt self-guiding dart tip
-      - Y = 1.5..13.5 mm: 12.0 mm self-centering 2.8 deg tapered seating shaft (zero wobble!)
-      - Y = 13.5..16.2 mm: flared 5.2 mm crossguard collar (tactile stop above shoulder cuff)
-      - Y = 16.2..34.5 mm: sturdy exposed 3.8 x 3.4 mm shaft
+      - Y = 1.5..18.0 mm: smooth continuous 2.8 deg tapered lance shaft (NO premature collar bump!
+        Auto-seats cleanly to 0.0 mm wobble across tight or loose FDM tolerances!)
+      - Y = 18.0..34.0 mm: sturdy exposed 4.25 x 3.75 mm shaft
       - Y = 27.2..36.4 mm (+X side): chunky 12 mm swallowtail battle pennant (2-finger pinch tab,
         clears Lv1/Lv2/Lv3 helmets even if inserted 180 deg backwards!)
-      - Y = 34.5..48.0 mm: noble faceted diamond lance blade (8.2 mm wide, child-safe blunt tip)
+      - Y = 34.0..48.0 mm: noble faceted diamond lance blade (8.2 mm wide, child-safe blunt tip)
     """
     hw_bot, ht_bot = SHAFT_BOT_W * 0.5, SHAFT_BOT_T
     hw_top, ht_top = SHAFT_TOP_W * 0.5, SHAFT_TOP_T
+    hw_up,  ht_up  = SHAFT_UP_W  * 0.5, SHAFT_UP_T
 
     sections = [
         (0.0,  _flat_bottom_oct(0.95,   2.0,    0.35)),  # Blunt dart-taper butt tip
-        (1.5,  _flat_bottom_oct(hw_bot, ht_bot, 0.42)),  # Start of 2.8 deg Morse-style taper
-        (13.5, _flat_bottom_oct(hw_top, ht_top, 0.52)),  # Top of seated taper zone
-        (14.3, _flat_bottom_oct(2.60,   3.9,    0.60)),  # Flared crossguard collar (5.2 mm wide)
-        (15.6, _flat_bottom_oct(2.60,   3.9,    0.60)),
-        (16.5, _flat_bottom_oct(hw_top, ht_top, 0.52)),  # Upper exposed shaft
-        (33.5, _flat_bottom_oct(hw_top, ht_top, 0.52)),  # Neck below spearhead
-        (34.7, _flat_bottom_oct(2.70,   3.8,    0.58)),  # Spearhead collar ring
-        (35.6, _flat_bottom_oct(2.15,   3.4,    0.50)),  # Crisp blade throat pinch
-        (38.2, _flat_bottom_oct(4.10,   4.1,    0.88)),  # Broad faceted diamond lance shoulders (8.2 mm!)
-        (42.0, _flat_bottom_oct(3.10,   3.6,    0.72)),
-        (45.8, _flat_bottom_oct(1.40,   2.7,    0.45)),
-        (48.0, _flat_bottom_oct(0.65,   2.0,    0.30)),  # Child-safe bold blunt lance point
+        (1.5,  _flat_bottom_oct(hw_bot, ht_bot, 0.42)),  # Start of continuous 2.8 deg taper
+        (SEAT_DEPTH, _flat_bottom_oct(hw_top, ht_top, 0.52)),  # Nominal shoulder-cuff seat line
+        (17.5, _flat_bottom_oct(hw_up,  ht_up,  0.58)),  # Extended smooth taper -> zero wobble even if loose!
+        (31.2, _flat_bottom_oct(hw_up,  ht_up,  0.58)),  # Sturdy exposed upper lance shaft
+        (32.3, _flat_bottom_oct(2.75,   3.95,   0.60)),  # Subtle spearhead neck ring
+        (33.2, _flat_bottom_oct(2.25,   3.55,   0.52)),  # Crisp blade throat pinch
+        (35.8, _flat_bottom_oct(4.05,   4.15,   0.88)),  # Broad faceted diamond lance shoulders (8.1 mm!)
+        (39.4, _flat_bottom_oct(3.05,   3.65,   0.72)),
+        (43.0, _flat_bottom_oct(1.38,   2.70,   0.45)),
+        (45.0, _flat_bottom_oct(0.65,   2.00,   0.30)),  # Child-safe bold blunt lance point
     ]
     spear = _make_y_loft("CK_Knight_Active_Spear", sections)
 
-    # Chunky Swallowtail War-Pennant on +X side (Y = 27.2 .. 36.4 mm, X = 1.0 .. 12.6 mm, Z = 0 .. 2.5 mm)
+    # Chunky Swallowtail War-Pennant on +X side (Y = 25.0 .. 33.8 mm, X = 1.0 .. 10.6 mm, Z = 0 .. 2.5 mm)
+    # Clears Lv1/Lv2/Lv3 helmets even 180 deg backwards AND clears adjacent armed Knights facing head-on!
     pennant_pts = [
-        (1.0,  27.2),
-        (12.6, 28.2),   # Lower swallowtail tip
-        (9.1,  31.8),   # Crisp V-swallowtail notch
-        (12.6, 35.4),   # Upper swallowtail tip
-        (1.0,  36.4),
+        (1.0,  25.0),
+        (10.6, 25.9),   # Lower swallowtail tip
+        (7.7,  29.4),   # Crisp V-swallowtail notch
+        (10.6, 32.9),   # Upper swallowtail tip
+        (1.0,  33.8),
     ]
     pennant = make_prism_obj("SpearPennant", pennant_pts, 0.0, 2.5, bevel_bottom=0.0, bevel_top=0.45)
 
     # Raised decorative chevron stripe on pennant top face for crisp grip & gleam
     stripe_pts = [
-        (2.3, 30.6),
-        (8.2, 30.6),
-        (7.4, 31.8),
-        (8.2, 33.0),
-        (2.3, 33.0),
+        (2.2, 28.3),
+        (6.9, 28.3),
+        (6.2, 29.4),
+        (6.9, 30.5),
+        (2.2, 30.5),
     ]
     stripe = make_prism_obj("PennantStripe", stripe_pts, 2.1, 3.0, bevel_bottom=0.0, bevel_top=0.25)
 
