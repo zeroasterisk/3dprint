@@ -90,6 +90,96 @@
     "desc": "Rigid 184\u00d794 mm tracker with 1-2..1-6 die cues, Lv3 abilities, M/M+ crowns & Reserve Silos."
   },
   {
+    "file": "CK_Knight_Active_Spear.stl",
+    "tris": 246,
+    "size_kb": 12.1,
+    "dims": [
+      16.7,
+      50.0,
+      4.1
+    ],
+    "title": "Active Knight Spear (Universal)",
+    "category": "Knights & Spears",
+    "qty": 24,
+    "color": "#e0ae2e",
+    "filament": "Silk Gold (Universal)",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "50 mm chunky flat-printed Silk Gold war-spear with dart-taper butt, tactile crossguard stop, diamond lance head & 12 mm swallowtail pinch pennant (clears all Lv1–3 helmets even backwards)."
+  },
+  {
+    "file": "CK_Knight_Lv1_Spear.stl",
+    "tris": 706,
+    "size_kb": 34.6,
+    "dims": [
+      19.0,
+      13.8,
+      21.5
+    ],
+    "title": "Spear-Knight Lv1 (Basic)",
+    "category": "Knights & Spears",
+    "qty": 8,
+    "color": "#2462c8",
+    "filament": "4 Player Colors",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "21.5 mm Lv1 Knight on wide Ø14 mm stable base with sculpted right-side 45° funnel spear holster & V-shield (I)."
+  },
+  {
+    "file": "CK_Knight_Lv2_Spear.stl",
+    "tris": 932,
+    "size_kb": 45.6,
+    "dims": [
+      19.0,
+      13.8,
+      25.6
+    ],
+    "title": "Spear-Knight Lv2 (Strong)",
+    "category": "Knights & Spears",
+    "qty": 8,
+    "color": "#2462c8",
+    "filament": "4 Player Colors",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "25.6 mm Lv2 Knight on Ø14 mm base with mohawk crest, pauldrons, 45° funnel spear holster & shield (II)."
+  },
+  {
+    "file": "CK_Knight_Lv3_Spear.stl",
+    "tris": 1100,
+    "size_kb": 53.8,
+    "dims": [
+      19.0,
+      13.8,
+      29.2
+    ],
+    "title": "Spear-Knight Lv3 (Mighty)",
+    "category": "Knights & Spears",
+    "qty": 8,
+    "color": "#2462c8",
+    "filament": "4 Player Colors",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "29.2 mm Lv3 Royal Knight on Ø14 mm base with 3-point crown, plume, cape, 45° funnel spear holster & greatshield (III)."
+  },
+  {
+    "file": "CK_Spear_Armory_Stand.stl",
+    "tris": 920,
+    "size_kb": 45.0,
+    "dims": [
+      109.6,
+      41.6,
+      13.0
+    ],
+    "title": "Spear Armory Stand (12-Slot)",
+    "category": "Knights & Spears",
+    "qty": 2,
+    "color": "#30343c",
+    "filament": "Charcoal / Black",
+    "layer_height": "0.20mm",
+    "m600": null,
+    "desc": "Anti-loss medieval weapons rack holding 12× Active Spears upright in 45° funnel sockets (16 mm pitch) for instant table grab & box count."
+  },
+  {
     "file": "CK_Knight_Active_Ring.stl",
     "tris": 322,
     "size_kb": 15.8,

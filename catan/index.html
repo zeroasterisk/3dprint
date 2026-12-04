@@ -189,7 +189,7 @@
             zero magnets required, zero supports (<code>≤ 45°</code>), zero glue, and single-extruder <code>M600</code> 2-color relief tokens &amp; dashboards.
           </p>
           <div class="pills">
-            <span class="pill gold">48 Manifold STLs · 239 Core Pieces</span>
+            <span class="pill gold">53 Manifold STLs · 241 Core Pieces</span>
             <span class="pill green">9.7/10 Independent Review</span>
             <span class="pill">0% Supports · 0 Glue</span>
             <span class="pill">80 mm Hex Pitch</span>
@@ -213,14 +213,14 @@
       <!-- INTERACTIVE 3D STL VISUALIZER -->
       <section id="visualizer">
         <div class="section-hdr">
-          <h2>Interactive 3D STL Visualizer (All 48 Parts)</h2>
+          <h2>Interactive 3D STL Visualizer (All 53 Parts)</h2>
           <span>Click any part to inspect in real-time 3D · Drag to orbit · Scroll to zoom</span>
         </div>
 
         <div class="viewer-layout">
           <aside class="sidebar">
             <div class="search-box">
-              <input id="searchInput" type="text" placeholder="Filter 48 STLs (e.g. Knight, Metropolis, Harbor)..." />
+              <input id="searchInput" type="text" placeholder="Filter 53 STLs (e.g. Spear, Knight, Metropolis)..." />
               <div class="cat-pills" id="catPills"></div>
             </div>
             <div class="model-list" id="modelList"></div>
@@ -262,6 +262,14 @@
           <span>Click any render to zoom full-screen</span>
         </div>
         <div class="gallery">
+          <div class="gal-item" onclick="openLightbox('renders/pieces_spear_knights_showcase.png')">
+            <img src="renders/pieces_spear_knights_showcase.png" loading="lazy" alt="Ergonomic Spear-Knights & Armory Stand Showcase" />
+            <div class="gal-cap">NEW: Ergonomic Spear-Knights (Lv1–3), Flat Spear &amp; 12-Slot Armory Stand</div>
+          </div>
+          <div class="gal-item" onclick="openLightbox('renders/pieces_spear_knights_closeup.png')">
+            <img src="renders/pieces_spear_knights_closeup.png" loading="lazy" alt="Spear Drop-In Funnel Close-Up" />
+            <div class="gal-cap">NEW: Self-Guiding Dart-Butt Spear + 45° Funnel Holster Close-Up</div>
+          </div>
           <div class="gal-item" onclick="openLightbox('renders/final_full_game_hero.png')">
             <img src="renders/final_full_game_hero.png" loading="lazy" alt="Full Live-Game Hero" />
             <div class="gal-cap">Full 4-Player Live-Game Hero</div>
@@ -502,11 +510,14 @@
       renderer.render(scene, camera);
     })();
 
-    // Load models.json & build sidebar
+    // Load models.json & build sidebar (supports ?model=<file> and ?cat=<category>)
     const models = await fetch("models.json").then((r) => r.json());
     const categories = ["All", ...new Set(models.map((m) => m.category))];
-    let activeCat = "All";
-    let activeFile = "Hex_Mountains.stl";
+    const params = new URLSearchParams(window.location.search);
+    const reqCat = params.get("cat");
+    const reqModel = params.get("model");
+    let activeCat = (reqCat && categories.includes(reqCat)) ? reqCat : "All";
+    let activeFile = (reqModel && models.some((m) => m.file === reqModel)) ? reqModel : "Hex_Mountains.stl";
 
     const catPills = document.getElementById("catPills");
     const modelList = document.getElementById("modelList");

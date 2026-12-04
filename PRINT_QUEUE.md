@@ -29,7 +29,7 @@
 6. **Ocean / Royal Blue** — Catan Tolerance Gate, Sea Frame, Barbarian Track, Blue Player Set, Politics Metropolis, Harbor `M600` top
 7. **Terracotta / Red-Brown** — Catan Hills (`3× Hex_Hills`)
 8. **Sand / Tan** — Catan Desert (`1× Hex_Desert`)
-9. **Silk / Metallic Gold** — Catan `24×` Active Knight Collars, Trade Metropolis, Yellow Pegs, Defender VP `M600` top
+9. **Silk / Metallic Gold** — Catan `24×` Active Knight Spears (universal), Trade Metropolis, Yellow Pegs, Defender VP `M600` top
 10. **Bright Red** — Catan Red Player Set, `6 & 8` Number Token `M600` top
 11. **Orange** & **Purple** — Catan Orange Player Set, Catan Merchant (or reuse any accent color for Merchant)
 
@@ -47,10 +47,11 @@
 - [x] **Done (Dec 1, `10h 31m`, `~110 g`):** **TOLERANCE GATE — Catan Plate 0** (`flow=103%`, `xy_offset=0`). **Finding:** Knight+Collar fit; Dovetail & Metropolis too tight, City Wall slightly tight → switched Catan profile to **`flow=100%`, `xy_offset=-0.10 mm`, `xy_offset_layer_0=-0.15 mm`, `4 walls`, `25% gyroid`, `5 top/bottom`**.
 - [x] **Done w/ Partial Detachment (Dec 2, `3h 06m`, `~21 g`):** **Catan Blue Player + Calibrated Fit Test** (`catan/gcode/ASX2_Catan_Blue_Player_And_FitTest.gcode`) — **15× Roads**, Settlements, and **all 3 Fit-Test pieces (`CK_City_Wall`, `Piece_City`, `CK_Metropolis_Politics`)** finished cleanly; 2–3 tall narrow Knights popped loose on the glass bed *(lesson: enable a `4 mm` brim for tall narrow-base pieces when `xy_offset_layer_0 = -0.15 mm`)*.
 - [x] **Done (Dec 2):** **Dovetail Calibration Tests** (`3 mm` ladder + curved tabs) — locked **2-curve male dovetail (`-0.68 mm` male, `+0.14 mm` female)** into `build_board_core.py` & regenerated all 5 Sea Frame STLs.
-- [ ] **In Progress (Dec 2 `~11:00 AM` → `~9:00 PM`, `9h 42m`, `~103 g`):** **Sea Frame Batch 1 (`1× Sea_Border_A` + `1× Sea_Border_B`)** (`catan/gcode/ASX2_Catan_Sea_Frame_Pair.gcode`, `flow=100%`, `xy_offset=-0.10 mm`, 4 walls, 2-curve dovetail) — test tabs tonight!
-- [ ] **Next Evening (`~1.5–2 hrs`, `4 mm` brim):** Remaining Blue Player pieces (`3× Piece_City`, `2× CK_City_Wall`, `4× Blue CK_Tracker_Peg`, + missing Knights/Settlements).
-- [ ] **Next Overnight (`~10.5 hrs`):** **Sea Frame Batch 2** (`1× Sea_Border_A`, `1× Sea_Border_B`, `1× CK_Barbarian_Track`, `2× Sea_Border_Dock_Plug`) → **entire 6-piece Catan Sea Frame DONE!**
-- [ ] **Next Daytime (`~3–4 hrs`):** **Pasta Playset Plates 1 & 2** — Barilla-Blue Pasta Box + Bottom.
+- [x] **Done (Dec 3, `~10 hrs`, `~104 g`):** **Sea Frame Batch 1 (`1× Sea_Border_A` + `1× Sea_Border_B`)** (`catan/gcode/ASX2_Catan_Sea_Frame_Pair_v2.gcode`, 2-curve dovetail) — **printed great & fits both new and Plate 0 borders!**
+- [x] **Done (Dec 4, `13h 45m`, `~147 g`):** **Sea Frame Batch 2** (`catan/gcode/ASX2_Catan_Sea_Frame_Batch2.gcode` — `1× Sea_Border_A`, `1× Sea_Border_B`, `1× CK_Barbarian_Track`, `2× Sea_Border_Dock_Plug`) → **entire 6-piece Catan Sea Frame + Barbarian Track 100% DONE!**
+- [ ] **Next (Fit-First Gate, `~35 min`, `--preset tall`):** **Spear-Knight Ergonomics Fit Test** (`1× CK_Knight_Lv1_Spear` + `1× CK_Knight_Active_Spear` flat) once Alan reviews the new Spear-Knight Blender models on GitHub Pages!
+- [ ] **Follow-up Matte Blue Batch (`~2.5 hrs`, `--preset tall` / `4 mm` brim):** Remaining Blue Player pieces (`1× Piece_Settlement`, `3× Piece_City`, `2× CK_City_Wall`, `2× CK_Knight_Lv1_Spear`, `2× CK_Knight_Lv2_Spear`, `2× CK_Knight_Lv3_Spear`, `4× Blue CK_Tracker_Peg`; all 15 Roads & Metropolis already done!) → **Matte Blue Catan 100% DONE!**
+- [ ] **Optional on Matte Blue (`~3–4 hrs`):** **Pasta Playset Plates 1 & 2** — Barilla-Blue Pasta Box + Bottom.
 
 ### Spool Run 4: **Silver** *(Finish Wandering Towers Board + Pasta Funny Fork + Catan Mountains)*
 - [ ] **Daytime (~1 hr):** **Pasta Playset Plate 5** — Funny Fork (`111 mm`, stainless-steel Silver).
@@ -95,7 +96,7 @@
 - [ ] **Gray / Silver** — Daytime (`~1 hr`): **Pasta Playset Plate 5** (Funny Fork) · Overnight (`~6.5 hrs`): `3× Hex_Mountains` (`0.16 mm`).
 - [ ] **Terracotta / Red-Brown** — Overnight (`~6 hrs`): `3× Hex_Hills` (`0.16 mm`).
 - [ ] **Sand / Tan + Purple + Orange** — Morning (`~2.2 hrs`, Sand): `1× Hex_Desert` · Late Morning (`~45 min`, Purple): `1× CK_Merchant` · Afternoon (`~4 hrs`, Orange): **Orange Player Set** (33 pcs, `0.16 mm`).
-- [ ] **Silk / Metallic Gold** — Morning (`~2.5 hrs`): `24× CK_Knight_Active_Ring` + `1× CK_Metropolis_Trade` + `4× Yellow CK_Tracker_Peg` (`0.16 mm`).
+- [ ] **Silk / Metallic Gold** — Morning (`~2.5 hrs`): `24× CK_Knight_Active_Spear` (flat) + `1× CK_Metropolis_Trade` + `4× Yellow CK_Tracker_Peg` (`0.16 mm`), plus `1–2× CK_Spear_Armory_Stand` in Black/Charcoal.
 - [ ] **Bright Red** — Morning (`~4 hrs`): **Red Player Set** (33 pcs, `0.16 mm`).
 - [ ] **White** *(if not done in Phase 1)* — Morning (`~4 hrs`): **White Player Set** (33 pcs, `0.16 mm`).
 
