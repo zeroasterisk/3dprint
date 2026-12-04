@@ -91,12 +91,12 @@
   },
   {
     "file": "CK_Knight_Active_Spear.stl",
-    "tris": 212,
-    "size_kb": 10.4,
+    "tris": 218,
+    "size_kb": 10.7,
     "dims": [
-      14.7,
-      45.0,
-      4.2
+      14.1,
+      41.5,
+      4.0
     ],
     "title": "Active Knight Spear (Universal)",
     "category": "Knights & Spears",
@@ -105,16 +105,16 @@
     "filament": "Silk Gold (Universal)",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "45 mm chunky flat-printed Silk Gold war-spear with collarless 2.8° continuous taper (auto-seats to zero wobble!), diamond lance head & 10 mm swallowtail pinch pennant (clears adjacent Knights & backwards drop-in)."
+    "desc": "41.5 mm chunky flat-printed Silk Gold war-spear with proven 2.8° collarless taper (zero wobble, prints brimless!), diamond lance head & swallowtail pinch pennant."
   },
   {
     "file": "CK_Knight_Lv1_Spear.stl",
-    "tris": 710,
-    "size_kb": 34.8,
+    "tris": 918,
+    "size_kb": 44.9,
     "dims": [
-      17.0,
-      15.0,
-      21.8
+      18.0,
+      18.0,
+      21.9
     ],
     "title": "Spear-Knight Lv1 (Basic)",
     "category": "Knights & Spears",
@@ -123,15 +123,15 @@
     "filament": "4 Player Colors",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "21.8 mm Lv1 Knight on pure Ø15 mm circular base (360° zero-collision on interior & coastal Ø20.4 mm vertex pads!) with blind 20° diagonal 12.8 mm tapered shoulder socket & V-shield (I)."
+    "desc": "21.9 mm Lv1 Knight offset on a counterbalanced Ø18 mm beveled plinth (34° armed tip stability, zero brim, fits Ø20.4 mm pads!) with proven 10° tapered shoulder socket & shield (I)."
   },
   {
     "file": "CK_Knight_Lv2_Spear.stl",
-    "tris": 868,
-    "size_kb": 42.5,
+    "tris": 1056,
+    "size_kb": 51.6,
     "dims": [
-      17.0,
-      15.0,
+      18.0,
+      18.0,
       25.8
     ],
     "title": "Spear-Knight Lv2 (Strong)",
@@ -141,15 +141,15 @@
     "filament": "4 Player Colors",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "25.8 mm Lv2 Knight on pure Ø15 mm base with mohawk crest, left pauldron, blind 20° diagonal tapered shoulder socket & shield (II)."
+    "desc": "25.8 mm Lv2 Knight on counterbalanced Ø18 mm beveled plinth (33° armed tip stability, zero brim!) with mohawk crest, left pauldron, 10° tapered socket & shield (II)."
   },
   {
     "file": "CK_Knight_Lv3_Spear.stl",
-    "tris": 1134,
-    "size_kb": 55.5,
+    "tris": 1306,
+    "size_kb": 63.9,
     "dims": [
-      17.0,
-      15.0,
+      18.0,
+      18.0,
       29.4
     ],
     "title": "Spear-Knight Lv3 (Mighty)",
@@ -159,7 +159,7 @@
     "filament": "4 Player Colors",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "29.4 mm Lv3 Royal Knight on pure Ø15 mm base with 3-point crown, plume, cape, blind 20° diagonal tapered shoulder socket & greatshield (III)."
+    "desc": "29.4 mm Lv3 Royal Knight on counterbalanced Ø18 mm beveled plinth (32° armed tip stability, zero brim!) with 3-point crown, plume, cape, 10° tapered socket & greatshield (III)."
   },
   {
     "file": "CK_Spear_Armory_Stand.stl",

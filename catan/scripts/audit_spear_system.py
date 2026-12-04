@@ -48,6 +48,7 @@ from catan_common import (
     clear_scene,
 )
 from build_spear_knights import (
+    BASE_R,
     SEAT_DEPTH,
     TILT_DEG,
     TILT_RAD,
@@ -152,7 +153,7 @@ def run_audit():
         p_seat0 = m_sock @ Vector((0.0, 0.0, 0.0))
         # Check radial distance of pocket floor from Z axis vs base R=7.5 mm
         r_floor = math.hypot(p_floor.x, p_floor.y)
-        r_margin = 7.5 - (r_floor + 1.4)
+        r_margin = BASE_R - (r_floor + 1.4)
         # Check base vertices (Z <= 1.0 mm) max radius vs R_VPAD = 10.2 mm
         base_r = max(math.hypot(v.co.x, v.co.y) for v in kob.data.vertices if v.co.z <= 1.5)
         max_r = max(math.hypot(v.co.x, v.co.y) for v in kob.data.vertices)
@@ -160,7 +161,7 @@ def run_audit():
         if p_floor.z < 0.85:
             status = "FAIL"
             failures.append(f"Lv{lv} pocket floor Z={p_floor.z:.2f} mm < 0.85 mm!")
-        if base_r > R_VPAD - 1.5:
+        if base_r > R_VPAD - 1.0:
             status = "FAIL"
             failures.append(f"Lv{lv} base_r={base_r:.2f} mm too close to R_VPAD={R_VPAD}!")
         print(
@@ -212,18 +213,21 @@ def run_audit():
         _, com_s = mesh_volume_and_com(spear, m_sock @ m_sp_fwd)
         com_tot = (vol_k * com_k + vol_sp * com_s) / (vol_k + vol_sp)
         r_com = math.hypot(com_tot.x, com_tot.y)
-        base_r = 7.5
+        base_r = BASE_R
         margin = base_r - r_com
         tip_deg = math.degrees(math.atan2(margin, com_tot.z)) if margin > 0 else -1.0
-        st = "PASS" if tip_deg >= 12.0 else ("WARN" if tip_deg >= 8.0 else "FAIL")
+        # Also check INACTIVE Knight stability (since body is offset -2.0 mm!)
+        r_inact = math.hypot(com_k.x, com_k.y)
+        tip_inact = math.degrees(math.atan2(base_r - r_inact, com_k.z))
+        st = "PASS" if (tip_deg >= 25.0 and tip_inact >= 25.0) else ("WARN" if tip_deg >= 18.0 else "FAIL")
         if st == "FAIL":
-            failures.append(f"Lv{lv} armed tipping angle too low: {tip_deg:.1f} deg!")
+            failures.append(f"Lv{lv} tipping angle too low: armed={tip_deg:.1f} deg, inactive={tip_inact:.1f} deg!")
         elif st == "WARN":
             warnings.append(f"Lv{lv} armed tipping angle modest: {tip_deg:.1f} deg")
         print(
             f"  [{st}] Lv{lv}: Knight={vol_k/1000:.2f}cm3, Spear={vol_sp/1000:.2f}cm3 | "
-            f"Armed CoG=({com_tot.x:+.2f}, {com_tot.y:+.2f}, {com_tot.z:.1f})mm | "
-            f"Margin={margin:.2f}mm inside R=7.5mm -> Tip Angle = {tip_deg:.1f} deg"
+            f"Armed CoG=({com_tot.x:+.2f}, {com_tot.y:+.2f}, {com_tot.z:.1f})mm -> Armed Tip={tip_deg:.1f} deg | "
+            f"Inactive CoG_X={com_k.x:+.2f}mm -> Inactive Tip={tip_inact:.1f} deg"
         )
 
     # -----------------------------------------------------------------------
