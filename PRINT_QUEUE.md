@@ -18,8 +18,8 @@
 
 ## Active Spool: Matte Blue PLA (`210 °C`, bed `65 °C → 60 °C`)
 
-- [ ] **In Progress (`~28 min`, `--brim 0`):** **Spear-Knight v2 Fit Test** (`1× Ø18 mm Lv1 Spear-Knight + 1× 41.5 mm Active Spear`).
-- [ ] **Next (`~2.5 h`, `--brim 0`):** Finish Blue Player Set — `1× Piece_Settlement`, `3× Piece_City`, `2× CK_City_Wall`, `1× CK_Knight_Lv1_Spear`, `2× CK_Knight_Lv2_Spear`, `2× CK_Knight_Lv3_Spear`, `4× CK_Tracker_Peg`.
+- [x] **Done:** **Spear-Knight v2 Fit Test** — Counterbalanced `Ø18 mm` plinth + `41.5 mm` spear + `2.8°` taper locked in!
+- [ ] **In Progress (`3h 1m`, `23.6 g`, `--brim 0`):** **Blue Finish-All Plate** (`ASX2_Catan_Blue_Finish_All.gcode` — `2× Lv1`, `2× Lv2`, `2× Lv3` Spear-Knights + `3× City` + `2× City Wall` + `1× Settlement` + `4× Blue Tracker Peg`) → **100% of Matte Blue Catan DONE!**
 - [ ] **Optional (`~3.5 h`):** Pasta Playset Box + Bottom (`food/`).
 
 ---
