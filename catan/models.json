@@ -91,11 +91,11 @@
   },
   {
     "file": "CK_Knight_Active_Spear.stl",
-    "tris": 246,
-    "size_kb": 12.1,
+    "tris": 236,
+    "size_kb": 11.6,
     "dims": [
       16.7,
-      50.0,
+      48.0,
       4.1
     ],
     "title": "Active Knight Spear (Universal)",
@@ -105,16 +105,16 @@
     "filament": "Silk Gold (Universal)",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "50 mm chunky flat-printed Silk Gold war-spear with dart-taper butt, tactile crossguard stop, diamond lance head & 12 mm swallowtail pinch pennant (clears all Lv1–3 helmets even backwards)."
+    "desc": "48 mm chunky flat-printed Silk Gold war-spear with 2.8° self-centering tapered butt (zero wobble!), crossguard stop, diamond lance head & 12 mm swallowtail pinch pennant."
   },
   {
     "file": "CK_Knight_Lv1_Spear.stl",
-    "tris": 706,
-    "size_kb": 34.6,
+    "tris": 716,
+    "size_kb": 35.0,
     "dims": [
-      19.0,
-      13.8,
-      21.5
+      17.0,
+      15.0,
+      21.8
     ],
     "title": "Spear-Knight Lv1 (Basic)",
     "category": "Knights & Spears",
@@ -123,16 +123,16 @@
     "filament": "4 Player Colors",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "21.5 mm Lv1 Knight on wide Ø14 mm stable base with sculpted right-side 45° funnel spear holster & V-shield (I)."
+    "desc": "21.8 mm Lv1 Knight on pure Ø15 mm circular base (fits inside Ø20.4 mm hex vertex pads!) with blind 28° diagonal 13.5 mm tapered shoulder socket & V-shield (I)."
   },
   {
     "file": "CK_Knight_Lv2_Spear.stl",
-    "tris": 932,
-    "size_kb": 45.6,
+    "tris": 856,
+    "size_kb": 41.9,
     "dims": [
-      19.0,
-      13.8,
-      25.6
+      17.0,
+      15.0,
+      25.8
     ],
     "title": "Spear-Knight Lv2 (Strong)",
     "category": "Knights & Spears",
@@ -141,16 +141,16 @@
     "filament": "4 Player Colors",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "25.6 mm Lv2 Knight on Ø14 mm base with mohawk crest, pauldrons, 45° funnel spear holster & shield (II)."
+    "desc": "25.8 mm Lv2 Knight on pure Ø15 mm base with mohawk crest, left pauldron, blind 28° diagonal tapered shoulder socket & shield (II)."
   },
   {
     "file": "CK_Knight_Lv3_Spear.stl",
-    "tris": 1100,
-    "size_kb": 53.8,
+    "tris": 1128,
+    "size_kb": 55.2,
     "dims": [
-      19.0,
-      13.8,
-      29.2
+      17.0,
+      15.0,
+      29.4
     ],
     "title": "Spear-Knight Lv3 (Mighty)",
     "category": "Knights & Spears",
@@ -159,7 +159,7 @@
     "filament": "4 Player Colors",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "29.2 mm Lv3 Royal Knight on Ø14 mm base with 3-point crown, plume, cape, 45° funnel spear holster & greatshield (III)."
+    "desc": "29.4 mm Lv3 Royal Knight on pure Ø15 mm base with 3-point crown, plume, cape, blind 28° diagonal tapered shoulder socket & greatshield (III)."
   },
   {
     "file": "CK_Spear_Armory_Stand.stl",
@@ -168,7 +168,7 @@
     "dims": [
       109.6,
       41.6,
-      13.0
+      15.5
     ],
     "title": "Spear Armory Stand (12-Slot)",
     "category": "Knights & Spears",
@@ -177,7 +177,7 @@
     "filament": "Charcoal / Black",
     "layer_height": "0.20mm",
     "m600": null,
-    "desc": "Anti-loss medieval weapons rack holding 12× Active Spears upright in 45° funnel sockets (16 mm pitch) for instant table grab & box count."
+    "desc": "Anti-loss medieval weapons rack holding 12× Active Spears upright in matching 2.8° tapered funnel sockets (16 mm pitch) for zero wobble & instant box count."
   },
   {
     "file": "CK_Knight_Active_Ring.stl",
