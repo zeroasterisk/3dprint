@@ -38,12 +38,12 @@ SOCKET_DEPTH = 9.5           # Straight splined engagement depth
 SOCKET_CONE_H = 2.4          # 45-deg self-supporting conical roof above bore
 SOCKET_CHAMFER_H = 0.65      # Elephant-foot / lead-in chamfer height at Z=0
 SOCKET_CHAMFER_R = 0.55      # Radial flare at Z=0
-NUM_SPLINES = 18             # Standard T18 knurled potentiometer/lamp shaft
+NUM_SPLINES = 9              # 9 crisp ribs (every 2nd T18 groove — prints sharp on 0.4 mm nozzle)
 
 BORE_VARIANTS = {
-    "snug":     {"valley_d": 6.05, "tip_d": 5.50, "label": "S"},
-    "standard": {"valley_d": 6.20, "tip_d": 5.65, "label": "M"},
-    "loose":    {"valley_d": 6.35, "tip_d": 5.80, "label": "L"},
+    "snug":     {"valley_d": 5.95, "tip_d": 5.30, "label": "S"},
+    "standard": {"valley_d": 6.02, "tip_d": 5.40, "label": "M"},
+    "loose":    {"valley_d": 6.10, "tip_d": 5.48, "label": "L"},
 }
 
 

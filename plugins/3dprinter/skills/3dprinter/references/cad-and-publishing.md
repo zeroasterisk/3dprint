@@ -1,38 +1,43 @@
 # CAD Design & Publishing Reference (Sidewinder X2 + Blender 5.3)
 
-Load this reference when authoring or repairing meshes in Blender 5.3 or publishing projects to `zeroasterisk/3dprint`.
+Use this reference when authoring or auditing meshes in Blender 5.3 and publishing to `zeroasterisk/3dprint`.
 
 ## Support-Free CAD Rules (`support_enable = false`)
 
-1. **Overhangs:** Keep all overhangs `<= 45°` from vertical (`>= 45°` upward slope from horizontal).
-2. **Hollow Ceilings / Internal Roofs:** For flat spans `> 20 mm` over a hollow cavity (e.g., board-game towers), model an internal vaulted dome or stepped `45°` corbel ceiling to shrink the center bridge span to `<= 15–18 mm`.
-3. **Flared Rims / Battlements:** Add a `45°` chamfered corbel under overhangs instead of steep `60–90°` ledges.
-4. **Wall Thickness:** Minimum structural wall `>= 2.0–2.4 mm` (`3–4` perimeters at `0.4 mm` nozzle). Audit third-party `.3mf`/`.stl` files by Z-slice; thicken walls `< 1.4 mm` before printing.
-5. **Elephant-Foot Chamfer:** Add `0.40–0.50 mm` at `45°` on base perimeters (for both male AND female sockets when modeling interlocking joints).
+1. **Overhangs:** Keep all slopes `<= 45°` from vertical (`>= 45°` above horizontal).
+2. **Hollow Ceilings:** For spans `> 20 mm` over a cavity, model a `45°` vaulted dome or stepped corbel to cut the center bridge to `<= 18 mm`.
+3. **Flared Rims:** Put a `45°` corbel under overhanging rims.
+4. **Wall Thickness:** Keep structural walls `>= 2.0–2.4 mm` (`3–4` perimeters at `0.4 mm` nozzle). Audit third-party `.3mf`/`.stl` meshes by Z-slice and thicken walls `< 1.4 mm`.
+5. **Elephant-Foot Chamfer:** Add a `0.40–0.50 mm` `45°` bottom chamfer on base perimeters and mating sockets.
 
-## Calibrated Tolerances (Direct-Drive PLA)
+## Proven Calibrated Joints (Direct-Drive Matte PLA, `flow = 100%`, `xy_offset = -0.10 mm`)
 
-* **Sliding / interlocking puzzle joints:** `0.20–0.22 mm` nominal XY clearance; for chunky dovetails in Matte PLA at `100%` flow / `-0.10 mm` XY offset, empirically validate with a 3 mm curved/notched ladder (e.g., Catan Sea Border dovetails settled at `+0.14 mm` female / `-0.68 mm` male).
-* **Drop-in emblem / insert pockets:** `+0.22–0.24 mm` Minkowski XY dilation, recessed `0.15 mm` sub-flush if parts slide over them.
-* **Press-fit shaft splines:** Generate S / M / L variants (`+0.10`, `+0.20`, `+0.30 mm`) + a 3-minute fit gauge.
+| Joint Type | Calibrated Spec | Notes |
+| :--- | :--- | :--- |
+| **Chunky Dovetails** | Female `+0.14 mm`, Male `-0.68 mm` | Validate with a 3 mm curved/notched ladder before full plates. |
+| **Zero-Wobble Drop-In Taper** | `~2.8°` continuous collarless taper, `12–13 mm` depth, `TAPER_CLEAR = 0.06 mm` | Auto-seats to zero slop across FDM variance. **Never add a hard rim collar before the taper engages.** Leave `>= 1.1 mm` blind pocket depth below nominal tip. |
+| **Drop-In Emblem Pockets** | `+0.22–0.24 mm` Minkowski XY dilation | Recess `0.15 mm` sub-flush if parts slide over them. |
+| **T18 Knurled Shafts (`6.0 mm`)** | `9` ribs (every 2nd groove), `6.02 mm` valley / `5.40 mm` tip | Pair with a 3-min S/M/L (`5.95 / 6.02 / 6.10 mm`) fit gauge. |
+
+## Balance & Human Mechanics (Tabletop Pieces)
+
+- **Counterbalanced Pedestals:** When a tall figure holds a cantilevered accessory (e.g., Spear-Knight), widen the base to a `Ø18 mm` beveled circular plinth (`<=` board vertex pad) and offset the figure body `-2 mm` opposite the accessory. This keeps combined CoG centered (`>= 30°` tip stability) and allows brimless printing (`--brim 0`).
+- **Real-Mass Verification:** Check actual extruded PLA mass from sliced G-code (`2.982 mg/mm` of `1.75 mm` filament), not uniform CAD volume alone. Thin parts print ~100% solid walls while wide bases use 25% infill.
 
 ## Blender 5.3 Verification Checklist
 
-* `non_manifold == 0` edges (use `MANIFOLD` boolean solver + `COLLECTION` operand for multi-piece unions/cuts).
-* Bottom flush at `Z = 0.000 mm`.
-* Physically test-fit mating assemblies in Blender and render a Cycles cutaway before exporting binary STLs.
+- Confirm `non_manifold == 0` edges (use `MANIFOLD` boolean solver; avoid coplanar faces on boolean unions to prevent degenerate knife edges).
+- Confirm bottom flush at `Z = 0.000 mm`.
+- Run an automated BVH audit on exported STLs (`360°` board spin, backwards-insertion check, adjacent-piece spacing) and visually inspect Cycles renders before publishing.
 
-## CuraEngine CLI Gotchas (Enforced by `scripts/slice_x2.py`)
+## CuraEngine CLI Guardrails (Handled by `scripts/slice_x2.py`)
 
-* Raw `CuraEngine` CLI does not evaluate Cura UI Python expressions:
-  * Without `-s cool_min_temperature=<T>`, it defaults to `0 °C` and cools the nozzle down on small upper layers!
-  * Always set `default_material_print_temperature`, `material_print_temperature`, `material_print_temperature_layer_0`, `material_initial_print_temperature`, `material_final_print_temperature`, and `cool_min_temperature` to the target print temp.
-  * Raw `CuraEngine` writes placeholder `;TIME:6666` and `;Filament used: 0m` into the output file header while printing real stats to stdout — `slice_x2.py` patches the file header automatically.
+- Raw `CuraEngine` CLI does not evaluate Cura UI Python expressions:
+  - Always set `-s cool_min_temperature=<T>` along with all 5 print temperature parameters, or Cura cools the nozzle to `0 °C` on small upper layers.
+  - `slice_x2.py` patches placeholder `;TIME:6666` / `;Filament used: 0m` headers with real stdout values and runs an automatic `M104` safety audit.
 
-## Publishing Convention (`zeroasterisk/3dprint`)
+## Publishing & Cleanup Convention (`zeroasterisk/3dprint`)
 
-Every project under `<repo>/<project>/` follows:
-* `stl/` — Watertight binary STLs (bottom at `Z = 0`, pre-oriented for print bed).
-* `scripts/` — Reproducible Blender 5.3 Python generators.
-* `renders/` — Cycles review renders & hero thumbnail.
-* `models.json` & `index.html` — Three.js interactive STL viewer linked from root `index.html` and `README.md` for GitHub Pages (`https://zeroasterisk.github.io/3dprint/`).
+- Each project folder contains `stl/`, `scripts/`, `renders/`, `models.json`, and a Three.js `index.html` linked from root `index.html` and `README.md`.
+- Remove superseded STLs, ephemeral test plates, and raw third-party originals once replaced.
+- Document attribution and modification rationale for any modified third-party models in `README.md` and the project's guide/viewer.

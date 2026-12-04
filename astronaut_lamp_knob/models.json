@@ -1,8 +1,8 @@
 [
   {
     "file": "astronaut_knob_standard.stl",
-    "tris": 8867,
-    "size_kb": 1032.2,
+    "tris": 8799,
+    "size_kb": 1026.5,
     "dims": [
       37.8,
       49.0,
@@ -14,8 +14,8 @@
   },
   {
     "file": "astronaut_knob_snug.stl",
-    "tris": 8868,
-    "size_kb": 1032.5,
+    "tris": 8800,
+    "size_kb": 1026.9,
     "dims": [
       37.8,
       49.0,
@@ -27,8 +27,8 @@
   },
   {
     "file": "astronaut_knob_loose.stl",
-    "tris": 8862,
-    "size_kb": 1030.8,
+    "tris": 8799,
+    "size_kb": 1026.5,
     "dims": [
       37.8,
       49.0,
@@ -40,8 +40,8 @@
   },
   {
     "file": "shaft_fit_test_gauge.stl",
-    "tris": 609,
-    "size_kb": 78.0,
+    "tris": 497,
+    "size_kb": 61.4,
     "dims": [
       27.0,
       11.4,

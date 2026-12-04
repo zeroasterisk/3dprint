@@ -1,15 +1,34 @@
 # 3D Print Projects (`zeroasterisk/3dprint`)
 
-Parametric Blender 5.3 3D-printable board game upgrades, tabletop miniatures, and practical parts—engineered for **single-extruder FDM** (**Artillery Sidewinder X2**, `0.4 mm` nozzle, zero supports, zero glue).
+Parametric Blender 5.3 models for single-extruder FDM printing on the **Artillery Sidewinder X2** (`300 × 300 × 400 mm`, `0.4 mm` nozzle, zero supports, zero glue).
 
-**Live Interactive 3D Preview & Project Hub:** https://zeroasterisk.github.io/3dprint/
+- **Live 3D Viewer:** https://zeroasterisk.github.io/3dprint/
+- **Active Print Queue:** [PRINT_QUEUE.md](PRINT_QUEUE.md)
+- **Agent Plugin:** [plugins/3dprinter/](plugins/3dprinter/) (CuraEngine slicer wrapper, OctoPi CLI, STL plate tools, and hardware guardrails)
 
 ## Projects
-- **[Catan: Cities & Knights (4-Player, Seafarers-Ready)](https://zeroasterisk.github.io/3dprint/catan/)** — Complete 48-STL / 239-piece zero-magnet interlocking board, 6 support-free terrain biomes, 3-tier City/Wall/Metropolis stack, Gold Active Knight Collars, 8-space clip-on Barbarian Track, and `M600` 2-color Player Improvement Dashboards. ([Design Spec](catan/DESIGN_SPEC.md) · [Print Guide](catan/PRINT_GUIDE.md))
-- **[Wandering Towers](https://zeroasterisk.github.io/3dprint/wanderingtowers/)** — 18 STLs: reinforced thick-wall zero-support Towers & Ravenskeep (with vaulted ceilings), 4 interlocking octagonal Voronoi-cobblestone landscape tiles with Raven insert pockets, and 4 distinct Wizard figurines.
-- **[Floating Astronaut Lamp Knob](https://zeroasterisk.github.io/3dprint/astronaut_lamp_knob/)** — Support-free, under-2" zero-G spacewalker knob for 6.0 mm T18 knurled split-shaft rotary lamp switches (3 tolerance STLs + ~3-min mini fit test gauge). ([Print Guide](astronaut_lamp_knob/PRINT_GUIDE.md))
-- **[Food Fidgets & Playsets](https://zeroasterisk.github.io/3dprint/food/)** — Curated catalog & `.3mf` analysis of 10 MakerWorld food prints (Coffee Mug, Corn Cob, Pasta Playset, Olive Oil & Red Sauce Bottles, Pumpkin Pie, Turkey Leg, Birthday Cake, Fabric Fried Egg, and Blueberries) with interactive plate previews, tier rankings, and hardware BOM.
-- **Practical Parts:** `Ergonomic Lamp Knob - 5629730/` & `Knob for Desk Lamp - 947/`.
 
-## Repo Convention (GitHub Pages)
-Every new 3D print project lives in its own folder with `stl/`, `scripts/`, `renders/`, `models.json`, and an interactive Three.js `index.html`, and is linked from the root `index.html` and `README.md` for GitHub Pages.
+| Project | Parts | Notes | Links |
+| :--- | :---: | :--- | :--- |
+| **Catan: Cities & Knights** | 49 STLs | Interlocking Sea Border (zero magnets), 6 biomes, 3-tier City/Wall/Metropolis stack, counterbalanced `Ø18 mm` Spear-Knights + Silk Gold Spears + Armory Stand, `M600` 2-color tokens and dashboards. | [3D Viewer](https://zeroasterisk.github.io/3dprint/catan/) · [Print Guide](catan/PRINT_GUIDE.md) · [Design Spec](catan/DESIGN_SPEC.md) |
+| **Wandering Towers** | 15 STLs | Reinforced zero-support Towers & Ravenskeep, 4 interlocking Voronoi board tiles with Raven pockets, and 4 Wizard figurines. | [3D Viewer](https://zeroasterisk.github.io/3dprint/wanderingtowers/) |
+| **Astronaut Lamp Knob** | 4 STLs | Support-free rotary knob for `6.0 mm` T18 split shafts (`9` ribs, `6.02 mm` calibrated bore) plus a 3-min S/M/L fit gauge. | [3D Viewer](https://zeroasterisk.github.io/3dprint/astronaut_lamp_knob/) · [Print Guide](astronaut_lamp_knob/PRINT_GUIDE.md) |
+| **Food Fidgets & Playsets** | 10 Sets | Analyzed MakerWorld food prints with plate previews, tier rankings, and hardware BOM. | [Catalog](https://zeroasterisk.github.io/3dprint/food/) |
+
+## Attribution & Modifications
+
+We removed raw third-party originals and superseded internal versions from the repo to prevent printing outdated files.
+
+| Original Work | Source | Why We Modified or Replaced It |
+| :--- | :--- | :--- |
+| **Wandering Towers Upgrade** (Towers & Ravenskeep) | [MakerWorld #1079687](https://makerworld.com/en/models/1079687-wandering-towers-upgrade#profileId-1071238) | Original walls measured `1.09–1.14 mm` and flat interior ceilings spanned `~44 mm`. `wanderingtowers/scripts/reinforce_towers.py` thickened walls to `>= 2.3 mm`, added `45°` vaulted ceilings (`~18 mm` bridge), and added `45°` corbels for support-free strength. |
+| **Knob for Desk Lamp** (*NickAmes*) & **Ergonomic Lamp Knob** (*ryandoonan33*) | [Thingiverse #947](https://www.thingiverse.com/thing:947) · [Thingiverse #5629730](https://www.thingiverse.com/thing:5629730) | Replaced by `astronaut_lamp_knob/` for higher grip torque, playful form, and calibrated `6.02 mm` 9-rib engagement on a T18 knurled shaft. |
+| **Catan Collar-Ring Knights** (internal v1) | Internal | Replaced by counterbalanced `Ø18 mm` plinth Spear-Knights (`2.8°` tapered socket, `41.5 mm` universal Silk Gold spear, 12-slot Armory Stand) for one-handed status changes, zero wobble, brimless printing, and `34°` tipping stability. |
+
+## Project Layout
+
+Each project folder contains:
+- `stl/` — Watertight binary STLs grounded at `Z = 0`.
+- `scripts/` — Reproducible Blender 5.3 Python generators.
+- `renders/` — Cycles review images.
+- `models.json` & `index.html` — Three.js browser viewer published on GitHub Pages.

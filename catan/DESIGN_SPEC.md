@@ -118,15 +118,12 @@ All scenery stays strictly outside the center `R = 15.0 mm` dish zone and outsid
   - **Politics Metropolis (`CK_Metropolis_Politics.stl`):** Stepped civic rotunda + tapered senate spire (`20 mm` added height).
   - **Science Metropolis (`CK_Metropolis_Science.stl`):** Ribbed celestial observatory dome + scholar's turret (`18 mm` added height).
 
-### 5.3 Knights & Active/Inactive System (6/player: 2 Lv1, 2 Lv2, 2 Lv3)
-- All Knights use **flared `<= 45°` support-free chess-piece silhouettes** on a **`Ø12.0 mm` circular base** with unmistakable level silhouettes + front shield chevrons:
-  - **Level 1 Basic (`CK_Knight_Lv1.stl` ×2/player):** Domed infantry helm + fused 1-bar heater shield (`21 mm` tall).
-  - **Level 2 Strong (`CK_Knight_Lv2.stl` ×2/player):** Twin-ridged knight helm + tapered pauldrons + 2-chevron shield (`24 mm` tall).
-  - **Level 3 Mighty (`CK_Knight_Lv3.stl` ×2/player):** Crowned great-helm with upward-flared crest + 3-chevron greatshield + tapered cloak (`27 mm` tall).
-- **Active Knight Collar (`CK_Knight_Active_Ring.stl` ×24 total — Exclusively Metallic/Silk Gold for High Contrast Against All 4 Player Colors Including White):**
-  - `Ø16.4 mm` outer crenelated pedestal ring (`R = 8.2 mm`, fits `R = 10.2 mm` vertex pad) with a **`Ø12.6 mm` × `2.5 mm` deep center socket** (`0.30 mm` radial clearance), `5.0 mm` tall.
-  - **Inactive:** Knight stands plain in player color.
-  - **Active:** Knight drops into the bright Gold Active Collar — lifting it `+2.5 mm` higher with an unmistakable gold halo. Moving/acting lifts the knight out of the collar, automatically deactivating it.
+### 5.3 Knights & Active Spear System (6/player: 2 Lv1, 2 Lv2, 2 Lv3)
+- Replaces the legacy collar-ring concept with a one-handed drop-in war-spear system (`build_spear_knights.py`):
+  - **Counterbalanced `Ø18.0 mm` Beveled Plinth (`18.0 × 18.0 mm` max envelope):** Fits cleanly inside `Ø20.4 mm` interior and coastal vertex pads (`+1.2 mm` margin all around) and prints brimless (`--brim 0`).
+  - **Offset Knight Body (`-2.0 mm` left) + Blind `10°` Diagonal Shoulder Socket:** `12.8 mm` deep `2.8°` self-centering tapered bore (`TAPER_CLEAR = 0.06 mm`) enters the right-shoulder cuff. Achieves **`32°–34°` armed tipping stability** (`40°–49°` inactive) and zero wobble across Lv1 (`21.9 mm`), Lv2 (`25.8 mm`), and Lv3 (`29.4 mm`).
+  - **Universal Silk Gold Active Spear (`CK_Knight_Active_Spear.stl` ×24, `14.1 × 41.5 × 4.0 mm`):** Prints flat on `Z = 0` for longitudinal shaft strength. Collarless continuous `2.8°` taper auto-seats cleanly; `10 mm` swallowtail pennant serves as a 2-finger pinch handle and clears all helmets even if inserted 180° backwards.
+  - **12-Slot Spear Armory Stand (`CK_Spear_Armory_Stand.stl` ×2, Charcoal, `109.6 × 41.6 × 15.5 mm`):** Holds unused spears upright in matching tapered sockets (`16 mm` pitch) to prevent lost pieces.
 
 ### 5.4 Shared Special Figures (All Strictly `<= 45°` Support-Free)
 - **Barbarian Longship (`CK_Barbarian_Ship.stl` ×1 — Black/Charcoal):** Flared Viking dragon-prow hull with fused stepped-ridge billowing sail & side shields (`Ø15.0 mm` base fits `Ø16.0 mm` Barbarian Track sockets; `24 mm` tall).
@@ -157,7 +154,7 @@ All scenery stays strictly outside the center `R = 15.0 mm` dish zone and outsid
 | Number Tokens (18) + Harbors (9) | 27 | Cream + Black/Red | 0.16 mm | ~3.0 hrs |
 | Defender of Catan VP Tokens | 6 | Gold / Bronze | 0.16 mm | ~0.7 hrs |
 | Player Sets (15 Roads, 5 Settl., 4 Cities, 3 Walls, 6 Knights × 4p) | 132 | Red, Blue, Orange, White | 0.16 mm | ~16 hrs |
-| Active Knight Collars | 24 | Silk / Metallic Gold | 0.16 mm | ~2.0 hrs |
+| Active Knight Spears (24) + Armory Stands (2) | 26 | Silk Gold & Charcoal | 0.16 / 0.20 mm | ~3.5 hrs |
 | Metropolises (3) + Ship + Merchant + Robber | 6 | Yellow, Blue, Green, Black, Purple | 0.16 mm | ~2.5 hrs |
 | City Improvement Boards (4) + Pegs (12) | 16 | Charcoal (+White swap) & Y/B/G | 0.20 mm | ~7.5 hrs |
 | *Optional Seafarers Starter:* Straight Border (2), Ocean Hex (6), Gold River (2) | *10* | *Ocean Blue / Gold* | *0.20 / 0.16* | *~12 hrs* |

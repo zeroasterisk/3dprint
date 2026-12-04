@@ -70,7 +70,7 @@ def cmd_inspect(args):
         if abs(z0) > 0.02:
             flags.append(f"Z0_NOT_FLUSH({z0:.2f})")
             exit_code = 1
-        if min(dx, dy) < 20.0 and dz > 15.0:
+        if min(dx, dy) < 16.0 and dz > 15.0:
             flags.append("TALL_NARROW->USE_BRIM(--preset tall)")
         if max(dx, dy) > 270.0:
             flags.append("NEAR_BED_LIMIT(>270mm)")

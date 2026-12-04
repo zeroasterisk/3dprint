@@ -39,45 +39,6 @@
     "color": "#c9a97c"
   },
   {
-    "file": "Tower_Ravenskeep.stl",
-    "tris": 63046,
-    "size_kb": 3078.5,
-    "dims": [
-      67.9,
-      61.2,
-      60.1
-    ],
-    "title": "Ravenskeep (1x)",
-    "category": "Towers",
-    "color": "#2c2f36"
-  },
-  {
-    "file": "Tower_Raven.stl",
-    "tris": 48096,
-    "size_kb": 2348.5,
-    "dims": [
-      65.0,
-      65.0,
-      40.7
-    ],
-    "title": "Raven Tower (5x)",
-    "category": "Towers",
-    "color": "#b89f7d"
-  },
-  {
-    "file": "Tower_Plain.stl",
-    "tris": 48040,
-    "size_kb": 2345.8,
-    "dims": [
-      65.0,
-      65.0,
-      40.7
-    ],
-    "title": "Plain Tower (4x)",
-    "category": "Towers",
-    "color": "#b89f7d"
-  },
-  {
     "file": "Tower_Hex_Cap.stl",
     "tris": 272,
     "size_kb": 13.4,
