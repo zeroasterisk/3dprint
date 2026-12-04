@@ -183,10 +183,14 @@ def main():
         cfg["infill_sparse_density"] = args.infill
     if args.xy_offset is not None:
         cfg["xy_offset"] = args.xy_offset
-    if args.brim is not None and args.brim > 0:
-        cfg["adhesion_type"] = "brim"
-        cfg["brim_width"] = args.brim
-        cfg["xy_offset_layer_0"] = 0.0
+    if args.brim is not None:
+        if args.brim > 0:
+            cfg["adhesion_type"] = "brim"
+            cfg["brim_width"] = args.brim
+            cfg["xy_offset_layer_0"] = 0.0
+        else:
+            cfg["adhesion_type"] = "skirt"
+            cfg["brim_width"] = 0.0
 
     env = os.environ.copy()
     env["CURA_ENGINE_SEARCH_PATH"] = f"{CURA_RES / 'definitions'}:{CURA_RES / 'extruders'}"
