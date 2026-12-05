@@ -109,8 +109,8 @@
   },
   {
     "file": "CK_Knight_Lv1_Spear.stl",
-    "tris": 918,
-    "size_kb": 44.9,
+    "tris": 936,
+    "size_kb": 45.8,
     "dims": [
       18.0,
       18.0,
@@ -123,12 +123,12 @@
     "filament": "4 Player Colors",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "21.9 mm Lv1 Knight offset on a counterbalanced Ø18 mm beveled plinth (34° armed tip stability, zero brim, fits Ø20.4 mm pads!) with proven 10° tapered shoulder socket & shield (I)."
+    "desc": "21.9 mm Lv1 Knight offset on a counterbalanced Ø18 mm beveled plinth (32.2° real-mass armed tip stability, zero brim, 0.0 mm² overhangs) with 14.5° diagonal through-body 2.8° tapered socket & shield (I)."
   },
   {
     "file": "CK_Knight_Lv2_Spear.stl",
-    "tris": 1056,
-    "size_kb": 51.6,
+    "tris": 1030,
+    "size_kb": 50.4,
     "dims": [
       18.0,
       18.0,
@@ -141,12 +141,12 @@
     "filament": "4 Player Colors",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "25.8 mm Lv2 Knight on counterbalanced Ø18 mm beveled plinth (33° armed tip stability, zero brim!) with mohawk crest, left pauldron, 10° tapered socket & shield (II)."
+    "desc": "25.8 mm Lv2 Knight on counterbalanced Ø18 mm beveled plinth (31.3° real-mass armed tip stability, zero brim, 0.0 mm² overhangs) with mohawk crest, unified left pauldron, 14.5° diagonal through-body socket & shield (II)."
   },
   {
     "file": "CK_Knight_Lv3_Spear.stl",
-    "tris": 1306,
-    "size_kb": 63.9,
+    "tris": 1268,
+    "size_kb": 62.0,
     "dims": [
       18.0,
       18.0,
@@ -159,7 +159,7 @@
     "filament": "4 Player Colors",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "29.4 mm Lv3 Royal Knight on counterbalanced Ø18 mm beveled plinth (32° armed tip stability, zero brim!) with 3-point crown, plume, cape, 10° tapered socket & greatshield (III)."
+    "desc": "29.4 mm Lv3 Royal Knight on counterbalanced Ø18 mm beveled plinth (30.6° real-mass armed tip stability, zero brim, 0.0 mm² overhangs) with rooted 3-point crown, plume, cape, 14.5° diagonal through-body socket & greatshield (III)."
   },
   {
     "file": "CK_Spear_Armory_Stand.stl",

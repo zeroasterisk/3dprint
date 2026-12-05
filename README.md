@@ -3,6 +3,7 @@
 Parametric Blender 5.3 models for single-extruder FDM printing on the **Artillery Sidewinder X2** (`300 × 300 × 400 mm`, `0.4 mm` nozzle, zero supports, zero glue).
 
 - **Live 3D Viewer:** https://zeroasterisk.github.io/3dprint/
+- **Agent Handoff & Knowledge Base:** [AGENTS.md](AGENTS.md) *(start here on Mac, NAS, or any new agent session)*
 - **Active Print Queue:** [PRINT_QUEUE.md](PRINT_QUEUE.md)
 - **Agent Plugin:** [plugins/3dprinter/](plugins/3dprinter/) (CuraEngine slicer wrapper, OctoPi CLI, STL plate tools, and hardware guardrails)
 
@@ -23,7 +24,7 @@ We removed raw third-party originals and superseded internal versions from the r
 | :--- | :--- | :--- |
 | **Wandering Towers Upgrade** (Towers & Ravenskeep) | [MakerWorld #1079687](https://makerworld.com/en/models/1079687-wandering-towers-upgrade#profileId-1071238) | Original walls measured `1.09–1.14 mm` and flat interior ceilings spanned `~44 mm`. `wanderingtowers/scripts/reinforce_towers.py` thickened walls to `>= 2.3 mm`, added `45°` vaulted ceilings (`~18 mm` bridge), and added `45°` corbels for support-free strength. |
 | **Knob for Desk Lamp** (*NickAmes*) & **Ergonomic Lamp Knob** (*ryandoonan33*) | [Thingiverse #947](https://www.thingiverse.com/thing:947) · [Thingiverse #5629730](https://www.thingiverse.com/thing:5629730) | Replaced by `astronaut_lamp_knob/` for higher grip torque, playful form, and calibrated `6.02 mm` 9-rib engagement on a T18 knurled shaft. |
-| **Catan Collar-Ring Knights** (internal v1) | Internal | Replaced by counterbalanced `Ø18 mm` plinth Spear-Knights (`2.8°` tapered socket, `41.5 mm` universal Silk Gold spear, 12-slot Armory Stand) for one-handed status changes, zero wobble, brimless printing, and `34°` tipping stability. |
+| **Catan Collar-Ring Knights** (internal v1/v2) | Internal | Replaced by counterbalanced `Ø18 mm` plinth Spear-Knights (`14.5°` diagonal through-body `2.8°` tapered socket across Lv1/2/3, `41.5 mm` universal Silk Gold spear, 12-slot Armory Stand) for one-handed status changes, `0.0 mm²` steep overhangs, brimless printing, and `30.6°–32.2°` real-mass tipping stability. |
 
 ## Project Layout
 

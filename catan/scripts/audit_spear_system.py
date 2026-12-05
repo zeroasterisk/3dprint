@@ -25,6 +25,7 @@ Loads the ACTUAL exported binary STLs from `catan/stl/` and programmatically ver
 
 import math
 import os
+import struct
 import sys
 import bpy
 import bmesh
@@ -130,6 +131,57 @@ def spear_local_to_socket_mat(spear_obj, flip_180=False, depth_shift=0.0):
     return m_up
 
 
+def measure_overhangs(stl_path, nz_thresh=-0.75):
+    """Count faces steeper than ~48.6 deg overhang above Z=0.05 mm in exported binary STL."""
+    data = open(stl_path, "rb").read()
+    n = struct.unpack("<I", data[80:84])[0]
+    area = 0.0
+    cnt = 0
+    for i in range(n):
+        f = struct.unpack("<12f", data[84 + i * 50 : 84 + i * 50 + 48])
+        v0, v1, v2 = f[3:6], f[6:9], f[9:12]
+        if min(v0[2], v1[2], v2[2]) <= 0.05:
+            continue
+        e1 = (v1[0] - v0[0], v1[1] - v0[1], v1[2] - v0[2])
+        e2 = (v2[0] - v0[0], v2[1] - v0[1], v2[2] - v0[2])
+        nx = e1[1] * e2[2] - e1[2] * e2[1]
+        ny = e1[2] * e2[0] - e1[0] * e2[2]
+        nz = e1[0] * e2[1] - e1[1] * e2[0]
+        mag = math.sqrt(nx * nx + ny * ny + nz * nz)
+        if mag < 1e-6:
+            continue
+        if (nz / mag) < nz_thresh:
+            cnt += 1
+            area += 0.5 * mag
+    return cnt, area
+
+
+def measure_min_wall_along_bore(knight_obj, sock_mat):
+    """Ray-cast radially outward from inside the tapered bore wall to outer shell at 6 depths x 8 angles."""
+    bm = bmesh.new()
+    bm.from_mesh(knight_obj.data)
+    bvh = BVHTree.FromBMesh(bm)
+    bm.free()
+    min_wall = 999.0
+    worst_info = ""
+    for s in (1.0, 3.0, 5.0, 7.0, 9.0, 11.0):
+        p0 = sock_mat @ Vector((0.0, 0.0, s))
+        for deg in range(0, 360, 45):
+            rad = math.radians(deg)
+            d_world = (sock_mat.to_3x3() @ Vector((math.cos(rad), math.sin(rad), 0.0))).normalized()
+            hit1, _, _, _ = bvh.ray_cast(p0, d_world)
+            if hit1 is None:
+                continue
+            hit2, _, _, _ = bvh.ray_cast(hit1 + d_world * 0.001, d_world)
+            if hit2 is None:
+                continue
+            wall = (hit2 - hit1).length
+            if wall < min_wall:
+                min_wall = wall
+                worst_info = f"s={s:.0f}mm deg={deg} (Z={hit1.z:.1f}mm)"
+    return min_wall, worst_info
+
+
 def run_audit():
     clear_scene()
     failures = []
@@ -144,19 +196,19 @@ def run_audit():
     armory = import_stl("CK_Spear_Armory_Stand.stl", "Armory")
 
     # -----------------------------------------------------------------------
-    # CHECK 1: Wall Thickness & Solid Base Floor on Lv1 / Lv2 / Lv3 Knights
+    # CHECK 1: Wall Thickness, Overhangs & Solid Base Floor on Lv1 / Lv2 / Lv3
     # -----------------------------------------------------------------------
-    print("\n[1] Internal Bore Floor & Base Margin Audit (Lv1 / Lv2 / Lv3):")
+    print("\n[1] Internal Bore Wall, Overhang & Base Margin Audit (Lv1 / Lv2 / Lv3):")
     for lv, kob in knights.items():
         m_sock = _knight_socket_matrix(lv)
         p_floor = m_sock @ Vector((0.0, 0.0, -1.1))
         p_seat0 = m_sock @ Vector((0.0, 0.0, 0.0))
-        # Check radial distance of pocket floor from Z axis vs base R=7.5 mm
         r_floor = math.hypot(p_floor.x, p_floor.y)
         r_margin = BASE_R - (r_floor + 1.4)
-        # Check base vertices (Z <= 1.0 mm) max radius vs R_VPAD = 10.2 mm
         base_r = max(math.hypot(v.co.x, v.co.y) for v in kob.data.vertices if v.co.z <= 1.5)
         max_r = max(math.hypot(v.co.x, v.co.y) for v in kob.data.vertices)
+        oh_cnt, oh_area = measure_overhangs(os.path.join(STL_DIR, f"CK_Knight_Lv{lv}_Spear.stl"))
+        min_wall, wall_info = measure_min_wall_along_bore(kob, m_sock)
         status = "PASS"
         if p_floor.z < 0.85:
             status = "FAIL"
@@ -164,10 +216,19 @@ def run_audit():
         if base_r > R_VPAD - 1.0:
             status = "FAIL"
             failures.append(f"Lv{lv} base_r={base_r:.2f} mm too close to R_VPAD={R_VPAD}!")
+        if max_r > BASE_R + 0.05:
+            status = "FAIL"
+            failures.append(f"Lv{lv} max_R={max_r:.2f} mm exceeds BASE_R={BASE_R:.2f} mm!")
+        if oh_area > 0.05:
+            status = "FAIL"
+            failures.append(f"Lv{lv} steep overhang >48.6 deg: {oh_area:.2f} mm2 ({oh_cnt} faces)!")
+        if min_wall < 2.00:
+            status = "FAIL"
+            failures.append(f"Lv{lv} min bore wall={min_wall:.2f} mm < 2.00 mm at {wall_info}!")
         print(
             f"  [{status}] Lv{lv}: base_R={base_r:.2f}mm (pad margin +{R_VPAD-base_r:.2f}mm) | "
-            f"max_R={max_r:.2f}mm | pocket_floor_Z={p_floor.z:.2f}mm | butt_Z={p_seat0.z:.2f}mm | "
-            f"base_wall={r_margin:.2f}mm"
+            f"max_R={max_r:.2f}mm | overhang>48.6={oh_area:.1f}mm2 ({oh_cnt}f) | "
+            f"floor_Z={p_floor.z:.2f}mm | min_bore_wall={min_wall:.2f}mm ({wall_info})"
         )
 
     # -----------------------------------------------------------------------
@@ -183,8 +244,8 @@ def run_audit():
         k_bvh = build_bvh(kob, Matrix.Identity(4), shrink=0.05)
 
         for label, m_sp in [("Forward (0 deg)", m_sp_fwd), ("Backwards (180 deg)", m_sp_bwd)]:
-            # Test nominal seating (depth_shift=0.0) AND loose-print deep seating (depth_shift=-1.0)!
-            for d_lbl, d_shift in [("nominal", 0.0), ("deep(-1mm)", -1.0)]:
+            # Test nominal (0), loose/deep (-1.0 mm), and tight/shallow (+1.5 mm) seating depths!
+            for d_lbl, d_shift in [("nominal", 0.0), ("deep(-1mm)", -1.0), ("tight(+1.5mm)", +1.5)]:
                 # Check ONLY the upper exposed region of the spear (local socket Z > SEAT_DEPTH + 0.3)
                 bm = bmesh.new()
                 bm.from_mesh(spear.data)
@@ -203,31 +264,31 @@ def run_audit():
                 print(f"  [{st}] Lv{lv} {label:20s} @ {d_lbl:10s} -> upper-body hits = {len(hits)}")
 
     # -----------------------------------------------------------------------
-    # CHECK 3: Exact 3D Center-of-Gravity & Tipping Angle Physics (Lv1 / Lv2 / Lv3)
+    # CHECK 3: Exact 3D Center-of-Gravity & Real-FDM-Mass Tipping Angle Physics
     # -----------------------------------------------------------------------
-    print("\n[3] 3D Volume-Weighted Center of Gravity & Table-Bump Tipping Angle:")
+    print("\n[3] 3D Real-FDM-Mass Center of Gravity & Table-Bump Tipping Angle:")
     vol_sp, _ = mesh_volume_and_com(spear, Matrix.Identity(4))
     for lv, kob in knights.items():
         m_sock = _knight_socket_matrix(lv)
         vol_k, com_k = mesh_volume_and_com(kob, Matrix.Identity(4))
         _, com_s = mesh_volume_and_com(spear, m_sock @ m_sp_fwd)
-        com_tot = (vol_k * com_k + vol_sp * com_s) / (vol_k + vol_sp)
-        r_com = math.hypot(com_tot.x, com_tot.y)
+        # Real FDM mass weighting: Spear ~100% solid (thin), Knight ~86% effective (4 walls + 25% gyroid)
+        mk = vol_k * 0.86 / 1000.0 * 1.24
+        ms = vol_sp * 1.00 / 1000.0 * 1.24
+        com_real = (mk * com_k + ms * com_s) / (mk + ms)
+        r_com = math.hypot(com_real.x, com_real.y)
         base_r = BASE_R
         margin = base_r - r_com
-        tip_deg = math.degrees(math.atan2(margin, com_tot.z)) if margin > 0 else -1.0
-        # Also check INACTIVE Knight stability (since body is offset -2.0 mm!)
+        tip_deg = math.degrees(math.atan2(margin, com_real.z)) if margin > 0 else -1.0
         r_inact = math.hypot(com_k.x, com_k.y)
         tip_inact = math.degrees(math.atan2(base_r - r_inact, com_k.z))
-        st = "PASS" if (tip_deg >= 25.0 and tip_inact >= 25.0) else ("WARN" if tip_deg >= 18.0 else "FAIL")
+        st = "PASS" if (tip_deg >= 30.0 and tip_inact >= 30.0) else "FAIL"
         if st == "FAIL":
-            failures.append(f"Lv{lv} tipping angle too low: armed={tip_deg:.1f} deg, inactive={tip_inact:.1f} deg!")
-        elif st == "WARN":
-            warnings.append(f"Lv{lv} armed tipping angle modest: {tip_deg:.1f} deg")
+            failures.append(f"Lv{lv} real-mass tipping angle < 30.0 deg: armed={tip_deg:.1f} deg, inactive={tip_inact:.1f} deg!")
         print(
-            f"  [{st}] Lv{lv}: Knight={vol_k/1000:.2f}cm3, Spear={vol_sp/1000:.2f}cm3 | "
-            f"Armed CoG=({com_tot.x:+.2f}, {com_tot.y:+.2f}, {com_tot.z:.1f})mm -> Armed Tip={tip_deg:.1f} deg | "
-            f"Inactive CoG_X={com_k.x:+.2f}mm -> Inactive Tip={tip_inact:.1f} deg"
+            f"  [{st}] Lv{lv}: Knight={mk:.2f}g, Spear={ms:.2f}g | "
+            f"Armed CoG=({com_real.x:+.2f}, {com_real.y:+.2f}, {com_real.z:.1f})mm -> RealTip={tip_deg:.1f} deg | "
+            f"Inactive CoG_X={com_k.x:+.2f}mm -> InactTip={tip_inact:.1f} deg"
         )
 
     # -----------------------------------------------------------------------
@@ -238,14 +299,12 @@ def run_audit():
     bvh_sp_a = build_bvh(spear, m_s3 @ m_sp_fwd)
     m_b = Matrix.Translation(Vector((R_PITCH, 0.0, 0.0))) @ Matrix.Rotation(math.pi, 4, "Z") @ m_s3 @ m_sp_fwd
     bvh_sp_b = build_bvh(spear, m_b)
-    # Measure minimum distance between the two armed spears pointing straight at each other
     duel_hits = bvh_sp_a.overlap(bvh_sp_b)
-    # Also measure max X of spear A so we know exact horizontal gap
     max_x_a = max((m_s3 @ m_sp_fwd @ v.co).x for v in spear.data.vertices)
     gap_mm = R_PITCH - 2.0 * max_x_a
-    st = "PASS" if (len(duel_hits) == 0 and gap_mm > 0.0) else "FAIL"
+    st = "PASS" if (len(duel_hits) == 0 and gap_mm >= 8.0) else "FAIL"
     if st == "FAIL":
-        failures.append(f"Adjacent armed knights spears clash/too close! gap={gap_mm:.2f}mm, hits={len(duel_hits)}")
+        failures.append(f"Adjacent armed knights spears too close! gap={gap_mm:.2f}mm (< 8.0 mm), hits={len(duel_hits)}")
     print(f"  [{st}] Two Lv3 armed Knights facing head-on ({R_PITCH:.2f} mm apart): max_reach={max_x_a:.1f}mm -> tip-to-tip gap = {gap_mm:.1f} mm (hits={len(duel_hits)})")
 
     # -----------------------------------------------------------------------
@@ -327,16 +386,20 @@ def run_audit():
                           ("Coastal Peak Vertex (Hex + Sea Border)", v_coast),
                           ("Coastal Valley Vertex (2 Hexes + Sea Border)", v_coast_valley)]:
         hit_details = []
+        m_sock3 = _knight_socket_matrix(3)
         for deg in range(0, 360, 15):
             m_k = Matrix.Translation(Vector((v_pos.x, v_pos.y, Z_DECK + 0.12))) @ Matrix.Rotation(math.radians(deg), 4, "Z")
             kbvh = build_bvh(knights[3], m_k, shrink=0.05)
+            sbvh = build_bvh(spear, m_k @ m_sock3 @ m_sp_fwd, shrink=0.05)
             for bname, bbvh in board_bvhs:
                 if kbvh.overlap(bbvh):
-                    hit_details.append((deg, bname))
+                    hit_details.append((deg, f"Knight:{bname}"))
+                if sbvh.overlap(bbvh):
+                    hit_details.append((deg, f"Spear:{bname}"))
         st = "PASS" if len(hit_details) == 0 else "FAIL"
         if hit_details:
-            failures.append(f"{v_name}: Lv3 Knight collided at {len(hit_details)} angles ({hit_details[:3]})!")
-        print(f"  [{st}] {v_name:44s} | 360-deg spin (24 angles) -> collisions = {len(hit_details)}")
+            failures.append(f"{v_name}: Armed Lv3 Knight/Spear collided at {len(hit_details)} angles ({hit_details[:3]})!")
+        print(f"  [{st}] {v_name:44s} | 360-deg armed spin (24 angles) -> collisions = {len(hit_details)}")
 
     # -----------------------------------------------------------------------
     # SUMMARY & REAL-BOARD VISUAL VERIFICATION RENDER

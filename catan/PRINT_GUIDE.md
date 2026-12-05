@@ -43,4 +43,4 @@ Scrub the slicer layer preview and place `M600` on the **first layer where only 
 ## 4. Key Engineering Notes
 
 - **Sea Border Dovetails:** Calibrated 2-curve male (`-0.68 mm`) and female (`+0.14 mm`) clearances are baked into `build_board_core.py`.
-- **Spear-Knight Active Mechanic:** Replaced v1 collar rings with counterbalanced `Ø18.0 mm` plinth Knights (`32°–34°` armed tip stability) and a `2.8°` collarless tapered shoulder socket (`12.8 mm` seat, zero wobble). Universal Silk Gold spears drop in with one hand and store upright in the 12-slot Armory Stand.
+- **Spear-Knight Active Mechanic:** Counterbalanced `Ø18.0 mm` plinth Knights (`30.6°–32.2°` real-mass armed tip stability) with a unified `14.5°` diagonal through-body `2.8°` collarless tapered socket across Lv1/Lv2/Lv3 (`12.8 mm` seat, `>= 2.04 mm` walls, `0.0 mm²` steep overhangs, `+8.1 mm` adjacent duel gap, zero wobble). Universal `41.5 mm` Silk Gold spears drop in with one hand and store upright in the 12-slot Armory Stand.

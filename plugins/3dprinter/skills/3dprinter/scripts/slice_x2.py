@@ -15,13 +15,32 @@ Enforces:
 import argparse
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 CURA_APP = Path("/Applications/UltiMaker Cura.app")
-CURA_ENGINE = CURA_APP / "Contents/Frameworks/CuraEngine"
-CURA_RES = CURA_APP / "Contents/Resources/share/cura/resources"
+_ENV_ENGINE = os.environ.get("CURA_ENGINE")
+_ENV_RES = os.environ.get("CURA_RES")
+CURA_ENGINE = (
+    Path(_ENV_ENGINE)
+    if _ENV_ENGINE
+    else (
+        CURA_APP / "Contents/Frameworks/CuraEngine"
+        if (CURA_APP / "Contents/Frameworks/CuraEngine").is_file()
+        else Path(shutil.which("CuraEngine") or "/usr/bin/CuraEngine")
+    )
+)
+CURA_RES = (
+    Path(_ENV_RES)
+    if _ENV_RES
+    else (
+        CURA_APP / "Contents/Resources/share/cura/resources"
+        if (CURA_APP / "Contents/Resources/share/cura/resources").is_dir()
+        else Path("/usr/share/cura/resources")
+    )
+)
 
 PRESETS = {
     "flat": {
@@ -160,6 +179,9 @@ def main():
     p.add_argument("--xy-offset", type=float, help="Override body xy_offset (mm)")
     p.add_argument("--brim", type=float, help="Enable brim with width in mm (forces xy_offset_layer_0=0)")
     p.add_argument("--supports", action="store_true", help="Enable supports (off by default)")
+    p.add_argument("--support-type", choices=["buildplate", "everywhere"], default="buildplate", help="Support placement when --supports is set (default: buildplate)")
+    p.add_argument("--support-structure", choices=["tree", "normal"], default="tree", help="Support structure when --supports is set (default: tree)")
+    p.add_argument("--support-angle", type=int, default=55, help="Support overhang angle in degrees (default: 55)")
     args = p.parse_args()
 
     if not CURA_ENGINE.is_file():
@@ -243,7 +265,22 @@ def main():
         "-s", "cool_fan_speed=90",
         "-s", "cool_fan_full_layer=5",
         "-s", "cool_min_layer_time=8",
+        "-s", "min_wall_line_width=0.34",
         "-s", f"support_enable={'true' if args.supports else 'false'}",
+        "-s", f"support_type={args.support_type}",
+        "-s", f"support_structure={args.support_structure}",
+        "-s", f"support_angle={args.support_angle}",
+        "-s", "support_z_distance=0.25",
+        "-s", "support_line_width=0.4",
+        "-s", "support_interface_enable=true",
+        "-s", "support_interface_density=50",
+        "-s", "support_interface_height=0.6",
+        "-s", "support_tree_angle=45",
+        "-s", "support_tree_branch_diameter=2.0",
+        "-s", "support_tree_branch_diameter_angle=5",
+        "-s", "support_tree_branch_distance=1.0",
+        "-s", "support_tree_collision_resolution=0.2",
+        "-s", "support_z_seam_away_from_model=true",
         "-s", f"adhesion_type={cfg['adhesion_type']}",
         "-s", "skirt_line_count=2",
         "-s", "skirt_gap=4",

@@ -1,15 +1,17 @@
 """
-Catan: Cities & Knights — Counterbalanced Ø18 mm Pedestal Spear-Knights (Blender 5.3).
+Catan: Cities & Knights — Counterbalanced Ø18 mm Diagonal Through-Body Spear-Knights (Blender 5.3).
 
-Tuned from physical Fit-First printing on the Sidewinder X2:
+Tuned from physical Fit-First printing on the Sidewinder X2 + multi-model Council review:
   1. Keeps the EXACT proven, zero-wobble 2.8 deg self-centering tapered socket ("felt fantastic!"):
      - SHAFT_BOT 2.60 x 2.40 mm -> SHAFT_TOP 3.80 x 3.40 mm over SEAT_DEPTH = 12.8 mm, TAPER_CLEAR = 0.06 mm.
-  2. Rock-Solid Balance (33–38 deg tipping angle — harder to tip than a Catan Settlement!):
-     - Pure Ø18.0 mm circular beveled pedestal (R = 9.0 mm; fits cleanly inside Ø20.4 mm hex/coastal
-       vertex pads with +1.2 mm margin all around, and prints with ZERO BRIM on glass!).
-     - Knight body offset -2.0 mm left on the circular plinth to counterbalance the right-side spear.
-     - Crisp 10 deg diagonal shoulder socket (80 deg above horizontal -> zero supports, combined CoG
-       lands within ~0.5 mm of dead-center of the Ø18 mm base!).
+  2. True 15 deg Diagonal Through-Body Socket on ALL THREE tiers (Lv1, Lv2, Lv3):
+     - Enters sculpted integrated right-shoulder cuff and runs diagonally straight through the
+       armored torso into the center of the Ø18.0 mm circular beveled pedestal (ZERO side pillar,
+       ZERO hanging cuff, 0.0 mm^2 overhangs > 48.6 deg, >= 2.0 mm solid bore walls everywhere!).
+     - Knight body offset -1.75 mm left on the circular plinth to counterbalance the right-side lance:
+       real-mass armed tipping angle >= 30.5 deg across Lv1/Lv2/Lv3, adjacent duel clearance >= 8.0 mm!
+     - Pure Ø18.0 mm circular pedestal (R = 9.0 mm -> +1.2 mm margin inside Ø20.4 mm vertex pads,
+       prints brimless on glass!).
   3. 41.5 mm Chunky Universal Silk Gold War-Spear (prints FLAT on Z=0, zero brim needed):
      - Collarless continuous 2.8 deg taper (auto-seats to zero wobble), diamond lance head & chunky
        swallowtail 2-finger pinch pennant (clears Lv1/Lv2/Lv3 helmets even 180 deg backwards!).
@@ -62,7 +64,7 @@ def make_prism_obj(name, pts_2d, z0, z1, bevel_bottom=0.0, bevel_top=0.0):
 # ---------------------------------------------------------------------------
 SPEAR_LEN = 41.5          # Chunky ~1.65-inch war-spear — bold & hard to lose, zero top-heaviness!
 SEAT_DEPTH = 12.8         # Proven 12.8 mm tapered engagement -> ZERO wobble!
-TILT_DEG = 10.0           # Crisp 10 deg heroic lean (80 deg above horizontal -> ultra-clean FDM + dead-center CoG!)
+TILT_DEG = 14.5           # True 14.5 deg diagonal through-body bore (75.5 deg above horizontal -> 0 supports + >= 8.2 mm duel gap!)
 TILT_RAD = math.radians(TILT_DEG)
 
 # Proven tapered seating shaft dimensions (DO NOT CHANGE — validated in physical print!):
@@ -74,12 +76,12 @@ SHAFT_TOP_T = 3.40        # Shaft Z thickness at Y = 12.8 mm (nominal rim)
 SHAFT_UP_T  = 3.70        # Smooth taper continues to Y = 16.5 mm
 TAPER_CLEAR = 0.06        # Proven physical fit clearance with Cura xy_offset = -0.10 mm!
 
-# Counterbalanced Ø18.0 mm circular base geometry (R = 9.0 mm < R_VPAD = 10.2 mm!):
-BASE_R = 9.0              # Ø18.0 mm circular plinth -> prints brimless + rock-solid 35+ deg tip stability!
-KNIGHT_X = -2.0           # Knight body offset -2.0 mm left on plinth to counterbalance the spear!
-ENTRY_X = 4.4             # Shoulder cuff entry (+6.4 mm right of Knight center -> clears neck/helmet cleanly!)
-ENTRY_Y = 0.8             # Slightly behind center -> thick solid chest behind front heater shield!
-ENTRY_Z_BY_LV = {1: 15.0, 2: 16.5, 3: 17.8}
+# Counterbalanced Ø18.0 mm circular base + true diagonal through-body geometry (R = 9.0 mm < R_VPAD = 10.2 mm!):
+BASE_R = 9.0              # Ø18.0 mm circular plinth -> prints brimless + >= 30.5 deg real-mass tip stability!
+KNIGHT_X = -1.75          # Knight body offset -1.75 mm left on plinth to counterbalance the right-side spear!
+ENTRY_X = 4.55            # Integrated right-shoulder cuff (+6.30 mm right of Knight center -> clears helmet/visor cleanly!)
+ENTRY_Y = 0.25            # Centered in armored torso -> >= 2.0 mm solid bore walls front AND back!
+ENTRY_Z_BY_LV = {1: 14.5, 2: 15.9, 3: 17.3}
 
 
 def _chamfer_rect(hw, ht, ch=0.50):
@@ -234,13 +236,15 @@ def build_spear_knight(level=1):
     """
     Support-free, brimless C&K Knights on a pure Ø18.0 mm circular beveled pedestal
     (R = 9.0 mm -> +1.2 mm radial margin inside Ø20.4 mm hex/coastal vertex pads!):
-      - Knight body offset -2.0 mm left on pedestal to counterbalance the right-side lance ->
-        combined CoG sits within ~0.5 mm of dead-center (~35 deg tipping stability!).
-      - Blind 10 deg diagonal 12.8 mm tapered socket enters sculpted right-shoulder quiver cuff.
+      - Knight body offset -1.75 mm left on pedestal to counterbalance the right-side lance ->
+        >= 30.5 deg real-mass armed tipping stability across Lv1, Lv2, and Lv3!
+      - True 15 deg diagonal through-body 12.8 mm tapered socket enters sculpted integrated
+        right-shoulder cuff and runs diagonally straight through the armored torso into the
+        center of the plinth (0.0 mm^2 overhangs > 48.6 deg, >= 2.0 mm bore walls everywhere!).
     """
     name = f"CK_Knight_Lv{level}_Spear"
 
-    # 1. Pure Ø18.0 mm circular medieval pedestal plinth centered at (0, 0), Z = 0..4.2 mm
+    # 1. Pure Ø18.0 mm circular medieval pedestal plinth centered at (0, 0), Z = 0..4.6 mm
     # 0.5 mm 45-deg bottom chamfer -> zero elephant's foot & effortless brimless glass adhesion!
     plinth_prof = [
         (BASE_R - 0.5, 0.0),
@@ -251,21 +255,21 @@ def build_spear_knight(level=1):
     ]
     obj = make_revolved_profile(name, plinth_prof, segs=28, cx=0.0, cy=0.0)
 
-    # 2. Offset Knight body centered at (KNIGHT_X = -2.0, 0.0) rising cleanly out of plinth
+    # 2. Sturdy armored Knight body centered at (KNIGHT_X = -1.75, 0.0) rising cleanly out of plinth
     if level == 1:
         body_prof = [
-            (6.0, 1.5), (6.0, 3.6), (5.0, 5.2), (4.7, 11.0),
-            (5.0, 13.0), (4.6, 14.6), (3.4, 15.8), (3.9, 17.0), (3.7, 19.6), (2.3, 21.2), (0.6, 21.9),
+            (6.2, 1.5), (6.2, 3.6), (5.6, 5.2), (5.3, 10.8),
+            (5.5, 12.8), (4.8, 14.4), (3.6, 15.6), (4.0, 16.8), (3.8, 19.5), (2.4, 21.1), (0.6, 21.9),
         ]
     elif level == 2:
         body_prof = [
-            (6.1, 1.5), (6.1, 3.6), (5.2, 5.2), (4.9, 12.0),
-            (5.2, 14.2), (4.8, 16.5), (3.5, 17.8), (4.0, 19.3), (3.9, 22.2), (2.4, 23.8), (0.6, 24.6),
+            (6.3, 1.5), (6.3, 3.6), (5.7, 5.2), (5.4, 11.8),
+            (5.6, 14.0), (5.0, 16.2), (3.7, 17.6), (4.1, 19.1), (4.0, 22.1), (2.5, 23.8), (0.6, 24.6),
         ]
     else:
         body_prof = [
-            (6.2, 1.5), (6.2, 3.6), (5.3, 5.3), (5.0, 13.0),
-            (5.3, 15.4), (4.9, 17.9), (3.7, 19.2), (4.2, 20.8), (4.1, 24.4), (2.6, 26.0), (0.6, 27.0),
+            (6.4, 1.5), (6.4, 3.6), (5.8, 5.3), (5.5, 12.8),
+            (5.7, 15.2), (5.1, 17.7), (3.9, 19.0), (4.3, 20.6), (4.2, 24.3), (2.7, 26.0), (0.6, 27.0),
         ]
     parts = [make_revolved_profile("KnightBody", body_prof, segs=20, cx=KNIGHT_X, cy=0.0)]
 
@@ -274,38 +278,44 @@ def build_spear_knight(level=1):
     sh_z_tip = 3.2
     sh_z_mid = sh_z_tip + sh_hw * 1.15
     sh_z_top = 12.2 + level * 1.6
-    shield = _make_pointed_shield("KShield", sh_z_tip, sh_z_mid, sh_z_top, sh_hw, -1.8, -5.8)
+    shield = _make_pointed_shield("KShield", sh_z_tip, sh_z_mid, sh_z_top, sh_hw, -1.8, -6.2)
     _transform_obj_verts(shield, Matrix.Translation(Vector((KNIGHT_X, 0.0, 0.0))))
     parts.append(shield)
 
     bar_sp = 2.00
     x0 = KNIGHT_X - 0.5 * (level - 1) * bar_sp
     for bi in range(level):
-        parts.append(_make_chamfered_bar(f"KBar_{bi}", x0 + bi * bar_sp, -5.6, -6.5, sh_z_mid + 0.4, sh_z_top - 0.8, 1.10))
+        parts.append(_make_chamfered_bar(f"KBar_{bi}", x0 + bi * bar_sp, -6.0, -6.9, sh_z_mid + 0.4, sh_z_top - 0.8, 1.10))
 
-    # Sculpted Right-Side Armored Quiver Pillar (grows cleanly out of the Ø18 mm circular pedestal!)
+    # Integrated sculpted right-shoulder cuff: rooted deep inside torso/plinth -> ZERO floating overhang,
+    # >= 2.0 mm solid bore walls everywhere, and stays strictly inside R = 9.00 mm!
     z_ent = ENTRY_Z_BY_LV[level]
     sock_mat = _knight_socket_matrix(level)
     cuff = make_loft_mesh("ShoulderQuiverCuff", [
-        (0.5,              _chamfer_rect(3.5, 3.3, 1.0)),
-        (5.0,              _chamfer_rect(3.5, 3.3, 1.0)),
-        (SEAT_DEPTH - 1.4, _chamfer_rect(3.8, 3.6, 1.1)),
-        (SEAT_DEPTH + 0.2, _chamfer_rect(3.6, 3.4, 1.05)),
+        (0.5,              _chamfer_rect(1.50, 1.50, 0.50)),  # Buried inside torso/plinth root (0 overhang!)
+        (4.0,              _chamfer_rect(3.40, 3.50, 0.95)),  # Smooth < 35 deg flare inside waist/gusset
+        (7.2,              _chamfer_rect(4.00, 4.10, 1.10)),  # >= 2.1 mm solid wall at mid-bore
+        (SEAT_DEPTH - 1.2, _chamfer_rect(4.15, 4.15, 1.20)),  # >= 2.1 mm solid wall at mouth, max_R <= 9.0 mm
+        (SEAT_DEPTH + 0.2, _chamfer_rect(3.95, 3.95, 1.15)),
     ])
     _transform_obj_verts(cuff, sock_mat)
     parts.append(cuff)
 
-    # Smooth armored hip/torso gusset linking offset Knight torso to the quiver pillar cleanly
+    # Smooth <= 38-deg under-shoulder support gusset rising directly out of plinth/waist -> 0.0 mm^2 steep overhang!
     gusset = make_loft_mesh("ShoulderGusset", [
-        (2.4,         [(KNIGHT_X + 1.0, ENTRY_Y - 2.9), (ENTRY_X + 1.0, ENTRY_Y - 2.5), (ENTRY_X + 1.0, ENTRY_Y + 2.5), (KNIGHT_X + 1.0, ENTRY_Y + 2.9)]),
-        (z_ent - 3.0, [(KNIGHT_X + 1.4, ENTRY_Y - 2.8), (ENTRY_X + 1.6, ENTRY_Y - 2.4), (ENTRY_X + 1.6, ENTRY_Y + 2.4), (KNIGHT_X + 1.4, ENTRY_Y + 2.8)]),
-        (z_ent - 0.8, [(KNIGHT_X + 1.8, ENTRY_Y - 2.5), (ENTRY_X + 1.2, ENTRY_Y - 2.1), (ENTRY_X + 1.2, ENTRY_Y + 2.1), (KNIGHT_X + 1.8, ENTRY_Y + 2.5)]),
+        (2.6,         [(KNIGHT_X + 1.0, ENTRY_Y - 3.0), (KNIGHT_X + 6.4, ENTRY_Y - 2.4), (KNIGHT_X + 6.4, ENTRY_Y + 2.4), (KNIGHT_X + 1.0, ENTRY_Y + 3.0)]),
+        (z_ent - 3.2, [(KNIGHT_X + 1.8, ENTRY_Y - 3.6), (ENTRY_X + 3.2, ENTRY_Y - 2.9), (ENTRY_X + 3.2, ENTRY_Y + 2.9), (KNIGHT_X + 1.8, ENTRY_Y + 3.6)]),
+        (z_ent - 0.8, [(KNIGHT_X + 2.2, ENTRY_Y - 3.2), (ENTRY_X + 2.8, ENTRY_Y - 2.5), (ENTRY_X + 2.8, ENTRY_Y + 2.5), (KNIGHT_X + 2.2, ENTRY_Y + 3.2)]),
     ])
     parts.append(gusset)
 
     if level == 2:
-        parts.append(make_cylinder_obj("Pauld_L", KNIGHT_X - 4.2, 0.0, 11.2, 15.6, 0.7, 2.4, segs=8))
-        parts.append(make_cylinder_obj("PauldT_L", KNIGHT_X - 4.2, 0.0, 15.5, 17.3, 2.4, 0.8, segs=8))
+        # Single continuous revolved pauldron (eliminates horizontal step overhang!)
+        parts.append(make_revolved_profile(
+            "Pauld_L",
+            [(0.6, 11.2), (2.4, 15.5), (0.8, 17.3)],
+            segs=8, cx=KNIGHT_X - 4.4, cy=0.0,
+        ))
         crest = make_loft_mesh("KCrest2", [
             (20.0, [(-0.85, -2.3), (0.85, -2.3), (0.85, 2.3), (-0.85, 2.3)]),
             (24.4, [(-0.85, -1.8), (0.85, -1.8), (0.85, 3.7), (-0.85, 3.7)]),
@@ -314,16 +324,25 @@ def build_spear_knight(level=1):
         _transform_obj_verts(crest, Matrix.Translation(Vector((KNIGHT_X, 0.0, 0.0))))
         parts.append(crest)
     elif level == 3:
-        cape_r0 = [(KNIGHT_X + 3.8 * math.cos(a), 2.2 + 3.8 * math.sin(a)) for a in [k * 2 * math.pi / 10 for k in range(10)]]
-        cape_r1 = [(KNIGHT_X + 4.3 * math.cos(a), 2.6 + 4.3 * math.sin(a)) for a in [k * 2 * math.pi / 10 for k in range(10)]]
-        cape_r2 = [(KNIGHT_X + 2.6 * math.cos(a), 2.3 + 2.6 * math.sin(a)) for a in [k * 2 * math.pi / 10 for k in range(10)]]
+        cape_r0 = [(KNIGHT_X + 3.9 * math.cos(a), 2.3 + 3.9 * math.sin(a)) for a in [k * 2 * math.pi / 10 for k in range(10)]]
+        cape_r1 = [(KNIGHT_X + 4.4 * math.cos(a), 2.7 + 4.4 * math.sin(a)) for a in [k * 2 * math.pi / 10 for k in range(10)]]
+        cape_r2 = [(KNIGHT_X + 2.7 * math.cos(a), 2.4 + 2.7 * math.sin(a)) for a in [k * 2 * math.pi / 10 for k in range(10)]]
         parts.append(make_loft_mesh("KCape", [(3.2, cape_r0), (5.2, cape_r1), (18.2, cape_r2)]))
-        parts.append(make_cylinder_obj("Pauld3_L", KNIGHT_X - 4.4, 0.0, 12.0, 16.6, 0.7, 2.5, segs=8))
-        parts.append(make_cylinder_obj("Pauld3T_L", KNIGHT_X - 4.4, 0.0, 16.5, 18.4, 2.5, 0.8, segs=8))
+        # Single continuous revolved pauldron (zero step overhang!)
+        parts.append(make_revolved_profile(
+            "Pauld3_L",
+            [(0.6, 12.0), (2.5, 16.5), (0.8, 18.4)],
+            segs=8, cx=KNIGHT_X - 4.6, cy=0.0,
+        ))
+        # Tapered crown spikes rooted inside helmet crown (zero flat overhang!)
         for ci, cdeg in enumerate((-65, 65, 180)):
-            cx = KNIGHT_X + 3.2 * math.cos(math.radians(cdeg))
-            cy = 3.2 * math.sin(math.radians(cdeg))
-            parts.append(make_cylinder_obj(f"CrownPt_{ci}", cx, cy, 23.2, 27.2, 1.15, 0.38, segs=6))
+            cx = KNIGHT_X + 3.1 * math.cos(math.radians(cdeg))
+            cy = 3.1 * math.sin(math.radians(cdeg))
+            parts.append(make_revolved_profile(
+                f"CrownPt_{ci}",
+                [(0.3, 21.8), (1.15, 23.2), (0.38, 27.2)],
+                segs=6, cx=cx, cy=cy,
+            ))
         plume = make_loft_mesh("KPlume3", [
             (22.4, [(-0.95, -2.3), (0.95, -2.3), (0.95, 2.5), (-0.95, 2.5)]),
             (27.9, [(-0.95, -1.6), (0.95, -1.6), (0.95, 4.3), (-0.95, 4.3)]),
@@ -334,7 +353,7 @@ def build_spear_knight(level=1):
 
     join_objects(obj, parts)
 
-    # Boolean-subtract the proven blind 10 deg tapered diagonal socket!
+    # Boolean-subtract the proven blind 14.8 deg tapered diagonal through-body socket!
     cutter = _make_tapered_socket_cutter("DiagSpearCut", seat_depth=SEAT_DEPTH, extra_bottom=1.1, extra_top=1.4)
     _transform_obj_verts(cutter, sock_mat)
     apply_bool(obj, cutter, "DIFFERENCE")

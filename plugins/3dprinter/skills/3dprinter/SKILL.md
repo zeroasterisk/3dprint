@@ -11,7 +11,7 @@ license: Apache-2.0
 compatibility: Requires python3; slicing requires UltiMaker Cura (CuraEngine); CAD requires Blender 5.3.
 metadata:
   author: zeroasterisk
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # 3D Printer Workflow — Artillery Sidewinder X2 + OctoPi
@@ -36,7 +36,8 @@ scripts/plate_tools.py pack <a.stl> <b.stl> -o plate.stl --gap 8
 scripts/plate_tools.py ztest -o /tmp/ztest.stl   # 2-min 40x40x0.24mm squish check
 
 # 2. Slice safely for Sidewinder X2 (locks cool_min_temperature, audits M104, patches header)
-scripts/slice_x2.py <in.stl> -o <out.gcode> --temp <C> --preset <flat|interlock|tall> [--brim 0]
+#    On Linux/NAS, set CURA_ENGINE and CURA_RES if CuraEngine is not in PATH / /usr/share/cura/resources
+scripts/slice_x2.py <in.stl> -o <out.gcode> --temp <C> --preset <flat|interlock|tall> [--brim 0] [--supports --support-type buildplate --support-structure tree --support-angle 82]
 
 # 3. Control OctoPi, compute real gyroid-safe ETA, inspect webcam, purge nozzle
 scripts/octopi.py status
@@ -62,7 +63,7 @@ scripts/octopi.py purge --temp 220 --amount 50
    - `--preset interlock`: mating parts, `flow = 100%`, `xy_offset = -0.10 mm`, `4` walls, `25%` gyroid, `5` top/bottom.
    - `--preset tall`: narrow bases (`< 16 mm`, height `> 15 mm`) → `4 mm` brim + `xy_offset_layer_0 = 0.0`.
    - **Avoid brims on curved pedestals when possible:** A `Ø18 mm+` beveled base prints cleanly brimless (`--preset tall --brim 0`, keeping `xy_offset_layer_0 = 0.0`) with zero X-Acto cleanup.
-5. **Support-Free Gate:** Keep `support_enable = false`. Fix overhangs `> 45°` or walls `< 1.4 mm` in Blender before slicing — see [references/cad-and-publishing.md](references/cad-and-publishing.md).
+5. **Support-Free Gate (and Open-Bottom Tree Support Audit):** Keep `support_enable = false` for all custom CAD; fix overhangs `> 45°` or walls `< 1.4 mm` in Blender before slicing — see [references/cad-and-publishing.md](references/cad-and-publishing.md). When a third-party model requires exterior supports (e.g., open-bottom window cutouts like the Pasta Box), slice with `--supports --support-type buildplate --support-structure tree --support-angle 82` and **audit `;TYPE:SUPPORT` XY coordinates in the G-code** before printing to confirm zero tree branches snake inside open-bottom internal chutes.
 
 ## Print Monitoring & Failure Triage
 
