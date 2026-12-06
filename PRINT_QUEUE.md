@@ -9,15 +9,15 @@
 ## Live Print & Loaded Spool
 
 - **Loaded Spool:** **Matte Blue PLA** (`190–230 °C`, running at `210 °C`, bed `65 °C → 60 °C`, `flow = 100%`).
-- **Active Job (Started Dec 5, 2026 ~04:20 EST):**
-  - [/] **Pasta Playset Box + Bottom** (`alan/ASX2_Pasta_Box_And_Bottom.gcode`, `18h 46m` sliced, `~189 g`, `0.20 mm` layers, `2` walls, `15%` gyroid, `xy_offset = -0.05`, `4 mm` brim, exterior `82°` buildplate tree supports — verified `0` internal chute supports).
-  - **Last Checked (Dec 5, 16:51 EST):** `53.9%` complete (`210.0 °C` / `60.0 °C`), webcam confirmed clean walls, flat bottom lid, and intact exterior tree trunks.
-  - **When Complete:** Verify heaters `0 °C`, let glass cool `<= 30 °C`, remove exterior tree supports cleanly from front (`Z=80.2 mm`) & back (`Z=89.4 mm`) windows, mark `[x]` below, then decide whether to run an optional `~1.5 h` **Matte Blue v3 Knight reprint** (`2× Lv1`, `2× Lv2`, `2× Lv3` `14.5°` diagonal through-body — optional since v2 Blue knights already fit the locked `41.5 mm` spears!) or swap directly to **Silver / Grey PLA**.
+- **Active Job (Started Dec 6, 2026 ~10:35 EST):**
+  - [/] **Blue Knights v3 Reprint — `2× Lv2` + `2× Lv3` (`14.5°` diagonal through-body)** (`alan/ASX2_Blue_Knights_Lv2_Lv3_v3.gcode`, `1h 20m` sliced, `~10.3 g`, `0.16 mm` layers, `4` walls, `25%` gyroid, `xy_offset = -0.10`, `xy_offset_layer_0 = 0.0`, `--brim 0`).
+  - **When Complete:** Confirm heaters `0 °C`, let glass cool `<= 30 °C`, mark `[x]` below, then swap to **Silver / Grey PLA** (Pasta Funny Fork → Wandering Towers Tiles 3 & 4 → Catan `3× Hex_Mountains`).
 
 ---
 
 ## Completed
 
+- [x] **Pasta Playset — Box + Bottom** (`21h 40m`, `~189 g`, Matte Blue PLA, exterior `82°` tree supports — zero internal chute supports).
 - [x] **Astronaut Lamp Knob** — `6.02 mm` 9-rib bore for T18 shaft (`~1 h`).
 - [x] **Wandering Towers — 9 Core Towers** — Reinforced `>= 2.3 mm` walls (`53.8 h`).
 - [x] **Wandering Towers — Reinforced Ravenskeep + 10× Raven Inserts** (`4.9 h`, Black PLA).
@@ -33,8 +33,8 @@
 
 ## Active Spool Queue: Matte Blue PLA (`210 °C`, bed `65 °C → 60 °C`)
 
-- [/] **Printing (`18h 46m`, `~189 g`):** Pasta Playset Box + Bottom (`food/Pasta+Playset_Pasta+Box,+Noodles,+Bowl+&+Funny+Fork.3mf`).
-- [ ] **Optional (`~1.5 h`, `--preset tall --brim 0`):** Upgrade Blue Knights to Council-approved v3 `14.5°` through-body (`2× CK_Knight_Lv1_Spear.stl`, `2× Lv2`, `2× Lv3`). *Skip if keeping v2 Blue knights.*
+- [x] **Done (`21h 40m`, `~189 g`):** Pasta Playset Box + Bottom (`food/Pasta+Playset_Pasta+Box,+Noodles,+Bowl+&+Funny+Fork.3mf`).
+- [/] **Printing (`1h 20m`, `~10.3 g`, `--preset tall --brim 0`):** Upgrade Blue `2× Lv2` + `2× Lv3` Knights to Council-approved v3 `14.5°` diagonal through-body (`CK_Knight_Lv2_Spear.stl`, `CK_Knight_Lv3_Spear.stl`). *(Blue `2× Lv1` already uses diagonal through-body style; ready to swap to Silver / Grey PLA next!)*
 
 ---
 
