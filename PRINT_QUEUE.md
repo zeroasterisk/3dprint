@@ -9,13 +9,14 @@
 ## Live Print & Loaded Spool
 
 - **Loaded Spool:** **Shiny Yellow / Silk Gold PLA** (`210 °C` nozzle, bed `65 °C → 60 °C`, `flow = 100%`).
-- **Active Job (Started Dec 6, 2026 ~15:25 EST):**
-  - [/] **Spiral Noodle Fit-First Ladder (`96%` / `94%` / `92%` XY, `100%` Z — 1/2/3 top dots)** (`alan/ASX2_Gold_Noodle_Fit_Ladder_96_94_92.gcode`, `2h 25m` sliced, `~15.3 g`, `0.16 mm` layers, `4` walls, `40%` gyroid, `xy_offset = -0.10`, `xy_offset_layer_0 = -0.05`, `--brim 0`).
-  - **When Complete:** Drop-test all 3 noodles (`1 dot = 96%`, `2 dots = 94%`, `3 dots = 92%`) in the Matte Blue Pasta Box chutes to pick the smoothest gravity-spin clearance, then batch the remaining `11×` noodles + `1× CK_Metropolis_Trade` + `4× CK_Tracker_Peg` on this same Gold/Yellow spool.
+- **Printer State (Dec 6, 2026 ~18:24 EST):** Idle (`Operational`, heaters `0 °C`, cooling after finishing `ASX2_Gold_Noodle_Fit_Ladder_96_94_92.gcode`).
+- **Next Action:** Drop-test all 3 marked noodles (`1 dot = 96% XY`, `2 dots = 94% XY`, `3 dots = 92% XY`) in the Matte Blue Pasta Box chutes to pick the smoothest gravity-spin clearance, then batch the remaining `11×` winning-scale noodles + `1× CK_Metropolis_Trade` + `4× CK_Tracker_Peg` on this same Gold/Yellow spool.
 
 ---
 
 ## Completed
+
+- [x] **Pasta Playset — `3×` Spiral Noodle Fit-First Ladder (`96% / 94% / 92% XY`, `100% Z`)** (`2h 54m`, `~15.3 g`, Shiny Yellow / Silk Gold PLA, `0.16 mm`, `4` walls, `40%` gyroid, `--brim 0`).
 
 - [x] **Catan — `24× CK_Knight_Active_Spear` (+ `1×` Spiral Noodle fit test)** (`~2.5 h`, `~23.8 g`, Shiny Yellow / Silk Gold PLA, `--brim 0` — power flicked off on very top layer of noodle; all 24 spears complete!).
 
@@ -52,7 +53,7 @@
 
 ### 2. Silk Gold / Shiny Yellow PLA *(Currently Loaded!)*
 - [x] **Done (`~2.5 h`, `~23.8 g`, `--preset tall --brim 0`):** Catan `24× CK_Knight_Active_Spear.stl` (full 4-player game!) + `1×` Pasta Playset **Spiral Noodle** fit test (`100% XY` had Matte-PLA chute friction).
-- [/] **Printing (`2h 25m`, `~15.3 g`, `0.16 mm`, `4` walls, `40%` gyroid):** `3×` Spiral Noodle Fit-First Ladder (`96% / 94% / 92% XY`, `100% Z`, 1/2/3 top dots).
+- [x] **Done (`2h 54m`, `~15.3 g`, `0.16 mm`, `4` walls, `40%` gyroid):** `3×` Spiral Noodle Fit-First Ladder (`96% / 94% / 92% XY`, `100% Z`, 1/2/3 top dots).
 - [ ] **Next on Same Spool:** `11×` winning-scale Spiral Noodles + `1× CK_Metropolis_Trade.stl` + `4× CK_Tracker_Peg.stl`.
 
 ### 3. Black / Charcoal PLA
