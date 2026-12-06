@@ -9,8 +9,9 @@
 ## Live Print & Loaded Spool
 
 - **Loaded Spool:** **Shiny Yellow / Silk Gold PLA** (`210 °C` nozzle, bed `65 °C → 60 °C`, `flow = 100%`).
-- **Printer State (Dec 6, 2026 ~15:10 EST):** Idle (`Operational`, heaters `0 °C`, nozzle lifted `+15 mm`, cooling after `ASX2_Gold_24Spears_1Noodle.gcode`).
-- **Next on Same Gold/Yellow Spool:** Test-fit the 1 Spiral Noodle inside the Matte Blue Pasta Box chutes & confirm spear fit in the v3 Blue Knights, then print `11–12×` Spiral Pasta Noodles + `1× CK_Metropolis_Trade` + `4× CK_Tracker_Peg` (and optionally `4× Hex_Fields`) before swapping to **Silver / Grey PLA**.
+- **Active Job (Started Dec 6, 2026 ~15:25 EST):**
+  - [/] **Spiral Noodle Fit-First Ladder (`96%` / `94%` / `92%` XY, `100%` Z — 1/2/3 top dots)** (`alan/ASX2_Gold_Noodle_Fit_Ladder_96_94_92.gcode`, `2h 25m` sliced, `~15.3 g`, `0.16 mm` layers, `4` walls, `40%` gyroid, `xy_offset = -0.10`, `xy_offset_layer_0 = -0.05`, `--brim 0`).
+  - **When Complete:** Drop-test all 3 noodles (`1 dot = 96%`, `2 dots = 94%`, `3 dots = 92%`) in the Matte Blue Pasta Box chutes to pick the smoothest gravity-spin clearance, then batch the remaining `11×` noodles + `1× CK_Metropolis_Trade` + `4× CK_Tracker_Peg` on this same Gold/Yellow spool.
 
 ---
 
@@ -50,8 +51,9 @@
 - [ ] **Overnight (`~6.5 h`, `--preset interlock --layer-height 0.16`):** Catan `3× Hex_Mountains.stl`.
 
 ### 2. Silk Gold / Shiny Yellow PLA *(Currently Loaded!)*
-- [x] **Done (`~2.5 h`, `~23.8 g`, `--preset tall --brim 0`):** Catan `24× CK_Knight_Active_Spear.stl` (full 4-player game!) + `1×` Pasta Playset **Spiral Noodle** fit test.
-- [ ] **Next on Same Spool:** `11–12×` Pasta Playset Spiral Noodles (`~2–2.5 h`) + `1× CK_Metropolis_Trade.stl` + `4× CK_Tracker_Peg.stl` (`~1 h`).
+- [x] **Done (`~2.5 h`, `~23.8 g`, `--preset tall --brim 0`):** Catan `24× CK_Knight_Active_Spear.stl` (full 4-player game!) + `1×` Pasta Playset **Spiral Noodle** fit test (`100% XY` had Matte-PLA chute friction).
+- [/] **Printing (`2h 25m`, `~15.3 g`, `0.16 mm`, `4` walls, `40%` gyroid):** `3×` Spiral Noodle Fit-First Ladder (`96% / 94% / 92% XY`, `100% Z`, 1/2/3 top dots).
+- [ ] **Next on Same Spool:** `11×` winning-scale Spiral Noodles + `1× CK_Metropolis_Trade.stl` + `4× CK_Tracker_Peg.stl`.
 
 ### 3. Black / Charcoal PLA
 - [ ] **Daytime (`~2 h`, `--preset interlock --layer-height 0.20`):** Catan `1–2× CK_Spear_Armory_Stand.stl` (12-slot upright spear rack).
