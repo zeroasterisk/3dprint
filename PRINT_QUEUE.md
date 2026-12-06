@@ -8,15 +8,15 @@
 
 ## Live Print & Loaded Spool
 
-- **Loaded Spool:** **Matte Blue PLA** (`190–230 °C`, running at `210 °C`, bed `65 °C → 60 °C`, `flow = 100%`).
-- **Active Job (Started Dec 6, 2026 ~10:35 EST):**
-  - [/] **Blue Knights v3 Reprint — `2× Lv2` + `2× Lv3` (`14.5°` diagonal through-body)** (`alan/ASX2_Blue_Knights_Lv2_Lv3_v3.gcode`, `1h 20m` sliced, `~10.3 g`, `0.16 mm` layers, `4` walls, `25%` gyroid, `xy_offset = -0.10`, `xy_offset_layer_0 = 0.0`, `--brim 0`).
-  - **When Complete:** Confirm heaters `0 °C`, let glass cool `<= 30 °C`, mark `[x]` below, then swap to **Silver / Grey PLA** (Pasta Funny Fork → Wandering Towers Tiles 3 & 4 → Catan `3× Hex_Mountains`).
+- **Loaded Spool:** **Matte Blue PLA** (`190–230 °C`, `210 °C` nozzle, bed `65 °C → 60 °C`, `flow = 100%`). **All Matte Blue PLA prints are 100% DONE!**
+- **Printer State (Dec 6, 2026 ~12:11 EST):** Idle (`Operational`, heaters `0 °C`, cooling after finishing `ASX2_Blue_Knights_Lv2_Lv3_v3.gcode`).
+- **Next Spool Swap:** Swap to **Silver / Grey PLA** → run Pasta Playset **Funny Fork** (`~1 h`) → Wandering Towers `Tile_3` + `Tile_4` (`~12 h`) → Catan `3× Hex_Mountains` (`~6.5 h`).
 
 ---
 
 ## Completed
 
+- [x] **Catan — Blue Knights v3 Upgrade (`2× Lv2` + `2× Lv3`)** (`1h 35m`, `~10.3 g`, Matte Blue PLA, `--brim 0`, Council-approved `14.5°` diagonal through-body).
 - [x] **Pasta Playset — Box + Bottom** (`21h 40m`, `~189 g`, Matte Blue PLA, exterior `82°` tree supports — zero internal chute supports).
 - [x] **Astronaut Lamp Knob** — `6.02 mm` 9-rib bore for T18 shaft (`~1 h`).
 - [x] **Wandering Towers — 9 Core Towers** — Reinforced `>= 2.3 mm` walls (`53.8 h`).
@@ -31,10 +31,10 @@
 
 ---
 
-## Active Spool Queue: Matte Blue PLA (`210 °C`, bed `65 °C → 60 °C`)
+## Active Spool Queue: Matte Blue PLA (`210 °C`, bed `65 °C → 60 °C`) — COMPLETE!
 
 - [x] **Done (`21h 40m`, `~189 g`):** Pasta Playset Box + Bottom (`food/Pasta+Playset_Pasta+Box,+Noodles,+Bowl+&+Funny+Fork.3mf`).
-- [/] **Printing (`1h 20m`, `~10.3 g`, `--preset tall --brim 0`):** Upgrade Blue `2× Lv2` + `2× Lv3` Knights to Council-approved v3 `14.5°` diagonal through-body (`CK_Knight_Lv2_Spear.stl`, `CK_Knight_Lv3_Spear.stl`). *(Blue `2× Lv1` already uses diagonal through-body style; ready to swap to Silver / Grey PLA next!)*
+- [x] **Done (`1h 35m`, `~10.3 g`, `--preset tall --brim 0`):** Upgrade Blue `2× Lv2` + `2× Lv3` Knights to Council-approved v3 `14.5°` diagonal through-body (`CK_Knight_Lv2_Spear.stl`, `CK_Knight_Lv3_Spear.stl`). *(Ready to swap to **Silver / Grey PLA**!)*
 
 ---
 
