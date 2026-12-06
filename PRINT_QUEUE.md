@@ -8,9 +8,10 @@
 
 ## Live Print & Loaded Spool
 
-- **Loaded Spool:** **Matte Blue PLA** (`190–230 °C`, `210 °C` nozzle, bed `65 °C → 60 °C`, `flow = 100%`). **All Matte Blue PLA prints are 100% DONE!**
-- **Printer State (Dec 6, 2026 ~12:11 EST):** Idle (`Operational`, heaters `0 °C`, cooling after finishing `ASX2_Blue_Knights_Lv2_Lv3_v3.gcode`).
-- **Next Spool Swap:** Swap to **Silver / Grey PLA** → run Pasta Playset **Funny Fork** (`~1 h`) → Wandering Towers `Tile_3` + `Tile_4` (`~12 h`) → Catan `3× Hex_Mountains` (`~6.5 h`).
+- **Loaded Spool:** **Shiny Yellow / Silk Gold PLA** (`210 °C` nozzle, bed `65 °C → 60 °C`, `flow = 100%`).
+- **Active Job (Started Dec 6, 2026 ~12:30 EST):**
+  - [/] **Silk Gold — `24× CK_Knight_Active_Spear` + `1×` Spiral Pasta Noodle Test** (`alan/ASX2_Gold_24Spears_1Noodle.gcode`, `3h 7m` sliced, `~23.8 g`, `0.16 mm` layers, `4` walls, `25%` gyroid, `xy_offset = -0.10`, `xy_offset_layer_0 = 0.0`, `--brim 0`, zero supports, zero `M400` pause).
+  - **When Complete:** Confirm heaters `0 °C`, let glass cool `<= 30 °C`, test-fit the 1 Spiral Noodle inside the Matte Blue Pasta Box chutes + test-fit Spears in the v3 Blue Knights, then run the rest of the Gold/Yellow spool (`11×` remaining Spiral Noodles, `1× CK_Metropolis_Trade`, `4× CK_Tracker_Peg`, and optionally `4× Hex_Fields`) before swapping to **Silver / Grey PLA**.
 
 ---
 
@@ -47,8 +48,9 @@
 - [ ] **Overnight (`~12 h`, `--preset interlock --layer-height 0.20`):** Wandering Towers `Tile_3_Golden_Farmland.stl` + `Tile_4_Mountain_Pass.stl` *(finishes Wandering Towers board!)*.
 - [ ] **Overnight (`~6.5 h`, `--preset interlock --layer-height 0.16`):** Catan `3× Hex_Mountains.stl`.
 
-### 2. Silk Gold PLA
-- [ ] **Daytime (`~3 h`, `--preset tall --brim 0`):** Catan `24× CK_Knight_Active_Spear.stl` (prints flat on `Z = 0`, zero brim!) + `1× CK_Metropolis_Trade.stl` + `4× CK_Tracker_Peg.stl`. *(Check Silk Gold spool temp — typically `205–215 °C`, slower outer walls `25 mm/s` for gloss.)*
+### 2. Silk Gold / Shiny Yellow PLA *(Currently Loaded!)*
+- [/] **Printing (`3h 7m`, `~23.8 g`, `--preset tall --brim 0`):** Catan `24× CK_Knight_Active_Spear.stl` (flat on `Z = 0`, full 4-player game) + `1×` Pasta Playset **Spiral Noodle** fit test (`1.0×` scale, zero `M400` pause).
+- [ ] **Follow-Up on Same Spool:** `11×` remaining Pasta Playset Spiral Noodles (`~2 h`) + `1× CK_Metropolis_Trade.stl` + `4× CK_Tracker_Peg.stl` (`~1 h`).
 
 ### 3. Black / Charcoal PLA
 - [ ] **Daytime (`~2 h`, `--preset interlock --layer-height 0.20`):** Catan `1–2× CK_Spear_Armory_Stand.stl` (12-slot upright spear rack).
