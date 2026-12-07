@@ -199,57 +199,57 @@
   },
   {
     "file": "CK_Metropolis_Politics.stl",
-    "tris": 722,
-    "size_kb": 35.3,
+    "tris": 1598,
+    "size_kb": 78.1,
     "dims": [
-      13.0,
-      13.2,
-      20.0
+      15.8,
+      15.5,
+      22.0
     ],
     "title": "Politics Metropolis",
     "category": "Shared Figures",
     "qty": 1,
-    "color": "#2462c8",
-    "filament": "Royal Blue",
+    "color": "#e09aa0",
+    "filament": "Silk Two-Tone / Royal Blue",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "Stepped civic rotunda + colonnade + senate spire with inverted City socket."
+    "desc": "Robust 3-tier imperial crenellated citadel with 8 buttress piers, 8 battlements, 8 face pilasters, 4 gabled senate pediments & faceted crown (min core Ø6.5 mm, 0.0 mm² overhangs, locked Ø6.6 mm City socket)."
   },
   {
     "file": "CK_Metropolis_Science.stl",
-    "tris": 884,
-    "size_kb": 43.2,
+    "tris": 1432,
+    "size_kb": 70.0,
     "dims": [
-      13.0,
-      13.0,
-      18.5
+      15.1,
+      14.9,
+      20.4
     ],
     "title": "Science Metropolis",
     "category": "Shared Figures",
     "qty": 1,
-    "color": "#2a9e48",
-    "filament": "Emerald Green",
+    "color": "#e5d7a6",
+    "filament": "Silk Two-Tone / Emerald Green",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "Celestial observatory dome + scholar turret with inverted City socket."
+    "desc": "Robust grand celestial observatory dome with 12 drum pilasters, 40° beveled equatorial astrolabe ring, 3.8 mm meridian telescope arch, zenith oculus & stout Ø5.5 mm scholar turret (min core Ø7.1 mm, 0.0 mm² overhangs)."
   },
   {
     "file": "CK_Metropolis_Trade.stl",
-    "tris": 834,
-    "size_kb": 40.8,
+    "tris": 2102,
+    "size_kb": 102.7,
     "dims": [
-      13.0,
-      13.0,
-      18.5
+      15.4,
+      15.4,
+      20.8
     ],
     "title": "Trade Metropolis",
     "category": "Shared Figures",
     "qty": 1,
     "color": "#e8bd28",
-    "filament": "Yellow / Gold",
+    "filament": "Silk Two-Tone / Gold",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "Fluted market dome + 4 corner minarets with inverted 45\u00b0 support-free City socket."
+    "desc": "Robust Byzantine fluted-dome market cathedral with 8 swept meridian dome ribs, 4 deeply engaged corner pavilion turrets & stout Ø6.5 mm royal cupola lantern (min core Ø6.5 mm, 0.0 mm² overhangs)."
   },
   {
     "file": "CK_Tracker_Peg.stl",

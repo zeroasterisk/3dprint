@@ -224,64 +224,19 @@ def build_city():
     return obj
 
 
-def _cut_metropolis_female_socket(obj):
-    cyl = make_cylinder_obj("MetSockC", 0.0, 0.0, -0.2, 3.05, 3.3, 3.3, segs=24)
-    cone = make_cylinder_obj("MetSockCone", 0.0, 0.0, 3.0, 6.3, 3.3, 0.15, segs=24)
-    apply_bool(obj, cyl, "DIFFERENCE")
-    apply_bool(obj, cone, "DIFFERENCE")
-    delete_obj(cyl)
-    delete_obj(cone)
-
-
 def build_metropolis_trade():
-    name = "CK_Metropolis_Trade"
-    profile = [
-        (6.2, 0.0), (6.5, 0.4), (6.5, 3.2), (6.0, 3.8), (6.0, 7.5),
-        (5.5, 9.5), (4.5, 11.8), (3.0, 13.8), (1.4, 15.2), (0.8, 17.5), (0.35, 18.5),
-    ]
-    obj = make_revolved_profile(name, profile, segs=16)
-    spires = []
-    for k in range(4):
-        ang = math.radians(45.0 + k * 90.0)
-        sx, sy = 4.9 * math.cos(ang), 4.9 * math.sin(ang)
-        spires.append(make_cylinder_obj(f"TMin_{k}", sx, sy, 0.4, 11.2, 1.5, 1.3, segs=8))
-        spires.append(make_cylinder_obj(f"TMinTip_{k}", sx, sy, 11.0, 14.2, 1.5, 0.3, segs=8))
-    join_objects(obj, spires)
-    _cut_metropolis_female_socket(obj)
-    return obj
+    from build_metropolises import build_metropolis_trade as _build
+    return _build()
 
 
 def build_metropolis_politics():
-    name = "CK_Metropolis_Politics"
-    profile = [
-        (6.2, 0.0), (6.5, 0.4), (6.5, 3.5), (5.6, 4.4), (5.6, 8.8),
-        (4.6, 9.8), (4.2, 12.0), (2.4, 14.0), (1.2, 18.0), (0.35, 20.0),
-    ]
-    obj = make_revolved_profile(name, profile, segs=8)
-    ribs = []
-    for k in range(8):
-        ang = math.radians(k * 45.0)
-        rx, ry = 5.6 * math.cos(ang), 5.6 * math.sin(ang)
-        ribs.append(make_cylinder_obj(f"PRib_{k}", rx, ry, 0.4, 9.2, 1.0, 0.85, segs=6))
-    join_objects(obj, ribs)
-    _cut_metropolis_female_socket(obj)
-    return obj
+    from build_metropolises import build_metropolis_politics as _build
+    return _build()
 
 
 def build_metropolis_science():
-    name = "CK_Metropolis_Science"
-    profile = [
-        (6.2, 0.0), (6.5, 0.4), (6.5, 4.0), (5.9, 4.6), (5.9, 9.0),
-        (5.6, 11.2), (4.6, 13.4), (3.0, 15.2), (1.2, 16.4), (0.4, 16.8),
-    ]
-    obj = make_revolved_profile(name, profile, segs=20)
-    finial = make_cylinder_obj("ObsFinial", 0.0, 0.0, 16.0, 18.5, 1.4, 0.35, segs=12)
-    tur1 = make_cylinder_obj("SciTur", 4.4, 0.0, 0.4, 14.5, 1.8, 1.5, segs=10)
-    tur2 = make_cylinder_obj("SciTurTip", 4.4, 0.0, 14.3, 17.2, 1.7, 0.35, segs=10)
-    ring = make_cylinder_obj("SciRing", 0.0, 0.0, 8.6, 9.8, 6.2, 5.9, segs=20)
-    join_objects(obj, [finial, tur1, tur2, ring])
-    _cut_metropolis_female_socket(obj)
-    return obj
+    from build_metropolises import build_metropolis_science as _build
+    return _build()
 
 
 # ---------------------------------------------------------------------------

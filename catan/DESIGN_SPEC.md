@@ -114,9 +114,9 @@ All scenery stays strictly outside the center `R = 15.0 mm` dish zone and outsid
 - **City (`Piece_City.stl` ×4/player):** Compact medieval keep on a matching **`13.6 mm` flat-to-flat octagonal plinth base** (`0.30 mm` clearance on every flat inside the City Wall socket; `15.0 mm` main keep height) crowned by a centered **male chamfered turret post (`Ø6.0 mm × 2.8 mm` tall, prints upward with zero overhang!)**.
 - **3 Metropolises (Shared — 1 Yellow/Gold Trade, 1 Blue Politics, 1 Green Science):**
   - **Inverted Support-Free Joint:** Each Metropolis has a wide, **flat `Ø13.0 mm` circular base** (massive bed adhesion, stands upright stably on the table before being claimed!) with a recessed **`Ø6.6 mm × 3.0 mm` female bottom socket** topped by a **`45°` conical ceiling** (zero supports!). Drops cleanly over any City's turret post (`0.30 mm` radial clearance), adding `17–20 mm` height (total City+Metropolis height `32–35 mm`, stable `~2.4:1` aspect ratio).
-  - **Trade Metropolis (`CK_Metropolis_Trade.stl`):** Grand fluted market dome + twin corner spires (`18 mm` added height).
-  - **Politics Metropolis (`CK_Metropolis_Politics.stl`):** Stepped civic rotunda + tapered senate spire (`20 mm` added height).
-  - **Science Metropolis (`CK_Metropolis_Science.stl`):** Ribbed celestial observatory dome + scholar's turret (`18 mm` added height).
+  - **Trade Metropolis (`CK_Metropolis_Trade.stl`, `15.4 × 15.4 × 20.8 mm`):** Byzantine fluted-dome cathedral with 8 swept meridian ribs, 4 deeply engaged corner pavilions, and stout `Ø6.5 mm` royal cupola lantern (`min core Ø6.5 mm`, `0.0 mm²` overhangs).
+  - **Politics Metropolis (`CK_Metropolis_Politics.stl`, `15.8 × 15.5 × 22.0 mm`):** 3-tier imperial crenellated citadel with 8 buttress piers, 8 mid-tier battlements, 8 face pilasters, 4 gabled senate pediments, and faceted imperial crown roof (`min core Ø6.5 mm`, `0.0 mm²` overhangs).
+  - **Science Metropolis (`CK_Metropolis_Science.stl`, `15.1 × 14.9 × 20.4 mm`):** Celestial planetarium dome with 12 drum pilasters, `40°` beveled equatorial astrolabe ring, `3.8 mm` raised meridian telescope arch, zenith oculus medallion, and stout `Ø5.5 mm` engaged scholar turret (`min core Ø7.1 mm`, `0.0 mm²` overhangs).
 
 ### 5.3 Knights & Active Spear System (6/player: 2 Lv1, 2 Lv2, 2 Lv3)
 - Replaces the legacy collar-ring concept with a one-handed drop-in war-spear system (`build_spear_knights.py`):

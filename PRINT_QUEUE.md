@@ -61,7 +61,7 @@
 - [x] **Done (`8h 16m`, `~45.5 g`, `--brim 0`):** `9×` Remaining Pasta Playset Spiral Noodles (`92% XY`, `100% Z`, clean top) + `4× CK_Tracker_Peg.stl` (Gold/Trade track) → finishes full 12-noodle set + all Gold pegs!
 
 ### 2b. Silk Two-Tone Yellow / Pink PLA *(Currently Loaded!)*
-- [x] **Done (`40 min`, `~4.1 g`, `--preset tall --brim 3.5`):** All `3×` Catan Metropolises (`CK_Metropolis_Trade.stl`, `CK_Metropolis_Politics.stl`, `CK_Metropolis_Science.stl`).
+- [ ] **Re-Print Ready (v2 Robust Ornate Metropolises):** `CK_Metropolis_Trade.stl`, `CK_Metropolis_Politics.stl`, `CK_Metropolis_Science.stl` *(v1 thin `Ø0.7–1.6 mm` spire tips broke off in Silk PLA; redesigned v2 in `build_metropolises.py` with `>= Ø6.5 mm` solid cores, `0.0 mm²` steep overhangs, and deeply engaged turrets — slice at `215 °C` for max Silk PLA Z-layer fusion!)*.
 - [ ] **Optional on Same Spool:** `1× CK_Merchant.stl` (after quick manifold fix) or `food/` Birthday Cake.
 
 ### 3. Black / Charcoal PLA
