@@ -8,14 +8,16 @@
 
 ## Live Print & Loaded Spool
 
-- **Loaded Spool:** **Shiny Yellow / Silk Gold PLA** (`210 °C` nozzle, bed `65 °C → 60 °C`, `flow = 100%`).
-- **Active Job (Started Dec 6, 2026 ~19:45 EST):**
-  - [/] **Pasta Playset `9×` Remaining Spiral Noodles (`92% XY`, `100% Z`, clean top) + Catan `4× CK_Tracker_Peg` (Gold/Trade)** (`alan/ASX2_Gold_9Noodles_4Pegs.gcode`, `7h 7m` sliced, `~45.5 g`, `13` parts, `0.16 mm` layers, `4` walls, `40%` gyroid, `xy_offset = -0.10`, `xy_offset_layer_0 = -0.05`, `--brim 0`).
-  - **When Complete:** Completes all `12` Spiral Noodles for the Matte Blue Pasta Box AND all `4` Gold/Trade Tracker Pegs! Hold off on `CK_Metropolis_Trade.stl` (Alan wants a different filament for it), then swap to **Silver / Grey PLA** (Pasta Funny Fork → Wandering Towers Tiles 3 & 4 → Catan `3× Hex_Mountains`).
+- **Loaded Spool:** **Silk Two-Tone Yellow / Pink PLA** (`210 °C` nozzle, bed `65 °C → 60 °C`, `flow = 100%`).
+- **Active Job (Started Dec 7, 2026 ~10:01 EST):**
+  - [/] **Catan — All `3×` Metropolises (`Trade`, `Politics`, `Science`)** (`alan/ASX2_SilkTwoTone_3x_Metropolises.gcode`, `31 min` sliced, `~4.1 g`, `0.16 mm` layers, `4` walls, `25%` gyroid, `xy_offset = -0.10`, `3.5 mm` outer brim — verified `0` brim inside City sockets).
+  - **When Complete:** Inspect how the two-tone silk catches the domes/spires; optionally print `1× CK_Merchant.stl` (needs quick manifold repair first) or a fun food print (Birthday Cake), otherwise swap to **Silver / Grey PLA**!
 
 ---
 
 ## Completed
+
+- [x] **Pasta Playset — `9×` Remaining Spiral Noodles (`92% XY`, `100% Z`) + Catan `4×` Gold Tracker Pegs** (`8h 16m`, `~45.5 g`, Shiny Yellow / Silk Gold PLA, `--brim 0` → all 12 Pasta Box noodles & all 4 Gold/Trade pegs DONE!).
 
 - [x] **Pasta Playset — `3×` Spiral Noodle Fit-First Ladder (`96% / 94% / 92% XY`, `100% Z`)** (`2h 54m`, `~15.3 g`, Shiny Yellow / Silk Gold PLA, `0.16 mm`, `4` walls, `40%` gyroid, `--brim 0`).
 
@@ -52,11 +54,14 @@
 - [ ] **Overnight (`~12 h`, `--preset interlock --layer-height 0.20`):** Wandering Towers `Tile_3_Golden_Farmland.stl` + `Tile_4_Mountain_Pass.stl` *(finishes Wandering Towers board!)*.
 - [ ] **Overnight (`~6.5 h`, `--preset interlock --layer-height 0.16`):** Catan `3× Hex_Mountains.stl`.
 
-### 2. Silk Gold / Shiny Yellow PLA *(Currently Loaded!)*
+### 2. Silk Gold / Shiny Yellow PLA — COMPLETE!
 - [x] **Done (`~2.5 h`, `~23.8 g`, `--preset tall --brim 0`):** Catan `24× CK_Knight_Active_Spear.stl` (full 4-player game!) + `1×` Pasta Playset **Spiral Noodle** fit test (`100% XY` had Matte-PLA chute friction).
 - [x] **Done (`2h 54m`, `~15.3 g`, `0.16 mm`, `4` walls, `40%` gyroid):** `3×` Spiral Noodle Fit-First Ladder (`96% / 94% / 92% XY`, `100% Z`, 1/2/3 top dots).
-- [/] **Printing Overnight (`7h 7m`, `~45.5 g`, `--brim 0`):** `9×` Remaining Pasta Playset Spiral Noodles (`92% XY`, `100% Z`, clean top) + `4× CK_Tracker_Peg.stl` (Gold/Trade track) → finishes full 12-noodle set + all Gold pegs!
-- [ ] **Deferred (Different Filament):** `1× CK_Metropolis_Trade.stl` *(Alan wants a different gold/yellow filament for Trade Metropolis)*.
+- [x] **Done (`8h 16m`, `~45.5 g`, `--brim 0`):** `9×` Remaining Pasta Playset Spiral Noodles (`92% XY`, `100% Z`, clean top) + `4× CK_Tracker_Peg.stl` (Gold/Trade track) → finishes full 12-noodle set + all Gold pegs!
+
+### 2b. Silk Two-Tone Yellow / Pink PLA *(Currently Loaded!)*
+- [/] **Printing (`31 min`, `~4.1 g`, `--preset tall --brim 3.5`):** All `3×` Catan Metropolises (`CK_Metropolis_Trade.stl`, `CK_Metropolis_Politics.stl`, `CK_Metropolis_Science.stl`).
+- [ ] **Optional on Same Spool:** `1× CK_Merchant.stl` (after quick manifold fix) or `food/` Birthday Cake.
 
 ### 3. Black / Charcoal PLA
 - [ ] **Daytime (`~2 h`, `--preset interlock --layer-height 0.20`):** Catan `1–2× CK_Spear_Armory_Stand.stl` (12-slot upright spear rack).
