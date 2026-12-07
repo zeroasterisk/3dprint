@@ -8,14 +8,15 @@
 
 ## Live Print & Loaded Spool
 
-- **Loaded Spool:** **Silk Two-Tone Yellow / Pink PLA** (`200–230 °C`, running **`--silk --temp 225`**: `225 °C` nozzle, `35%` fan locked, `103%` flow, `0.20 mm`, `6` walls, `60%` gyroid, `20/25 mm/s`, bed `65 °C → 60 °C`, `--brim 0`).
-- **Active Job (Started Dec 7, 2026 ~16:39 EST):**
-  - [/] **Catan — All `3×` Robust Ornate Metropolises v2 (`Silk Armor`)** (`alan/ASX2_SilkTwoTone_3x_Metropolises_v2_SilkArmor.gcode`, `54 min` sliced, `~7.1 g`, `225 °C`, **`35%` fan locked**, `103%` flow, `0.20 mm`, `6` walls, `60%` gyroid, `20/25 mm/s`, `--brim 0`, `M104/M106` audit PASS).
-  - **When Complete:** Confirm heaters `0 °C`, let glass cool `<= 30 °C` so the brimless bases self-release with zero prying torque, test-fit on a Matte Blue City, and confirm rock-solid Silk Z-bond!
+- **Loaded Spool:** **Silk Two-Tone Yellow / Pink PLA** (`200–230 °C`, validated with **`--silk --temp 225`**: `225 °C` nozzle, `35%` fan locked, `103%` flow, `0.20 mm`, `6` walls, `60%` gyroid, `20/25 mm/s`, bed `65 °C → 60 °C`, `--brim 0`).
+- **Printer State (Dec 7, 2026 ~17:47 EST):** Idle (`Operational`, heaters `0 °C`, cooling after finishing `ASX2_SilkTwoTone_3x_Metropolises_v2_SilkArmor.gcode`).
+- **Next Action:** Let glass cool `<= 30 °C` so the brimless bases self-release cleanly with zero prying torque, test-fit on a Matte Blue City, then swap to **Silver / Grey PLA** (Pasta Funny Fork → Wandering Towers Tiles 3 & 4 → Catan `3× Hex_Mountains`)—or optionally run repaired `1× CK_Merchant.stl` first with `--silk --temp 225`.
 
 ---
 
 ## Completed
+
+- [x] **Catan — All `3×` Robust Ornate Metropolises v2 (`Silk Armor`)** (`1h 03m`, `~7.1 g`, Silk Two-Tone Yellow/Pink PLA, `--silk --temp 225 --brim 0`, `35%` fan locked).
 
 - [x] **Catan — All `3×` Metropolises (`Trade`, `Politics`, `Science`)** (`40 min`, `~4.1 g`, Silk Two-Tone Yellow/Pink PLA, `0.16 mm`, `3.5 mm` outer brim).
 
@@ -62,7 +63,7 @@
 - [x] **Done (`8h 16m`, `~45.5 g`, `--brim 0`):** `9×` Remaining Pasta Playset Spiral Noodles (`92% XY`, `100% Z`, clean top) + `4× CK_Tracker_Peg.stl` (Gold/Trade track) → finishes full 12-noodle set + all Gold pegs!
 
 ### 2b. Silk Two-Tone Yellow / Pink PLA *(Currently Loaded!)*
-- [/] **Printing (`54 min`, `~7.1 g`, `--silk --temp 225 --brim 0`):** v2 Robust Ornate Metropolises (`CK_Metropolis_Trade.stl`, `CK_Metropolis_Politics.stl`, `CK_Metropolis_Science.stl` — `225 °C`, `35%` fan locked, `103%` flow, `6` walls, `60%` gyroid, `20/25 mm/s`).
+- [x] **Done (`1h 03m`, `~7.1 g`, `--silk --temp 225 --brim 0`):** v2 Robust Ornate Metropolises (`CK_Metropolis_Trade.stl`, `CK_Metropolis_Politics.stl`, `CK_Metropolis_Science.stl` — `225 °C`, `35%` fan locked, `103%` flow, `6` walls, `60%` gyroid, `20/25 mm/s`).
 - [ ] **Optional on Same Spool:** `1× CK_Merchant.stl` (after quick manifold fix) or `food/` Birthday Cake.
 
 ### 3. Black / Charcoal PLA
