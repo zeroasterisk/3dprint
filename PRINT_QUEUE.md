@@ -8,9 +8,10 @@
 
 ## Live Print & Loaded Spool
 
-- **Loaded Spool:** **Silk Two-Tone Yellow / Pink PLA** (`210 °C` nozzle, bed `65 °C → 60 °C`, `flow = 100%`).
-- **Printer State (Dec 7, 2026 ~10:47 EST):** Idle (`Operational`, heaters `0 °C`, cooling after finishing `ASX2_SilkTwoTone_3x_Metropolises.gcode`).
-- **Next Action:** Let glass cool `<= 30 °C` and inspect the 3 Silk Two-Tone Metropolises. Optionally run `1× CK_Merchant.stl` (needs quick manifold repair first) or swap to **Silver / Grey PLA** (Pasta Funny Fork → Wandering Towers Tiles 3 & 4 → Catan `3× Hex_Mountains`).
+- **Loaded Spool:** **Silk Two-Tone Yellow / Pink PLA** (`215 °C` nozzle for strong Silk Z-layer bond, bed `65 °C → 60 °C`, `flow = 100%`).
+- **Active Job (Started Dec 7, 2026 ~12:37 EST):**
+  - [/] **Catan — All `3×` Robust Ornate Metropolises v2 (`Trade`, `Politics`, `Science`)** (`alan/ASX2_SilkTwoTone_3x_Metropolises_v2.gcode`, `46 min` sliced, `~6.3 g`, `215 °C`, `0.16 mm` layers, `4` walls, `25%` gyroid, `xy_offset = -0.10`, `3.0 mm` outer brim — `>= Ø6.5 mm` solid core, `0.0 mm²` overhangs, `0` brim inside City sockets).
+  - **When Complete:** Confirm heaters `0 °C`, let glass cool `<= 30 °C`, test-fit on a Matte Blue City, then swap to **Silver / Grey PLA** (or optionally print repaired `1× CK_Merchant.stl` first).
 
 ---
 
@@ -61,7 +62,7 @@
 - [x] **Done (`8h 16m`, `~45.5 g`, `--brim 0`):** `9×` Remaining Pasta Playset Spiral Noodles (`92% XY`, `100% Z`, clean top) + `4× CK_Tracker_Peg.stl` (Gold/Trade track) → finishes full 12-noodle set + all Gold pegs!
 
 ### 2b. Silk Two-Tone Yellow / Pink PLA *(Currently Loaded!)*
-- [ ] **Re-Print Ready (v2 Robust Ornate Metropolises):** `CK_Metropolis_Trade.stl`, `CK_Metropolis_Politics.stl`, `CK_Metropolis_Science.stl` *(v1 thin `Ø0.7–1.6 mm` spire tips broke off in Silk PLA; redesigned v2 in `build_metropolises.py` with `>= Ø6.5 mm` solid cores, `0.0 mm²` steep overhangs, and deeply engaged turrets — slice at `215 °C` for max Silk PLA Z-layer fusion!)*.
+- [/] **Printing (`46 min`, `~6.3 g`, `215 °C`, `--preset tall --brim 3.0`):** v2 Robust Ornate Metropolises (`CK_Metropolis_Trade.stl`, `CK_Metropolis_Politics.stl`, `CK_Metropolis_Science.stl` — `>= Ø6.5 mm` solid cores, `0.0 mm²` steep overhangs).
 - [ ] **Optional on Same Spool:** `1× CK_Merchant.stl` (after quick manifold fix) or `food/` Birthday Cake.
 
 ### 3. Black / Charcoal PLA
