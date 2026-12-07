@@ -11,7 +11,7 @@ license: Apache-2.0
 compatibility: Requires python3; slicing requires UltiMaker Cura (CuraEngine); CAD requires Blender 5.3.
 metadata:
   author: zeroasterisk
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # 3D Printer Workflow — Artillery Sidewinder X2 + OctoPi
@@ -35,9 +35,10 @@ scripts/plate_tools.py inspect <a.stl> [b.stl ...] --watertight
 scripts/plate_tools.py pack <a.stl> <b.stl> -o plate.stl --gap 8
 scripts/plate_tools.py ztest -o /tmp/ztest.stl   # 2-min 40x40x0.24mm squish check
 
-# 2. Slice safely for Sidewinder X2 (locks cool_min_temperature, audits M104, patches header)
+# 2. Slice safely for Sidewinder X2 (locks cool_min_temperature + fan min/max, audits M104/M106, patches header)
 #    On Linux/NAS, set CURA_ENGINE and CURA_RES if CuraEngine is not in PATH / /usr/share/cura/resources
-scripts/slice_x2.py <in.stl> -o <out.gcode> --temp <C> --preset <flat|interlock|tall> [--brim 0] [--supports --support-type buildplate --support-structure tree --support-angle 82]
+#    Add --silk (fan=35%, flow=103%, 0.20mm, 6 walls, 60% gyroid, 20/25mm/s) for Silk/Dual-Color PLA Z-bonding!
+scripts/slice_x2.py <in.stl> -o <out.gcode> --temp <C> --preset <flat|interlock|tall> [--silk] [--brim 0] [--supports --support-type buildplate --support-structure tree --support-angle 82]
 
 # 3. Control OctoPi, compute real gyroid-safe ETA, inspect webcam, purge nozzle
 scripts/octopi.py status

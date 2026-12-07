@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "3dprinter",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Artillery Sidewinder X2 FDM 3D printing skill & CLI utilities: safe CuraEngine slicing (slice_x2.py), OctoPi control & real gyroid ETA (octopi.py), STL inspection/packing (plate_tools.py), and support-free CAD workflow.",
   "author": {
     "name": "Alan Blount",

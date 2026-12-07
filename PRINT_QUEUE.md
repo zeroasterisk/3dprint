@@ -8,10 +8,10 @@
 
 ## Live Print & Loaded Spool
 
-- **Loaded Spool:** **Silk Two-Tone Yellow / Pink PLA** (`215 °C` nozzle for strong Silk Z-layer bond, bed `65 °C → 60 °C`, `flow = 100%`).
-- **Active Job (Started Dec 7, 2026 ~12:37 EST):**
-  - [/] **Catan — All `3×` Robust Ornate Metropolises v2 (`Trade`, `Politics`, `Science`)** (`alan/ASX2_SilkTwoTone_3x_Metropolises_v2.gcode`, `46 min` sliced, `~6.3 g`, `215 °C`, `0.16 mm` layers, `4` walls, `25%` gyroid, `xy_offset = -0.10`, `3.0 mm` outer brim — `>= Ø6.5 mm` solid core, `0.0 mm²` overhangs, `0` brim inside City sockets).
-  - **When Complete:** Confirm heaters `0 °C`, let glass cool `<= 30 °C`, test-fit on a Matte Blue City, then swap to **Silver / Grey PLA** (or optionally print repaired `1× CK_Merchant.stl` first).
+- **Loaded Spool:** **Silk Two-Tone Yellow / Pink PLA** (`200–230 °C`, running **`--silk --temp 225`**: `225 °C` nozzle, `35%` fan locked, `103%` flow, `0.20 mm`, `6` walls, `60%` gyroid, `20/25 mm/s`, bed `65 °C → 60 °C`, `--brim 0`).
+- **Prepped Job (Waiting on OctoPi Online):**
+  - [ ] **Catan — All `3×` Robust Ornate Metropolises v2 (`Silk Armor`)** (`catan/ASX2_SilkTwoTone_3x_Metropolises_v2_SilkArmor.gcode`, `54 min`, `~7.1 g`, `M104/M106` audit PASS). *(Previous `215 °C` / `100%`-fan run delaminated mid-body due to raw CuraEngine ignoring `cool_fan_speed` without `cool_fan_speed_min/max` — now fixed & audited in `slice_x2.py` v2.3.0!)*
+  - **OctoPi Status (Dec 7, 16:22 EST):** `octopi` (`100.117.250.121`) offline on Headscale (`last seen 3h ago`) and `octopi.local` unreachable — ready to upload & start the instant OctoPi reconnects.
 
 ---
 
@@ -62,7 +62,7 @@
 - [x] **Done (`8h 16m`, `~45.5 g`, `--brim 0`):** `9×` Remaining Pasta Playset Spiral Noodles (`92% XY`, `100% Z`, clean top) + `4× CK_Tracker_Peg.stl` (Gold/Trade track) → finishes full 12-noodle set + all Gold pegs!
 
 ### 2b. Silk Two-Tone Yellow / Pink PLA *(Currently Loaded!)*
-- [/] **Printing (`46 min`, `~6.3 g`, `215 °C`, `--preset tall --brim 3.0`):** v2 Robust Ornate Metropolises (`CK_Metropolis_Trade.stl`, `CK_Metropolis_Politics.stl`, `CK_Metropolis_Science.stl` — `>= Ø6.5 mm` solid cores, `0.0 mm²` steep overhangs).
+- [ ] **Ready to Print (`54 min`, `~7.1 g`, `--silk --temp 225 --brim 0`):** v2 Robust Ornate Metropolises (`CK_Metropolis_Trade.stl`, `CK_Metropolis_Politics.stl`, `CK_Metropolis_Science.stl` — `225 °C`, `35%` fan locked, `103%` flow, `6` walls, `60%` gyroid, `20/25 mm/s`).
 - [ ] **Optional on Same Spool:** `1× CK_Merchant.stl` (after quick manifold fix) or `food/` Birthday Cake.
 
 ### 3. Black / Charcoal PLA

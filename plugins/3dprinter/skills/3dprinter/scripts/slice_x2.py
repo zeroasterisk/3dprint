@@ -124,20 +124,31 @@ END_GCODE = (
 )
 
 
-def audit_gcode(gcode_path: Path, expected_temp: int) -> None:
+def audit_gcode(gcode_path: Path, expected_temp: int, expected_fan: int) -> None:
     text = gcode_path.read_text(errors="replace")
     lines = text.splitlines()
-    # Check for ANY mid-print M104 below expected_temp (before end gcode)
+    # Check for ANY mid-print M104 below expected_temp or M106 above expected_fan (before end gcode)
     end_idx = max(0, len(lines) - 25)
-    bad = []
+    bad_temp = []
+    bad_fan = []
+    max_s = expected_fan * 2.55 + 2.0
     for idx, line in enumerate(lines[:end_idx], start=1):
-        m = re.match(r"^M104\s+S([0-9.]+)", line.strip())
+        s = line.strip()
+        m = re.match(r"^M104\s+S([0-9.]+)", s)
         if m:
             t = float(m.group(1))
             if t < expected_temp - 0.5:
-                bad.append((idx, line.strip()))
-    if bad:
-        print(f"ERROR: Found mid-print M104 temp drop(s) in {gcode_path}: {bad[:5]}", file=sys.stderr)
+                bad_temp.append((idx, s))
+        mf = re.match(r"^M106\s+S([0-9.]+)", s)
+        if mf:
+            fv = float(mf.group(1))
+            if fv > max_s:
+                bad_fan.append((idx, s))
+    if bad_temp:
+        print(f"ERROR: Found mid-print M104 temp drop(s) in {gcode_path}: {bad_temp[:5]}", file=sys.stderr)
+        sys.exit(2)
+    if bad_fan:
+        print(f"ERROR: Found M106 fan > {expected_fan}% (S>{max_s:.1f}) in {gcode_path}: {bad_fan[:5]}", file=sys.stderr)
         sys.exit(2)
 
 
@@ -178,6 +189,10 @@ def main():
     p.add_argument("--infill", type=int, help="Override infill_sparse_density (%%)")
     p.add_argument("--xy-offset", type=float, help="Override body xy_offset (mm)")
     p.add_argument("--brim", type=float, help="Enable brim with width in mm (forces xy_offset_layer_0=0)")
+    p.add_argument("--fan", type=int, help="Override part-cooling fan speed %% (default: 90; use 35 for Silk PLA)")
+    p.add_argument("--flow", type=int, help="Override body material_flow %% (default: 100; use 103 for Silk PLA)")
+    p.add_argument("--speed", type=int, help="Override print/wall/infill speed in mm/s (use 25 for Silk PLA)")
+    p.add_argument("--silk", action="store_true", help="Silk/Dual-Color PLA Z-bond armor (fan=35%%, flow=103%%, speed=25mm/s, 0.20mm, 6 walls, 60%% gyroid)")
     p.add_argument("--supports", action="store_true", help="Enable supports (off by default)")
     p.add_argument("--support-type", choices=["buildplate", "everywhere"], default="buildplate", help="Support placement when --supports is set (default: buildplate)")
     p.add_argument("--support-structure", choices=["tree", "normal"], default="tree", help="Support structure when --supports is set (default: tree)")
@@ -197,6 +212,20 @@ def main():
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     cfg = dict(PRESETS[args.preset])
+    cfg["cool_fan_speed"] = 90
+    cfg["speed_wall_0"] = 25
+    cfg["speed_wall_x"] = 35
+    cfg["speed_infill"] = 45
+    if args.silk:
+        cfg["layer_height"] = 0.20
+        cfg["wall_line_count"] = max(cfg["wall_line_count"], 6)
+        cfg["infill_sparse_density"] = max(cfg["infill_sparse_density"], 60)
+        cfg["material_flow"] = 103
+        cfg["cool_fan_speed"] = 35
+        cfg["speed_print"] = 25
+        cfg["speed_wall_0"] = 20
+        cfg["speed_wall_x"] = 25
+        cfg["speed_infill"] = 25
     if args.layer_height is not None:
         cfg["layer_height"] = args.layer_height
     if args.walls is not None:
@@ -205,6 +234,15 @@ def main():
         cfg["infill_sparse_density"] = args.infill
     if args.xy_offset is not None:
         cfg["xy_offset"] = args.xy_offset
+    if args.fan is not None:
+        cfg["cool_fan_speed"] = args.fan
+    if args.flow is not None:
+        cfg["material_flow"] = args.flow
+    if args.speed is not None:
+        cfg["speed_print"] = args.speed
+        cfg["speed_wall_0"] = min(20, args.speed)
+        cfg["speed_wall_x"] = args.speed
+        cfg["speed_infill"] = args.speed
     if args.brim is not None:
         if args.brim > 0:
             cfg["adhesion_type"] = "brim"
@@ -256,13 +294,15 @@ def main():
         "-s", "retraction_speed=25",
         "-s", "retraction_hop_enabled=false",
         "-s", f"speed_print={cfg['speed_print']}",
-        "-s", "speed_wall_0=25",
-        "-s", "speed_wall_x=35",
-        "-s", "speed_infill=45",
+        "-s", f"speed_wall_0={cfg['speed_wall_0']}",
+        "-s", f"speed_wall_x={cfg['speed_wall_x']}",
+        "-s", f"speed_infill={cfg['speed_infill']}",
         "-s", "speed_layer_0=15",
         "-s", "speed_travel=150",
         "-s", "cool_fan_enabled=true",
-        "-s", "cool_fan_speed=90",
+        "-s", f"cool_fan_speed={cfg['cool_fan_speed']}",
+        "-s", f"cool_fan_speed_min={cfg['cool_fan_speed']}",
+        "-s", f"cool_fan_speed_max={cfg['cool_fan_speed']}",
         "-s", "cool_fan_full_layer=5",
         "-s", "cool_min_layer_time=8",
         "-s", "min_wall_line_width=0.34",
@@ -300,7 +340,7 @@ def main():
         sys.exit(res.returncode)
 
     info = patch_header(out_path, combined)
-    audit_gcode(out_path, args.temp)
+    audit_gcode(out_path, args.temp, cfg["cool_fan_speed"])
 
     sec = int(info.get("TIME", "0"))
     fil = info.get("Filament used", "?")
@@ -312,10 +352,10 @@ def main():
             pass
 
     print(
-        f"OK: {out_path} | preset={args.preset} temp={args.temp}C bed={args.bed_l0}->{args.bed}C "
+        f"OK: {out_path} | preset={args.preset} temp={args.temp}C bed={args.bed_l0}->{args.bed}C fan={cfg['cool_fan_speed']}% flow={cfg['material_flow']}% "
         f"| time={sec // 3600}h {(sec % 3600) // 60}m | filament={fil} (~{grams}) "
         f"| X=[{info.get('MINX')},{info.get('MAXX')}] Y=[{info.get('MINY')},{info.get('MAXY')}] Z=[{info.get('MINZ')},{info.get('MAXZ')}] "
-        f"| M104 audit: PASS"
+        f"| M104/M106 audit: PASS"
     )
 
 

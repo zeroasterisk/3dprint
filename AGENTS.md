@@ -49,7 +49,10 @@ Validated on physical prints — do not drift from these defaults without re-run
 - **Matte PLA Calibration (e.g. Matte Blue PLA `190–230 °C`, printed at `210 °C`):**
   - `material_flow = 100%`, `xy_offset = -0.10 mm` (`-0.05 mm` for snug non-interlock parts like the Pasta Box).
   - `xy_offset_layer_0 = 0.0` whenever `--brim > 0` or printing curved/narrow pedestals brimless (`--preset tall --brim 0`).
-  - `cool_min_temperature = <print_temp>` (critical: raw CuraEngine CLI otherwise drops nozzle temp mid-print — `slice_x2.py` locks this and fails non-zero if any mid-print `M104` drop exists).
+  - `cool_min_temperature = <print_temp>` and `cool_fan_speed_min = cool_fan_speed_max = <fan%>` (critical: raw CuraEngine CLI otherwise drops nozzle temp mid-print AND defaults fan to `100%` `M106 S255` even when `cool_fan_speed` is set — `slice_x2.py` locks both and fails non-zero on any mid-print `M104` drop or `M106` fan exceedance).
+- **Silk / Dual-Color Co-Extruded PLA Calibration (`--silk` Armor Mode in `slice_x2.py`):**
+  - Dual-color silk PLA contains elastomer sheen additives and delaminates mid-body if blasted with `90–100%` fan at mid-range temps.
+  - Always slice Silk/Dual-Color structural figures with **`--silk --temp <upper_spec>`** (e.g. `225 °C` on a `200–230 °C` spool): locks **`cool_fan_speed_min/max = 35%`**, **`flow = 103%`**, **`0.20 mm` layers**, **`6` walls**, **`60%` gyroid**, **`20/25 mm/s`** slow walls/infill, and prefer `--brim 0` on `>= Ø15 mm` bases so glass self-release (`<= 30 °C`) avoids prying shear torque.
 - **Brim Policy:**
   - `Ø18 mm+` circular beveled bases (Catan Spear-Knights, Cities, Settlements, City Walls) print **brimless (`--brim 0`)** on clean `65 °C` glass — zero X-Acto cleanup.
   - Tall rectangular boxes (`> 100 mm` tall, sharp 90° corners like the Pasta Box) use `--brim 4` to prevent corner warp.
