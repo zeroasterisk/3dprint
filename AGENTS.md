@@ -83,7 +83,7 @@ Physical prints already exist for these interfaces. Any future CAD edit must pre
     - `Pasta Box Bottom`: `100.0 × 35.0 × 6.2 mm` (separate snap-on base).
     - `12× Spiral Noodles`: `Ø22.69 × 32.50 mm` (`4 × 32.5 = 130.0 mm` per chute).
   - **CRITICAL Support Rule for Pasta Box:** Because the box is open at the bottom, standard `support_angle = 55` with `buildplate` tree supports will grow **44 g of unremovable tree trunks straight up inside the 3 helical chutes!** Slicing with `--walls 2 --infill 15 --xy-offset -0.05 --brim 4 --supports --support-type buildplate --support-structure tree --support-angle 82` targets **only** the two horizontal window ceilings (`15.1 g` exterior tree branches, verified **`0`** support extrusions inside the 3 chutes!). Always run a `;TYPE:SUPPORT` XY audit before printing open-bottom hollow models.
-  - **CRITICAL Pause Rule for Golden Yellow Noodles:** Strip any baked-in Bambu `M400` / filament-change pause when slicing the `12×` Spiral Noodles from the `.3mf`!
+  - **CRITICAL Pause & Scale Rule for Spiral Noodles:** Strip any baked-in Bambu `M400` / filament-change pause when slicing the `12×` Spiral Noodles from the `.3mf`. Scale **XY to `92%` while keeping `Z = 100%`** (preserves exact `+5.2°/mm` helical pitch while giving smooth clearance inside Matte PLA chutes), `0.16 mm` layers, `4` walls, `40%` gyroid, `xy_offset = -0.10`, `xy_offset_layer_0 = -0.05`, `--brim 0`.
 
 ---
 

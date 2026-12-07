@@ -9,8 +9,9 @@
 ## Live Print & Loaded Spool
 
 - **Loaded Spool:** **Shiny Yellow / Silk Gold PLA** (`210 °C` nozzle, bed `65 °C → 60 °C`, `flow = 100%`).
-- **Printer State (Dec 6, 2026 ~18:24 EST):** Idle (`Operational`, heaters `0 °C`, cooling after finishing `ASX2_Gold_Noodle_Fit_Ladder_96_94_92.gcode`).
-- **Next Action:** Drop-test all 3 marked noodles (`1 dot = 96% XY`, `2 dots = 94% XY`, `3 dots = 92% XY`) in the Matte Blue Pasta Box chutes to pick the smoothest gravity-spin clearance, then batch the remaining `11×` winning-scale noodles + `1× CK_Metropolis_Trade` + `4× CK_Tracker_Peg` on this same Gold/Yellow spool.
+- **Active Job (Started Dec 6, 2026 ~19:40 EST):**
+  - [/] **Pasta Playset — `9×` Remaining Spiral Noodles (`92% XY`, `100% Z`, clean top)** (`alan/ASX2_Gold_9x_Spiral_Noodles_92XY.gcode`, `6h 49m` sliced, `~43.2 g`, `3×3` grid, `0.16 mm` layers, `4` walls, `40%` gyroid, `xy_offset = -0.10`, `xy_offset_layer_0 = -0.05`, `--brim 0`).
+  - **When Complete:** Completes all `12` Spiral Noodles for the Matte Blue Pasta Box (`3` test noodles + `9` clean `92% XY` noodles). Hold off on `CK_Metropolis_Trade.stl` (Alan wants a different filament for it); check whether to print `4× CK_Tracker_Peg.stl` (Gold/Trade) on this spool or swap directly to **Silver / Grey PLA**.
 
 ---
 
@@ -54,7 +55,8 @@
 ### 2. Silk Gold / Shiny Yellow PLA *(Currently Loaded!)*
 - [x] **Done (`~2.5 h`, `~23.8 g`, `--preset tall --brim 0`):** Catan `24× CK_Knight_Active_Spear.stl` (full 4-player game!) + `1×` Pasta Playset **Spiral Noodle** fit test (`100% XY` had Matte-PLA chute friction).
 - [x] **Done (`2h 54m`, `~15.3 g`, `0.16 mm`, `4` walls, `40%` gyroid):** `3×` Spiral Noodle Fit-First Ladder (`96% / 94% / 92% XY`, `100% Z`, 1/2/3 top dots).
-- [ ] **Next on Same Spool:** `11×` winning-scale Spiral Noodles + `1× CK_Metropolis_Trade.stl` + `4× CK_Tracker_Peg.stl`.
+- [/] **Printing Overnight (`6h 49m`, `~43.2 g`):** `9×` Remaining Pasta Playset Spiral Noodles (`92% XY`, `100% Z`, clean top, `--brim 0` → completes full 12-noodle set!).
+- [ ] **Optional / Different Filament:** `4× CK_Tracker_Peg.stl` (Yellow/Gold Trade track) · `1× CK_Metropolis_Trade.stl` *(Alan wants a different filament for Trade Metropolis)*.
 
 ### 3. Black / Charcoal PLA
 - [ ] **Daytime (`~2 h`, `--preset interlock --layer-height 0.20`):** Catan `1–2× CK_Spear_Armory_Stand.stl` (12-slot upright spear rack).
