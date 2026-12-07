@@ -9,13 +9,14 @@
 ## Live Print & Loaded Spool
 
 - **Loaded Spool:** **Silk Two-Tone Yellow / Pink PLA** (`210 °C` nozzle, bed `65 °C → 60 °C`, `flow = 100%`).
-- **Active Job (Started Dec 7, 2026 ~10:01 EST):**
-  - [/] **Catan — All `3×` Metropolises (`Trade`, `Politics`, `Science`)** (`alan/ASX2_SilkTwoTone_3x_Metropolises.gcode`, `31 min` sliced, `~4.1 g`, `0.16 mm` layers, `4` walls, `25%` gyroid, `xy_offset = -0.10`, `3.5 mm` outer brim — verified `0` brim inside City sockets).
-  - **When Complete:** Inspect how the two-tone silk catches the domes/spires; optionally print `1× CK_Merchant.stl` (needs quick manifold repair first) or a fun food print (Birthday Cake), otherwise swap to **Silver / Grey PLA**!
+- **Printer State (Dec 7, 2026 ~10:47 EST):** Idle (`Operational`, heaters `0 °C`, cooling after finishing `ASX2_SilkTwoTone_3x_Metropolises.gcode`).
+- **Next Action:** Let glass cool `<= 30 °C` and inspect the 3 Silk Two-Tone Metropolises. Optionally run `1× CK_Merchant.stl` (needs quick manifold repair first) or swap to **Silver / Grey PLA** (Pasta Funny Fork → Wandering Towers Tiles 3 & 4 → Catan `3× Hex_Mountains`).
 
 ---
 
 ## Completed
+
+- [x] **Catan — All `3×` Metropolises (`Trade`, `Politics`, `Science`)** (`40 min`, `~4.1 g`, Silk Two-Tone Yellow/Pink PLA, `0.16 mm`, `3.5 mm` outer brim).
 
 - [x] **Pasta Playset — `9×` Remaining Spiral Noodles (`92% XY`, `100% Z`) + Catan `4×` Gold Tracker Pegs** (`8h 16m`, `~45.5 g`, Shiny Yellow / Silk Gold PLA, `--brim 0` → all 12 Pasta Box noodles & all 4 Gold/Trade pegs DONE!).
 
@@ -60,7 +61,7 @@
 - [x] **Done (`8h 16m`, `~45.5 g`, `--brim 0`):** `9×` Remaining Pasta Playset Spiral Noodles (`92% XY`, `100% Z`, clean top) + `4× CK_Tracker_Peg.stl` (Gold/Trade track) → finishes full 12-noodle set + all Gold pegs!
 
 ### 2b. Silk Two-Tone Yellow / Pink PLA *(Currently Loaded!)*
-- [/] **Printing (`31 min`, `~4.1 g`, `--preset tall --brim 3.5`):** All `3×` Catan Metropolises (`CK_Metropolis_Trade.stl`, `CK_Metropolis_Politics.stl`, `CK_Metropolis_Science.stl`).
+- [x] **Done (`40 min`, `~4.1 g`, `--preset tall --brim 3.5`):** All `3×` Catan Metropolises (`CK_Metropolis_Trade.stl`, `CK_Metropolis_Politics.stl`, `CK_Metropolis_Science.stl`).
 - [ ] **Optional on Same Spool:** `1× CK_Merchant.stl` (after quick manifold fix) or `food/` Birthday Cake.
 
 ### 3. Black / Charcoal PLA
@@ -69,7 +70,7 @@
 - [ ] **M600 Swap (`2× 3.5 h`, `0.20 mm`):** `4× CK_Improvement_Board.stl` (2 per plate; Black → White at `Z = 8.00 mm` / Layer 41).
 
 ### 4. Greens, Yellow, Terracotta, Sand & Remaining Player Colors
-- [ ] **Dark Green:** `1× CK_Metropolis_Science.stl` + `4× CK_Tracker_Peg.stl` (`~1 h`, `0.16 mm`) · Overnight: `4× Hex_Forest.stl` (`~8 h`, `0.16 mm`).
+- [ ] **Dark Green:** `4× CK_Tracker_Peg.stl` (`~20 min`, `0.16 mm`) · Overnight: `4× Hex_Forest.stl` (`~8 h`, `0.16 mm`). *(Science Metropolis already done in Silk Two-Tone!)*
 - [ ] **Lime Green:** Overnight: `4× Hex_Pasture.stl` (`~7.5 h`, `0.16 mm`).
 - [ ] **Golden Yellow:**
   - Pasta Playset `12×` Spiral Noodles (`~2 h`, `0.20 mm`, **strip any baked-in `M400` pause!**).
