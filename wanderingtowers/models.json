@@ -1,5 +1,174 @@
 [
   {
+    "file": "Potion_Opt1_Full_Half.stl",
+    "tris": 2772,
+    "size_kb": 135.4,
+    "dims": [
+      26.0,
+      33.4,
+      4.2
+    ],
+    "title": "Potion Opt 1: Full Half (Player Color)",
+    "category": "Potions — Opt 1 (Clamshell)",
+    "color": "#c9df2d"
+  },
+  {
+    "file": "Potion_Opt1_Empty_Half.stl",
+    "tris": 2426,
+    "size_kb": 118.5,
+    "dims": [
+      26.0,
+      33.4,
+      3.5
+    ],
+    "title": "Potion Opt 1: Empty Half (Wax-Seal Window)",
+    "category": "Potions — Opt 1 (Clamshell)",
+    "color": "#9aa4b2"
+  },
+  {
+    "file": "Potion_Opt1_Full_Set_6x.stl",
+    "tris": 16632,
+    "size_kb": 812.2,
+    "dims": [
+      94.0,
+      74.9,
+      4.2
+    ],
+    "title": "Potion Opt 1: 6x Player Set (Full Halves)",
+    "category": "Potions — Opt 1 (Clamshell)",
+    "color": "#c9df2d"
+  },
+  {
+    "file": "Potion_Opt2_Glass_Frame.stl",
+    "tris": 2092,
+    "size_kb": 102.2,
+    "dims": [
+      26.0,
+      33.4,
+      5.6
+    ],
+    "title": "Potion Opt 2: Neutral Glass Frame",
+    "category": "Potions — Opt 2 (Frame + Belly)",
+    "color": "#9aa4b2"
+  },
+  {
+    "file": "Potion_Opt2_Liquid_Insert.stl",
+    "tris": 1800,
+    "size_kb": 88.0,
+    "dims": [
+      20.6,
+      18.7,
+      4.4
+    ],
+    "title": "Potion Opt 2: Colored Liquid Insert",
+    "category": "Potions — Opt 2 (Frame + Belly)",
+    "color": "#c9df2d"
+  },
+  {
+    "file": "Potion_Opt2_Liquid_Set_6x.stl",
+    "tris": 10800,
+    "size_kb": 527.4,
+    "dims": [
+      77.9,
+      45.4,
+      4.4
+    ],
+    "title": "Potion Opt 2: 6x Player Set (Liquid Inserts)",
+    "category": "Potions — Opt 2 (Frame + Belly)",
+    "color": "#c9df2d"
+  },
+  {
+    "file": "Wizards_Player_Set_5x.stl",
+    "tris": 21464,
+    "size_kb": 1048.1,
+    "dims": [
+      100.0,
+      12.0,
+      23.3
+    ],
+    "title": "Wizards v3: 5x Equal Player Set (Silk-Safe)",
+    "category": "Wizards v3 (Silk-PLA Hardened)",
+    "color": "#c9df2d"
+  },
+  {
+    "file": "Wizard_1_Spellbook.stl",
+    "tris": 4244,
+    "size_kb": 207.3,
+    "dims": [
+      12.0,
+      12.0,
+      23.0
+    ],
+    "title": "Wizard 1: Spellbook Sage (v3)",
+    "category": "Wizards v3 (Silk-PLA Hardened)",
+    "color": "#c9df2d"
+  },
+  {
+    "file": "Wizard_2_Alchemist.stl",
+    "tris": 4658,
+    "size_kb": 227.5,
+    "dims": [
+      12.0,
+      12.0,
+      22.7
+    ],
+    "title": "Wizard 2: Potion Alchemist (v3)",
+    "category": "Wizards v3 (Silk-PLA Hardened)",
+    "color": "#c9df2d"
+  },
+  {
+    "file": "Wizard_3_StaffMage.stl",
+    "tris": 4440,
+    "size_kb": 216.9,
+    "dims": [
+      12.0,
+      12.0,
+      23.1
+    ],
+    "title": "Wizard 3: Crystal Staff Mage (v3)",
+    "category": "Wizards v3 (Silk-PLA Hardened)",
+    "color": "#c9df2d"
+  },
+  {
+    "file": "Wizard_4_Apprentice.stl",
+    "tris": 4212,
+    "size_kb": 205.7,
+    "dims": [
+      12.0,
+      12.0,
+      22.5
+    ],
+    "title": "Wizard 4: Scroll Apprentice (v3)",
+    "category": "Wizards v3 (Silk-PLA Hardened)",
+    "color": "#c9df2d"
+  },
+  {
+    "file": "Wizard_5_LanternKeeper.stl",
+    "tris": 3910,
+    "size_kb": 191.0,
+    "dims": [
+      12.0,
+      12.0,
+      23.3
+    ],
+    "title": "Wizard 5: Lantern Keeper (NEW v3)",
+    "category": "Wizards v3 (Silk-PLA Hardened)",
+    "color": "#c9df2d"
+  },
+  {
+    "file": "Wizards_Full_Set_30x.stl",
+    "tris": 128784,
+    "size_kb": 6288.4,
+    "dims": [
+      86.0,
+      104.5,
+      23.3
+    ],
+    "title": "Wizards v3: Full 6-Player Set (30x = 6x5)",
+    "category": "Wizards v3 (Silk-PLA Hardened)",
+    "color": "#7c6cf6"
+  },
+  {
     "file": "Tower_Ravenskeep_Reinforced.stl",
     "tris": 61434,
     "size_kb": 2999.8,
@@ -102,71 +271,6 @@
     "title": "Tile 4 Mountain Pass",
     "category": "Board Tiles",
     "color": "#4a7c59"
-  },
-  {
-    "file": "Wizard_1_Spellbook.stl",
-    "tris": 5198,
-    "size_kb": 253.9,
-    "dims": [
-      12.0,
-      12.0,
-      22.9
-    ],
-    "title": "Wizard 1 Spellbook",
-    "category": "Wizards",
-    "color": "#5a4fcf"
-  },
-  {
-    "file": "Wizard_2_Alchemist.stl",
-    "tris": 5202,
-    "size_kb": 254.1,
-    "dims": [
-      12.0,
-      12.0,
-      22.5
-    ],
-    "title": "Wizard 2 Alchemist",
-    "category": "Wizards",
-    "color": "#5a4fcf"
-  },
-  {
-    "file": "Wizard_3_StaffMage.stl",
-    "tris": 5290,
-    "size_kb": 258.4,
-    "dims": [
-      12.0,
-      12.0,
-      23.0
-    ],
-    "title": "Wizard 3 StaffMage",
-    "category": "Wizards",
-    "color": "#5a4fcf"
-  },
-  {
-    "file": "Wizard_4_Apprentice.stl",
-    "tris": 5012,
-    "size_kb": 244.8,
-    "dims": [
-      12.0,
-      12.0,
-      22.3
-    ],
-    "title": "Wizard 4 Apprentice",
-    "category": "Wizards",
-    "color": "#5a4fcf"
-  },
-  {
-    "file": "Wizards_Full_Set_24x.stl",
-    "tris": 124212,
-    "size_kb": 6065.1,
-    "dims": [
-      82.0,
-      99.5,
-      23.0
-    ],
-    "title": "Wizards Full Set 24x",
-    "category": "Wizards",
-    "color": "#5a4fcf"
   },
   {
     "file": "Raven_Insert_Token.stl",

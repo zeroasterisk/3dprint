@@ -5,26 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wandering Towers — Interactive 3D STL Visualizer</title>
   <style>
-    :root { --bg:#0e1117; --surface:#161b24; --surface2:#1e2533; --border:#2a3346; --text:#eaf0fa; --muted:#93a0b8; --accent:#7c6cf6; --blue:#4ea1f3; }
+    :root { --bg:#0e1117; --surface:#161b24; --surface2:#1e2533; --border:#2a3346; --text:#eaf0fa; --muted:#93a0b8; --accent:#7c6cf6; --blue:#4ea1f3; --lime:#b8df38; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
     a { color:var(--blue); text-decoration:none; }
     header { border-bottom:1px solid var(--border); padding:1.4rem 1.5rem; background:#141924; }
-    .wrap { max-width:1240px; margin:0 auto; }
+    .wrap { max-width:1280px; margin:0 auto; }
     h1 { font-size:1.75rem; font-weight:800; margin:0.4rem 0 0.25rem; }
+    h2 { font-size:1.15rem; font-weight:750; margin-bottom:0.65rem; }
     main { padding:1.6rem 1.5rem 3rem; }
-    .layout { display:grid; grid-template-columns:300px 1fr; gap:1.1rem; }
+    .gallery { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; margin-bottom:1.6rem; }
+    @media (max-width:860px) { .gallery { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+    .card img { width:100%; display:block; cursor:zoom-in; background:#0d1016; }
+    .card-body { padding:0.85rem 1rem; }
+    .card-title { font-size:0.95rem; font-weight:750; margin-bottom:0.25rem; }
+    .card-desc { font-size:0.82rem; color:var(--muted); }
+    .pill { display:inline-block; font-size:0.7rem; font-weight:700; padding:0.15rem 0.5rem; border-radius:999px; background:rgba(184,223,56,0.14); color:var(--lime); border:1px solid rgba(184,223,56,0.35); margin-right:0.35rem; }
+    .layout { display:grid; grid-template-columns:320px 1fr; gap:1.1rem; }
     @media (max-width:860px) { .layout { grid-template-columns:1fr; } }
     .panel { background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden; }
-    .list { padding:0.5rem; max-height:560px; overflow-y:auto; }
-    .item { display:flex; align-items:center; gap:0.6rem; padding:0.55rem 0.65rem; border-radius:8px; cursor:pointer; border:1px solid transparent; }
+    .list { padding:0.5rem; max-height:580px; overflow-y:auto; }
+    .item { display:flex; align-items:center; gap:0.6rem; padding:0.52rem 0.65rem; border-radius:8px; cursor:pointer; border:1px solid transparent; }
     .item:hover { background:var(--surface2); }
     .item.active { background:rgba(124,108,246,0.16); border-color:rgba(124,108,246,0.5); }
     .dot { width:11px; height:11px; border-radius:3px; flex-shrink:0; }
     .bar { padding:0.75rem 1rem; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; }
     .btn { padding:0.45rem 0.85rem; border-radius:8px; border:1px solid var(--border); background:var(--surface2); color:var(--text); font-size:0.84rem; font-weight:600; cursor:pointer; }
     .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
-    #viewport { width:100%; height:500px; background:radial-gradient(circle at 50% 42%, #1d2536 0%, #0d1016 80%); }
+    #viewport { width:100%; height:520px; background:radial-gradient(circle at 50% 42%, #1d2536 0%, #0d1016 80%); }
+    .lightbox { position:fixed; inset:0; background:rgba(7,9,14,0.92); display:none; align-items:center; justify-content:center; padding:1.5rem; z-index:99; cursor:zoom-out; }
+    .lightbox.open { display:flex; }
+    .lightbox img { max-width:95vw; max-height:92vh; border-radius:12px; border:1px solid var(--border); }
   </style>
   <script type="importmap">
     { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/" } }
@@ -34,12 +46,31 @@
   <header>
     <div class="wrap">
       <div style="font-size:0.85rem;color:var(--muted);"><a href="../index.html">← All 3D Print Projects</a> / Wandering Towers</div>
-      <h1>Wandering Towers — 3D Towers, Tiles &amp; Wizards</h1>
-      <p style="color:var(--muted);font-size:0.92rem;">Reinforced zero-support towers &amp; Ravenskeep (modified from <a href="https://makerworld.com/en/models/1079687-wandering-towers-upgrade#profileId-1071238" target="_blank" rel="noopener">MakerWorld #1079687 ↗</a>: thickened walls &ge; 2.3 mm and added 45&deg; vaulted ceilings), 4 interlocking Voronoi cobblestone tiles, 4 Wizard figurines, and Raven insert tokens.</p>
+      <h1>Wandering Towers — Towers, Tiles, Silk-Safe Wizards &amp; 2-Tone Potions</h1>
+      <p style="color:var(--muted);font-size:0.9rem;">Reinforced zero-support towers &amp; Ravenskeep (modified from <a href="https://makerworld.com/en/models/1079687-wandering-towers-upgrade#profileId-1071238" target="_blank" rel="noopener">MakerWorld #1079687 ↗</a>: walls &ge; 2.3 mm &amp; 45&deg; vaulted ceilings), 4 Voronoi tiles, <strong>5 equal Silk-PLA hardened Wizard poses per player</strong> (0 non-manifold, 0 steep overhangs, &ge; &Oslash;3.2 mm upper core), and <strong>2-tone flippable Potion Bottles (Options 1 &amp; 2)</strong>.</p>
     </div>
   </header>
   <main>
     <div class="wrap">
+      <h2>Blender Cycles Previews (Yellow/Green Silk + Matte Silver/Grey PLA)</h2>
+      <div class="gallery">
+        <div class="card">
+          <img src="renders/render_potions_opt1_vs_opt2.png" alt="Potions Option 1 vs Option 2" onclick="openLB(this.src)" />
+          <div class="card-body">
+            <div class="card-title"><span class="pill">NEW</span>Flippable 2-Tone Potions — Option 1 (Left) vs Option 2 (Right)</div>
+            <div class="card-desc"><strong>Left (Opt 1 — Clamshell + Wax Seal):</strong> Full side is 100% vivid player color; Empty side is recessed hollow Silver/Grey glass with the player's color peeking through the neck window. <strong>Right (Opt 2 — Glass Frame + Belly):</strong> Silver/Grey bottle frame surrounding a domed bubbling Silk liquid belly; Empty side shows recessed glass glints + tiny player-color center droplet. Both are 2-part, support-free, and print flat on Z=0.</div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="renders/render_wizards_v3_silk.png" alt="5 Silk-PLA Hardened Wizards v3" onclick="openLB(this.src)" />
+          <div class="card-body">
+            <div class="card-title"><span class="pill">V3 SILK-SAFE</span>5 Equal Wizard Poses Per Player (Spellbook, Alchemist, Staff Mage, Apprentice, Lantern Keeper)</div>
+            <div class="card-desc">Every player color gets the same 5 distinct poses (30 total for 6 players). Audited for Silk PLA: <strong>0 non-manifold edges</strong>, <strong>0.00 mm&sup2; steep overhangs</strong>, rounded hat/crystal tips (&ge; &Oslash;2.3 mm apex, &ge; &Oslash;3.2 mm upper core), engaged staff, and full &Oslash;11.9 mm flat base contact fitting 6 wizards inside each &Oslash;41.9 mm tower.</div>
+          </div>
+        </div>
+      </div>
+
+      <h2>Interactive 3D STL Inspector</h2>
       <div class="layout">
         <aside class="panel"><div class="list" id="list"></div></aside>
         <section class="panel">
@@ -55,6 +86,10 @@
       </div>
     </div>
   </main>
+  <div class="lightbox" id="lb" onclick="this.classList.remove('open')"><img id="lb-img" src="" alt="Preview" /></div>
+  <script>
+    function openLB(src) { document.getElementById('lb-img').src = src; document.getElementById('lb').classList.add('open'); }
+  </script>
   <script type="module">
     import * as THREE from "three";
     import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -84,10 +119,10 @@
         g.rotateX(-Math.PI / 2); g.computeBoundingBox();
         const c = new THREE.Vector3(); g.boundingBox.getCenter(c);
         g.translate(-c.x, -g.boundingBox.min.y, -c.z); g.computeVertexNormals(); g.computeBoundingSphere();
-        mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: m.color, roughness: 0.45, metalness: 0.08 }));
+        mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: m.color, roughness: 0.35, metalness: 0.22 }));
         scene.add(mesh);
-        const d = Math.max(30, g.boundingSphere.radius * 2.5);
-        camera.position.set(d * 0.8, d * 0.7, d * 0.9);
+        const d = Math.max(28, g.boundingSphere.radius * 2.5);
+        camera.position.set(d * 0.78, d * 0.78, d * 0.92);
         controls.target.set(0, g.boundingSphere.radius * 0.2, 0);
         controls.update();
       });
@@ -95,7 +130,10 @@
     (function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
     const models = await fetch("models.json").then(r => r.json());
     const list = document.getElementById("list");
-    let active = models[0].file;
+    const params = new URLSearchParams(window.location.search);
+    const req = params.get("model");
+    const initial = models.find(m => m.file === req) || models[0];
+    let active = initial.file;
     function render() {
       list.innerHTML = "";
       let lastCat = null;
@@ -109,7 +147,7 @@
         }
         const d = document.createElement("div");
         d.className = "item" + (m.file === active ? " active" : "");
-        d.innerHTML = `<span class="dot" style="background:${m.color}"></span><div><div style="font-size:0.85rem;font-weight:650;">${m.title}</div><div style="font-size:0.73rem;color:var(--muted);">${m.category} · ${m.size_kb} KB</div></div>`;
+        d.innerHTML = `<span class="dot" style="background:${m.color}"></span><div><div style="font-size:0.84rem;font-weight:650;">${m.title}</div><div style="font-size:0.72rem;color:var(--muted);">${m.dims[0]}×${m.dims[1]}×${m.dims[2]} mm · ${m.size_kb} KB</div></div>`;
         d.onclick = () => { active = m.file; render(); load(m); };
         list.appendChild(d);
       }
@@ -119,7 +157,7 @@
       camera.updateProjectionMatrix();
       renderer.setSize(vp.clientWidth, vp.clientHeight);
     });
-    render(); load(models[0]);
+    render(); load(initial);
   </script>
 </body>
 </html>
