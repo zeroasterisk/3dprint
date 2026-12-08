@@ -9,12 +9,14 @@
 ## Live Print & Loaded Spool
 
 - **Loaded Spool:** **Silk Two-Tone Yellow / Green PLA** (`200–230 °C`, validated with **`--silk --temp 225`**: `225 °C` nozzle, `35%` fan locked including `bridge_fan_speed` & `skin_support_fan_speed`, `103%` flow, `0.20 mm`, `6` walls, `60%` gyroid, `20/25 mm/s`, bed `65 °C → 60 °C`).
-- **Printer State (Dec 7, 2026 ~19:30 EST):** **PRINTING** `ASX2_SilkYellowGreen_WT_5Wizards_6Potions_Opt1_SilkArmor.gcode` (`5×` Silk-safe Wizards v3 + `6×` Option 1 Clamshell Potion Full Halves, `~2h 25m`, `~20.3 g`, `--preset tall --silk --temp 225 --brim 4`, ETA `~21:55 EST`).
-- **Next Action:** Monitor Layer 0 (`+10 min`) and completion (`~21:55 EST`), let glass cool `<= 30 °C`, then swap to **Silver / Grey PLA** (print `6–36×` `Potion_Opt1_Empty_Half.stl` to complete the Clamshell potions + Pasta Funny Fork → Wandering Towers Tiles 3 & 4 → Catan `3× Hex_Mountains`).
+- **Printer State (Dec 7, 2026 ~23:12 EST):** Idle (`Operational`, heaters cooling/swap in progress after finishing `ASX2_SilkYellowGreen_WT_5Wizards_6Potions_Opt1_SilkArmor.gcode` in `2h 37m`).
+- **Next Action:** Swap to **new Grey PLA** (confirm spool temp range!) for overnight **`Tile_3_Golden_Farmland.stl` + `Tile_4_Mountain_Pass.stl` + Low-Angle Utility-Blade Bed Scraper** (`~12 h` — finishes the entire Wandering Towers board + adds a `16°` trapezoid razor scraper!).
 
 ---
 
 ## Completed
+
+- [x] **Wandering Towers — `5×` Silk-Safe Wizards v3 + `6×` Option 1 Clamshell Potion Full Halves** (`2h 37m`, `~20.3 g`, Silk Two-Tone Yellow/Green PLA, `--preset tall --silk --temp 225 --brim 4`, `35%` fan locked).
 
 - [x] **Catan — All `3×` Robust Ornate Metropolises v2 (`Silk Armor`)** (`1h 03m`, `~7.1 g`, Silk Two-Tone Yellow/Pink PLA, `--silk --temp 225 --brim 0`, `35%` fan locked).
 
@@ -65,7 +67,7 @@
 
 ### 2b. Silk Two-Tone Yellow / Green PLA *(Currently Loaded!)*
 - [x] **Done (`1h 03m`, `~7.1 g`, `--silk --temp 225 --brim 0`):** v2 Robust Ornate Metropolises (`CK_Metropolis_Trade.stl`, `CK_Metropolis_Politics.stl`, `CK_Metropolis_Science.stl` — `225 °C`, `35%` fan locked, `103%` flow, `6` walls, `60%` gyroid, `20/25 mm/s`).
-- [ ] **Printing Now (`~2h 25m`, `~20.3 g`, `--preset tall --silk --temp 225 --brim 4`):** Wandering Towers **1 Equal Player Set**: `5×` Silk-safe Wizards v3 (`Spellbook`, `Alchemist`, `StaffMage`, `Apprentice`, `LanternKeeper`) + `6×` Option 1 Clamshell Potion Full Halves (`Potion_Opt1_Full_Half.stl`).
+- [x] **Done (`2h 37m`, `~20.3 g`, `--preset tall --silk --temp 225 --brim 4`):** Wandering Towers **1 Equal Player Set**: `5×` Silk-safe Wizards v3 (`Spellbook`, `Alchemist`, `StaffMage`, `Apprentice`, `LanternKeeper`) + `6×` Option 1 Clamshell Potion Full Halves (`Potion_Opt1_Full_Half.stl`).
 - [ ] **Optional on Same Spool:** `1× CK_Merchant.stl` (after quick manifold fix) or `food/` Birthday Cake.
 
 ### 3. Black / Charcoal PLA
