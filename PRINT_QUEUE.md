@@ -9,12 +9,14 @@
 ## Live Print & Loaded Spool
 
 - **Loaded Spool:** **en-PLA Gray** (`195–220 °C`, printing at `210 °C`, bed `65 °C → 60 °C`, `100%` flow, `90%` fan, `xy_offset = -0.10 mm`).
-- **Printer State (Dec 7, 2026 ~23:16 EST):** **PRINTING OVERNIGHT** `ASX2_Grey_WT_Tiles34_And_RazorScraper.gcode` (`Tile_3_Golden_Farmland.stl` + `Tile_4_Mountain_Pass.stl` + Low-Angle `16°` Utility-Blade Bed Scraper `Body + Slide_Lock`, `~14h 04m`, `~134.3 g`, `0.20 mm` layers, `3` walls, `15%` gyroid, ETA `~13:20 EST` Dec 8).
-- **Next Action:** Monitor Layer 0 (`+12 min`) on webcam; after completion tomorrow, let glass cool `<= 30 °C`, then stay on **Grey PLA** (and finish the old Grey tail!) for `6–36× Potion_Opt1_Empty_Half.stl` + Pasta **Funny Fork** + Catan **`3× Hex_Mountains.stl`**.
+- **Printer State (Dec 8, 2026 ~15:18 EST):** **PRINTING** `ASX2_Grey_WT_36x_Potion_Opt1_Empty_Half.gcode` (all `36×` Wandering Towers Clamshell Potion Empty Halves for all 6 players, `~6h 51m`, `~66.5 g`, `0.20 mm` layers, `3` walls, `20%` gyroid, `--brim 0`, ETA `~22:10 EST`).
+- **Next Action:** Monitor Layer 0 (`+12 min`) & completion (`~22:10 EST`), then tonight on the same **en-PLA Gray** spool run Catan **`3× Hex_Mountains.stl`** + Pasta **Funny Fork** (`~7.5 h` overnight) to finish 100% of the Grey queue!
 
 ---
 
 ## Completed
+
+- [x] **Wandering Towers — Board Tiles 3 & 4 (`Tile_3_Golden_Farmland` + `Tile_4_Mountain_Pass`) + Low-Angle `16°` Utility-Blade Bed Scraper** (`14h 58m`, `~134.3 g`, en-PLA Gray `210 °C`, `0.20 mm` → **100% of Wandering Towers board & towers COMPLETE!**).
 
 - [x] **Wandering Towers — `5×` Silk-Safe Wizards v3 + `6×` Option 1 Clamshell Potion Full Halves** (`2h 37m`, `~20.3 g`, Silk Two-Tone Yellow/Green PLA, `--preset tall --silk --temp 225 --brim 4`, `35%` fan locked).
 
@@ -55,8 +57,8 @@
 *(Always confirm the loaded spool's printed temp range before slicing with `slice_x2.py --temp <C>`.)*
 
 ### 1. Silver / Grey PLA *(en-PLA Gray `195–220 °C` Currently Loaded!)*
-- [ ] **Printing Overnight (`~14h 04m`, `~134.3 g`, `210 °C`, `0.20 mm`, `3` walls, `15%` gyroid, `xy_offset = -0.10`):** Wandering Towers `Tile_3_Golden_Farmland.stl` + `Tile_4_Mountain_Pass.stl` *(finishes Wandering Towers board!)* + `tools/razor_scraper/` Low-Angle `16°` Utility-Blade Bed Scraper (`Scraper_Body` + `Scraper_Slide_Lock`).
-- [ ] **Quick (`~30 min` per 6x, `--preset flat --layer-height 0.16` — great for the old Grey tail!):** Wandering Towers **`Potion_Opt1_Empty_Half.stl`** (at least `6×` to complete the Yellow/Green Silk Clamshell potions, or batch `36×` for all 6 players!).
+- [x] **Done (`14h 58m`, `~134.3 g`, `210 °C`, `0.20 mm`, `3` walls, `15%` gyroid, `xy_offset = -0.10`):** Wandering Towers `Tile_3_Golden_Farmland.stl` + `Tile_4_Mountain_Pass.stl` *(finishes Wandering Towers board!)* + `tools/razor_scraper/` Low-Angle `16°` Utility-Blade Bed Scraper (`Scraper_Body` + `Scraper_Slide_Lock`).
+- [ ] **Printing Now (`~6h 51m`, `~66.5 g`, `210 °C`, `0.20 mm`, `--brim 0`):** Wandering Towers **all `36×` `Potion_Opt1_Empty_Half.stl`** (complete grey empty-glass backers for all 6 player colors!).
 - [ ] **Daytime (`~1 h`, `--preset flat --layer-height 0.16`):** Pasta Playset **Funny Fork** (extract from `food/Pasta+Playset_*.3mf`).
 - [ ] **Overnight (`~6.5 h`, `--preset interlock --layer-height 0.16`):** Catan `3× Hex_Mountains.stl`.
 
