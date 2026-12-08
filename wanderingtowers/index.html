@@ -15,24 +15,33 @@
     h2 { font-size:1.15rem; font-weight:750; margin-bottom:0.65rem; }
     main { padding:1.6rem 1.5rem 3rem; }
     .gallery { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; margin-bottom:1.6rem; }
-    @media (max-width:860px) { .gallery { grid-template-columns:1fr; } }
+    .gallery-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.1rem; margin-bottom:1.6rem; }
+    @media (max-width:960px) { .gallery, .gallery-3 { grid-template-columns:1fr; } }
     .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden; }
     .card img { width:100%; display:block; cursor:zoom-in; background:#0d1016; }
     .card-body { padding:0.85rem 1rem; }
     .card-title { font-size:0.95rem; font-weight:750; margin-bottom:0.25rem; }
     .card-desc { font-size:0.82rem; color:var(--muted); }
     .pill { display:inline-block; font-size:0.7rem; font-weight:700; padding:0.15rem 0.5rem; border-radius:999px; background:rgba(184,223,56,0.14); color:var(--lime); border:1px solid rgba(184,223,56,0.35); margin-right:0.35rem; }
-    .layout { display:grid; grid-template-columns:320px 1fr; gap:1.1rem; }
+    .pill.purple { background:rgba(124,108,246,0.16); color:#b9b0ff; border-color:rgba(124,108,246,0.45); }
+    .layout { display:grid; grid-template-columns:330px 1fr; gap:1.1rem; }
     @media (max-width:860px) { .layout { grid-template-columns:1fr; } }
     .panel { background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden; }
-    .list { padding:0.5rem; max-height:580px; overflow-y:auto; }
+    .list { padding:0.5rem; max-height:610px; overflow-y:auto; }
     .item { display:flex; align-items:center; gap:0.6rem; padding:0.52rem 0.65rem; border-radius:8px; cursor:pointer; border:1px solid transparent; }
     .item:hover { background:var(--surface2); }
     .item.active { background:rgba(124,108,246,0.16); border-color:rgba(124,108,246,0.5); }
     .dot { width:11px; height:11px; border-radius:3px; flex-shrink:0; }
+    .dot.dual { background:linear-gradient(135deg, #c9df2d 50%, #9aa4b2 50%); }
     .bar { padding:0.75rem 1rem; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; }
-    .btn { padding:0.45rem 0.85rem; border-radius:8px; border:1px solid var(--border); background:var(--surface2); color:var(--text); font-size:0.84rem; font-weight:600; cursor:pointer; }
+    .asm-bar { padding:0.65rem 1rem; border-bottom:1px solid var(--border); background:#131824; display:none; align-items:center; gap:1rem; flex-wrap:wrap; font-size:0.84rem; }
+    .asm-bar.show { display:flex; }
+    .asm-bar label { display:flex; align-items:center; gap:0.55rem; color:var(--muted); font-weight:600; }
+    .asm-bar input[type=range] { width:160px; accent-color:var(--lime); }
+    .btn { padding:0.42rem 0.85rem; border-radius:8px; border:1px solid var(--border); background:var(--surface2); color:var(--text); font-size:0.82rem; font-weight:600; cursor:pointer; }
+    .btn:hover { border-color:var(--blue); }
     .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .btn.lime { background:rgba(184,223,56,0.16); border-color:rgba(184,223,56,0.45); color:var(--lime); }
     #viewport { width:100%; height:520px; background:radial-gradient(circle at 50% 42%, #1d2536 0%, #0d1016 80%); }
     .lightbox { position:fixed; inset:0; background:rgba(7,9,14,0.92); display:none; align-items:center; justify-content:center; padding:1.5rem; z-index:99; cursor:zoom-out; }
     .lightbox.open { display:flex; }
@@ -47,30 +56,30 @@
     <div class="wrap">
       <div style="font-size:0.85rem;color:var(--muted);"><a href="../index.html">← All 3D Print Projects</a> / Wandering Towers</div>
       <h1>Wandering Towers — Towers, Tiles, Silk-Safe Wizards &amp; 2-Tone Potions</h1>
-      <p style="color:var(--muted);font-size:0.9rem;">Reinforced zero-support towers &amp; Ravenskeep (modified from <a href="https://makerworld.com/en/models/1079687-wandering-towers-upgrade#profileId-1071238" target="_blank" rel="noopener">MakerWorld #1079687 ↗</a>: walls &ge; 2.3 mm &amp; 45&deg; vaulted ceilings), 4 Voronoi tiles, <strong>5 equal Silk-PLA hardened Wizard poses per player</strong> (0 non-manifold, 0 steep overhangs, &ge; &Oslash;3.2 mm upper core), and <strong>2-tone flippable Potion Bottles (Options 1 &amp; 2)</strong>.</p>
+      <p style="color:var(--muted);font-size:0.9rem;">Reinforced zero-support towers &amp; Ravenskeep (modified from <a href="https://makerworld.com/en/models/1079687-wandering-towers-upgrade#profileId-1071238" target="_blank" rel="noopener">MakerWorld #1079687 ↗</a>: walls &ge; 2.3 mm &amp; 45&deg; vaulted ceilings), 4 Voronoi tiles, <strong>5 equal Silk-PLA hardened Wizard poses per player</strong>, and <strong>interactive composed 2-tone flippable Potion Bottles (Options 1 &amp; 2)</strong>.</p>
     </div>
   </header>
   <main>
     <div class="wrap">
-      <h2>Blender Cycles Previews (Yellow/Green Silk + Matte Silver/Grey PLA)</h2>
+      <h2>How the 2-Tone Potions Fit Together (Exploded · Assembled FULL · Flipped EMPTY · Cutaway)</h2>
       <div class="gallery">
         <div class="card">
-          <img src="renders/render_potions_opt1_vs_opt2.png" alt="Potions Option 1 vs Option 2" onclick="openLB(this.src)" />
+          <img src="renders/render_potion_opt1_assembly.png" alt="Option 1 Assembly & Cutaway" onclick="openLB(this.src)" />
           <div class="card-body">
-            <div class="card-title"><span class="pill">NEW</span>Flippable 2-Tone Potions — Option 1 (Left) vs Option 2 (Right)</div>
-            <div class="card-desc"><strong>Left (Opt 1 — Clamshell + Wax Seal):</strong> Full side is 100% vivid player color; Empty side is recessed hollow Silver/Grey glass with the player's color peeking through the neck window. <strong>Right (Opt 2 — Glass Frame + Belly):</strong> Silver/Grey bottle frame surrounding a domed bubbling Silk liquid belly; Empty side shows recessed glass glints + tiny player-color center droplet. Both are 2-part, support-free, and print flat on Z=0.</div>
+            <div class="card-title"><span class="pill">OPTION 1</span>Two-Half Clamshell + Peek-Through Neck Wax Seal</div>
+            <div class="card-desc"><strong>Left → Right:</strong> (1) Exploded stack showing the Full Half (Silk) + Empty Half (Silver/Grey, flipped back-to-back) aligned with 2 tiny <code>1.75 mm</code> filament snips (optional), (2) Assembled <strong>FULL</strong> up, (3) Flipped <strong>EMPTY</strong> up (Silk color shines right through the neck window!), (4) Centerline cutaway.</div>
           </div>
         </div>
         <div class="card">
-          <img src="renders/render_wizards_v3_silk.png" alt="5 Silk-PLA Hardened Wizards v3" onclick="openLB(this.src)" />
+          <img src="renders/render_potion_opt2_assembly.png" alt="Option 2 Assembly & Cutaway" onclick="openLB(this.src)" />
           <div class="card-body">
-            <div class="card-title"><span class="pill">V3 SILK-SAFE</span>5 Equal Wizard Poses Per Player (Spellbook, Alchemist, Staff Mage, Apprentice, Lantern Keeper)</div>
-            <div class="card-desc">Every player color gets the same 5 distinct poses (30 total for 6 players). Audited for Silk PLA: <strong>0 non-manifold edges</strong>, <strong>0.00 mm&sup2; steep overhangs</strong>, rounded hat/crystal tips (&ge; &Oslash;2.3 mm apex, &ge; &Oslash;3.2 mm upper core), engaged staff, and full &Oslash;11.9 mm flat base contact fitting 6 wizards inside each &Oslash;41.9 mm tower.</div>
+            <div class="card-title"><span class="pill">OPTION 2</span>Neutral Glass Frame + Drop-In Colored Liquid Belly</div>
+            <div class="card-desc"><strong>Left → Right:</strong> (1) Exploded stack showing the Silk Liquid Belly hovering over the Silver/Grey Glass Frame pocket (<code>+0.24 mm</code> clearance), (2) Assembled <strong>FULL</strong> up (two-tone framed!), (3) Flipped <strong>EMPTY</strong> up (center droplet shows player color), (4) Centerline cutaway showing pocket &amp; peep-hole.</div>
           </div>
         </div>
       </div>
 
-      <h2>Interactive 3D STL Inspector</h2>
+      <h2>Interactive 3D Composed Assembly &amp; STL Inspector</h2>
       <div class="layout">
         <aside class="panel"><div class="list" id="list"></div></aside>
         <section class="panel">
@@ -81,8 +90,32 @@
               <a class="btn primary" id="dl" download>Download STL ↓</a>
             </div>
           </div>
+          <div class="asm-bar" id="asm-bar">
+            <label>Assemble ↔ Explode <input type="range" id="explode" min="0" max="100" value="45" /></label>
+            <button class="btn lime" id="btn-snap">Snap Together (0%)</button>
+            <button class="btn" id="btn-exp">Explode (100%)</button>
+            <button class="btn primary" id="btn-flip">Flip FULL ↔ EMPTY</button>
+          </div>
           <div id="viewport"></div>
         </section>
+      </div>
+
+      <h2 style="margin-top:1.8rem;">Silk-PLA Hardened Wizards v3 &amp; Side-by-Side Potions</h2>
+      <div class="gallery">
+        <div class="card">
+          <img src="renders/render_wizards_v3_silk.png" alt="5 Silk-PLA Hardened Wizards v3" onclick="openLB(this.src)" />
+          <div class="card-body">
+            <div class="card-title"><span class="pill purple">V3 SILK-SAFE</span>5 Equal Wizard Poses Per Player</div>
+            <div class="card-desc">Spellbook, Alchemist, Staff Mage, Apprentice, and Lantern Keeper (5× per player color = 30 total). Audited: <strong>0 non-manifold</strong>, <strong>0.00 mm&sup2; overhangs</strong>, stout rounded tips (&ge; &Oslash;2.3 mm apex), full &Oslash;11.9 mm base contact.</div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="renders/render_potions_opt1_vs_opt2.png" alt="Potions Option 1 vs Option 2" onclick="openLB(this.src)" />
+          <div class="card-body">
+            <div class="card-title"><span class="pill">COMPARE</span>Option 1 (Left) vs Option 2 (Right) Side-by-Side</div>
+            <div class="card-desc">Direct visual comparison of both 2-tone flippable potion styles in Yellow/Green Silk PLA + Matte Silver/Grey PLA. Click any image to zoom full-screen.</div>
+          </div>
+        </div>
       </div>
     </div>
   </main>
@@ -103,39 +136,152 @@
     renderer.setSize(vp.clientWidth, vp.clientHeight);
     vp.appendChild(renderer.domElement);
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 1.3;
-    scene.add(new THREE.HemisphereLight(0xf2f6ff, 0x2c3448, 0.95));
-    const kl = new THREE.DirectionalLight(0xfff8eb, 1.5); kl.position.set(140, 220, 160); scene.add(kl);
+    controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 1.1;
+    scene.add(new THREE.HemisphereLight(0xf4f8ff, 0x2c3448, 1.05));
+    const kl = new THREE.DirectionalLight(0xfff8eb, 1.55); kl.position.set(140, 220, 160); scene.add(kl);
+    const rl = new THREE.DirectionalLight(0xd8ecff, 0.75); rl.position.set(-140, -100, -120); scene.add(rl);
     scene.add(new THREE.GridHelper(300, 30, 0x3b4963, 0x222a3a));
 
     const loader = new STLLoader();
-    let mesh = null;
-    function load(m) {
+    const loadGeo = (file) => new Promise((res, rej) => loader.load(`stl/${encodeURIComponent(file)}`, res, undefined, rej));
+    let root = null;
+    let asmState = null;
+
+    function clearRoot() {
+      if (!root) return;
+      scene.remove(root);
+      root.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+      root = null;
+      asmState = null;
+    }
+
+    const composedItems = [
+      { id: "asm_opt1", title: "Composed 3D: Option 1 (Clamshell + Wax Seal)", sub: "Interactive Explode + Flip · 2 Parts", category: "Interactive 2-Tone Assemblies" },
+      { id: "asm_opt2", title: "Composed 3D: Option 2 (Glass Frame + Belly)", sub: "Interactive Explode + Flip · 2 Parts", category: "Interactive 2-Tone Assemblies" },
+    ];
+
+    const explodeSlider = document.getElementById("explode");
+    const asmBar = document.getElementById("asm-bar");
+    const dlBtn = document.getElementById("dl");
+
+    function updateAssemblyPose() {
+      if (!asmState) return;
+      const t = Number(explodeSlider.value) / 100.0;
+      const gap = t * 18.0;
+      if (asmState.kind === "asm_opt1") {
+        // Both halves sit back-to-back around y = 0 in local group space
+        asmState.topMesh.position.y = gap * 0.5;
+        asmState.botMesh.position.y = -gap * 0.5;
+        asmState.pins.forEach(p => { p.visible = t > 0.04; });
+      } else if (asmState.kind === "asm_opt2") {
+        // Liquid insert seats inside pocket floor (y = 2.12 above frame base) and lifts by gap
+        asmState.topMesh.position.y = 2.12 - 2.8 + gap;
+        asmState.botMesh.position.y = -2.8;
+      }
+      const targetRotZ = asmState.flipped ? Math.PI : 0;
+      asmState.group.rotation.z = targetRotZ;
+    }
+
+    explodeSlider.oninput = updateAssemblyPose;
+    document.getElementById("btn-snap").onclick = () => { explodeSlider.value = 0; updateAssemblyPose(); };
+    document.getElementById("btn-exp").onclick = () => { explodeSlider.value = 100; updateAssemblyPose(); };
+    document.getElementById("btn-flip").onclick = () => { if (asmState) { asmState.flipped = !asmState.flipped; updateAssemblyPose(); } };
+
+    async function loadComposed(kind) {
+      clearRoot();
+      asmBar.classList.add("show");
+      dlBtn.style.display = "none";
+      const silkMat = new THREE.MeshStandardMaterial({ color: 0xc9df2d, roughness: 0.28, metalness: 0.38 });
+      const silverMat = new THREE.MeshStandardMaterial({ color: 0xa6b0be, roughness: 0.42, metalness: 0.16 });
+      const pinMat = new THREE.MeshStandardMaterial({ color: 0xf25c30, roughness: 0.35, metalness: 0.05 });
+
+      const group = new THREE.Group();
+      group.position.y = 14;
+      root = group;
+      scene.add(group);
+
+      if (kind === "asm_opt1") {
+        document.getElementById("title").textContent = "Composed Option 1 — Two-Half Clamshell + Wax Seal";
+        document.getElementById("dims").textContent = "26.0×33.4×7.7 mm assembled · Drag slider to snap together!";
+        const [gFull, gEmpty] = await Promise.all([
+          loadGeo("Potion_Opt1_Full_Half.stl"),
+          loadGeo("Potion_Opt1_Empty_Half.stl"),
+        ]);
+        // STL is Z-up -> rotateX(-PI/2) puts Z-up onto Y-up (flat mating back at y=0!)
+        gFull.rotateX(-Math.PI / 2); gFull.computeVertexNormals();
+        gEmpty.rotateX(-Math.PI / 2); gEmpty.rotateZ(Math.PI); gEmpty.computeVertexNormals();
+        const topMesh = new THREE.Mesh(gFull, silkMat);
+        const botMesh = new THREE.Mesh(gEmpty, silverMat);
+        group.add(topMesh, botMesh);
+        const pins = [];
+        for (const px of [-5.8, 5.8]) {
+          const p = new THREE.Mesh(new THREE.CylinderGeometry(0.875, 0.875, 2.4, 18), pinMat);
+          // STL y=-3.5 maps to Three.js z=+3.5 after rotateX(-PI/2)
+          p.position.set(px, 0, 3.5);
+          group.add(p);
+          pins.push(p);
+        }
+        asmState = { kind, group, topMesh, botMesh, pins, flipped: false };
+      } else {
+        document.getElementById("title").textContent = "Composed Option 2 — Glass Frame + Liquid Belly Insert";
+        document.getElementById("dims").textContent = "26.0×33.4×6.5 mm assembled · Drag slider to drop insert into pocket!";
+        const [gFrame, gLiq] = await Promise.all([
+          loadGeo("Potion_Opt2_Glass_Frame.stl"),
+          loadGeo("Potion_Opt2_Liquid_Insert.stl"),
+        ]);
+        gFrame.rotateX(-Math.PI / 2); gFrame.computeVertexNormals();
+        gLiq.rotateX(-Math.PI / 2); gLiq.computeVertexNormals();
+        const botMesh = new THREE.Mesh(gFrame, silverMat);
+        const topMesh = new THREE.Mesh(gLiq, silkMat);
+        group.add(botMesh, topMesh);
+        asmState = { kind, group, topMesh, botMesh, pins: [], flipped: false };
+      }
+      explodeSlider.value = 45;
+      updateAssemblyPose();
+      camera.position.set(36, 38, 46);
+      controls.target.set(0, 14, 0);
+      controls.update();
+    }
+
+    function loadSingle(m) {
+      clearRoot();
+      asmBar.classList.remove("show");
+      dlBtn.style.display = "inline-block";
       document.getElementById("title").textContent = m.title;
       document.getElementById("dims").textContent = `${m.dims[0]}×${m.dims[1]}×${m.dims[2]} mm · ${m.tris.toLocaleString()} tris`;
-      document.getElementById("dl").href = `stl/${encodeURIComponent(m.file)}`;
+      dlBtn.href = `stl/${encodeURIComponent(m.file)}`;
       loader.load(`stl/${encodeURIComponent(m.file)}`, (g) => {
-        if (mesh) { scene.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); }
         g.rotateX(-Math.PI / 2); g.computeBoundingBox();
         const c = new THREE.Vector3(); g.boundingBox.getCenter(c);
         g.translate(-c.x, -g.boundingBox.min.y, -c.z); g.computeVertexNormals(); g.computeBoundingSphere();
-        mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: m.color, roughness: 0.35, metalness: 0.22 }));
-        scene.add(mesh);
+        root = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: m.color, roughness: 0.35, metalness: 0.22 }));
+        scene.add(root);
         const d = Math.max(28, g.boundingSphere.radius * 2.5);
         camera.position.set(d * 0.78, d * 0.78, d * 0.92);
         controls.target.set(0, g.boundingSphere.radius * 0.2, 0);
         controls.update();
       });
     }
+
     (function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
     const models = await fetch("models.json").then(r => r.json());
     const list = document.getElementById("list");
-    const params = new URLSearchParams(window.location.search);
-    const req = params.get("model");
-    const initial = models.find(m => m.file === req) || models[0];
-    let active = initial.file;
-    function render() {
+    let active = "asm_opt1";
+
+    function renderList() {
       list.innerHTML = "";
+      const h0 = document.createElement("div");
+      h0.style.cssText = "font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--lime);padding:0.55rem 0.65rem 0.25rem;";
+      h0.textContent = "Interactive 2-Tone Assemblies";
+      list.appendChild(h0);
+      for (const c of composedItems) {
+        const d = document.createElement("div");
+        d.className = "item" + (c.id === active ? " active" : "");
+        d.innerHTML = `<span class="dot dual"></span><div><div style="font-size:0.84rem;font-weight:700;">${c.title}</div><div style="font-size:0.72rem;color:var(--muted);">${c.sub}</div></div>`;
+        d.onclick = () => { active = c.id; renderList(); loadComposed(c.id); };
+        list.appendChild(d);
+      }
+
       let lastCat = null;
       for (const m of models) {
         if (m.category !== lastCat) {
@@ -148,16 +294,18 @@
         const d = document.createElement("div");
         d.className = "item" + (m.file === active ? " active" : "");
         d.innerHTML = `<span class="dot" style="background:${m.color}"></span><div><div style="font-size:0.84rem;font-weight:650;">${m.title}</div><div style="font-size:0.72rem;color:var(--muted);">${m.dims[0]}×${m.dims[1]}×${m.dims[2]} mm · ${m.size_kb} KB</div></div>`;
-        d.onclick = () => { active = m.file; render(); load(m); };
+        d.onclick = () => { active = m.file; renderList(); loadSingle(m); };
         list.appendChild(d);
       }
     }
+
     window.addEventListener("resize", () => {
       camera.aspect = vp.clientWidth / vp.clientHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(vp.clientWidth, vp.clientHeight);
     });
-    render(); load(initial);
+    renderList();
+    loadComposed("asm_opt1");
   </script>
 </body>
 </html>
