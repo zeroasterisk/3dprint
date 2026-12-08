@@ -54,7 +54,7 @@ scripts/octopi.py purge --temp 220 --amount 50
 ## Mandatory Gates (Before Slicing or Printing)
 
 1. **Spool & Temp Gate:** When filament changes or is unconfirmed, ask for the spool's printed temperature range before slicing (`slice_x2.py` requires `--temp`). Keep body `flow = 100%` for Matte PLA.
-2. **Fit-First Gate:** Before any interlocking batch `> 2 h`, run a fast 15–30 min test print (3 mm multi-step ladder with visual notches/curves, or 1 mating pair). Bake winning tolerances into CAD.
+2. **Fit-First & Real-World Hardware Measure-First Gate:** Before any interlocking batch `> 2 h`, run a fast 15–30 min test print (3 mm multi-step ladder with visual notches/curves, or 1 mating pair) and bake winning tolerances into CAD. **For ANY part mating to real-world hardware (razor blades, shafts, magnets, screws):** NEVER guess specs from memory or assert fit from a webcam photo — require exact measured dimensions, render a dimensioned overlay in the web viewer for user review, and print a fast 5-minute flat `2 mm` silhouette fit check before printing the full part.
 3. **Proactive 3D Assembly & Balance Gate:** Before printing new mating or tall/cantilevered parts, run a Blender BVH audit on the **actual exported STLs**:
    - Spin parts `360°` on mating board/frame STLs to verify zero collisions.
    - Check worst-case insertion (e.g., 180° backwards) and adjacent-piece spacing.
