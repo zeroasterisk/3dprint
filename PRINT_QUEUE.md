@@ -8,9 +8,9 @@
 
 ## Live Print & Loaded Spool
 
-- **Loaded Spool:** **Silk Two-Tone Yellow / Pink PLA** (`200–230 °C`, validated with **`--silk --temp 225`**: `225 °C` nozzle, `35%` fan locked, `103%` flow, `0.20 mm`, `6` walls, `60%` gyroid, `20/25 mm/s`, bed `65 °C → 60 °C`, `--brim 0`).
-- **Printer State (Dec 7, 2026 ~17:47 EST):** Idle (`Operational`, heaters `0 °C`, cooling after finishing `ASX2_SilkTwoTone_3x_Metropolises_v2_SilkArmor.gcode`).
-- **Next Action:** Let glass cool `<= 30 °C` so the brimless bases self-release cleanly with zero prying torque, test-fit on a Matte Blue City, then swap to **Silver / Grey PLA** (Pasta Funny Fork → Wandering Towers Tiles 3 & 4 → Catan `3× Hex_Mountains`)—or optionally run repaired `1× CK_Merchant.stl` first with `--silk --temp 225`.
+- **Loaded Spool:** **Silk Two-Tone Yellow / Green PLA** (`200–230 °C`, validated with **`--silk --temp 225`**: `225 °C` nozzle, `35%` fan locked including `bridge_fan_speed` & `skin_support_fan_speed`, `103%` flow, `0.20 mm`, `6` walls, `60%` gyroid, `20/25 mm/s`, bed `65 °C → 60 °C`).
+- **Printer State (Dec 7, 2026 ~19:30 EST):** **PRINTING** `ASX2_SilkYellowGreen_WT_5Wizards_6Potions_Opt1_SilkArmor.gcode` (`5×` Silk-safe Wizards v3 + `6×` Option 1 Clamshell Potion Full Halves, `~2h 25m`, `~20.3 g`, `--preset tall --silk --temp 225 --brim 4`, ETA `~21:55 EST`).
+- **Next Action:** Monitor Layer 0 (`+10 min`) and completion (`~21:55 EST`), let glass cool `<= 30 °C`, then swap to **Silver / Grey PLA** (print `6–36×` `Potion_Opt1_Empty_Half.stl` to complete the Clamshell potions + Pasta Funny Fork → Wandering Towers Tiles 3 & 4 → Catan `3× Hex_Mountains`).
 
 ---
 
@@ -53,6 +53,7 @@
 *(Always confirm the loaded spool's printed temp range before slicing with `slice_x2.py --temp <C>`.)*
 
 ### 1. Silver / Grey PLA
+- [ ] **Quick (`~30 min` per 6x, `--preset flat --layer-height 0.16`):** Wandering Towers **`Potion_Opt1_Empty_Half.stl`** (at least `6×` to complete the Yellow/Green Silk Clamshell potions, or batch `36×` for all 6 players!).
 - [ ] **Daytime (`~1 h`, `--preset flat --layer-height 0.16`):** Pasta Playset **Funny Fork** (extract from `food/Pasta+Playset_*.3mf`).
 - [ ] **Overnight (`~12 h`, `--preset interlock --layer-height 0.20`):** Wandering Towers `Tile_3_Golden_Farmland.stl` + `Tile_4_Mountain_Pass.stl` *(finishes Wandering Towers board!)*.
 - [ ] **Overnight (`~6.5 h`, `--preset interlock --layer-height 0.16`):** Catan `3× Hex_Mountains.stl`.
@@ -62,8 +63,9 @@
 - [x] **Done (`2h 54m`, `~15.3 g`, `0.16 mm`, `4` walls, `40%` gyroid):** `3×` Spiral Noodle Fit-First Ladder (`96% / 94% / 92% XY`, `100% Z`, 1/2/3 top dots).
 - [x] **Done (`8h 16m`, `~45.5 g`, `--brim 0`):** `9×` Remaining Pasta Playset Spiral Noodles (`92% XY`, `100% Z`, clean top) + `4× CK_Tracker_Peg.stl` (Gold/Trade track) → finishes full 12-noodle set + all Gold pegs!
 
-### 2b. Silk Two-Tone Yellow / Pink PLA *(Currently Loaded!)*
+### 2b. Silk Two-Tone Yellow / Green PLA *(Currently Loaded!)*
 - [x] **Done (`1h 03m`, `~7.1 g`, `--silk --temp 225 --brim 0`):** v2 Robust Ornate Metropolises (`CK_Metropolis_Trade.stl`, `CK_Metropolis_Politics.stl`, `CK_Metropolis_Science.stl` — `225 °C`, `35%` fan locked, `103%` flow, `6` walls, `60%` gyroid, `20/25 mm/s`).
+- [ ] **Printing Now (`~2h 25m`, `~20.3 g`, `--preset tall --silk --temp 225 --brim 4`):** Wandering Towers **1 Equal Player Set**: `5×` Silk-safe Wizards v3 (`Spellbook`, `Alchemist`, `StaffMage`, `Apprentice`, `LanternKeeper`) + `6×` Option 1 Clamshell Potion Full Halves (`Potion_Opt1_Full_Half.stl`).
 - [ ] **Optional on Same Spool:** `1× CK_Merchant.stl` (after quick manifold fix) or `food/` Birthday Cake.
 
 ### 3. Black / Charcoal PLA
