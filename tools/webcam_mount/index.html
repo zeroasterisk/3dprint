@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sidewinder X2 Universal Webcam Gantry Arm — Interactive 3D Viewer</title>
+  <style>
+    :root { --bg:#0e1117; --surface:#161b24; --surface2:#1e2533; --border:#2a3346; --text:#eaf0fa; --muted:#93a0b8; --accent:#4ea1f3; --lime:#b8df38; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+    a { color:var(--accent); text-decoration:none; }
+    header { border-bottom:1px solid var(--border); padding:1.4rem 1.5rem; background:#141924; }
+    .wrap { max-width:1280px; margin:0 auto; }
+    h1 { font-size:1.7rem; font-weight:800; margin:0.4rem 0 0.25rem; }
+    h2 { font-size:1.12rem; font-weight:750; margin-bottom:0.65rem; }
+    main { padding:1.6rem 1.5rem 3rem; }
+    .gallery { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; margin-bottom:1.6rem; }
+    @media (max-width:860px) { .gallery { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+    .card img { width:100%; display:block; cursor:zoom-in; background:#0d1016; }
+    .card-body { padding:0.85rem 1rem; }
+    .card-title { font-size:0.95rem; font-weight:750; margin-bottom:0.25rem; }
+    .card-desc { font-size:0.82rem; color:var(--muted); }
+    .pill { display:inline-block; font-size:0.7rem; font-weight:700; padding:0.15rem 0.5rem; border-radius:999px; background:rgba(78,161,243,0.16); color:var(--accent); border:1px solid rgba(78,161,243,0.4); margin-right:0.35rem; }
+    .pill.lime { background:rgba(184,223,56,0.14); color:var(--lime); border-color:rgba(184,223,56,0.35); }
+    .layout { display:grid; grid-template-columns:330px 1fr; gap:1.1rem; }
+    @media (max-width:860px) { .layout { grid-template-columns:1fr; } }
+    .panel { background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+    .list { padding:0.5rem; max-height:600px; overflow-y:auto; }
+    .item { display:flex; align-items:center; gap:0.6rem; padding:0.55rem 0.65rem; border-radius:8px; cursor:pointer; border:1px solid transparent; }
+    .item:hover { background:var(--surface2); }
+    .item.active { background:rgba(78,161,243,0.16); border-color:rgba(78,161,243,0.5); }
+    .dot { width:11px; height:11px; border-radius:3px; flex-shrink:0; }
+    .dot.dual { background:linear-gradient(135deg, #4ea1f3 50%, #485468 50%); }
+    .bar { padding:0.75rem 1rem; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; }
+    .asm-bar { padding:0.65rem 1rem; border-bottom:1px solid var(--border); background:#131824; display:none; align-items:center; gap:0.9rem; flex-wrap:wrap; font-size:0.84rem; }
+    .asm-bar.show { display:flex; }
+    .asm-bar label { display:flex; align-items:center; gap:0.5rem; color:var(--muted); font-weight:600; }
+    .asm-bar input[type=range] { width:155px; accent-color:var(--lime); }
+    .btn { padding:0.42rem 0.82rem; border-radius:8px; border:1px solid var(--border); background:var(--surface2); color:var(--text); font-size:0.82rem; font-weight:600; cursor:pointer; }
+    .btn:hover { border-color:var(--accent); }
+    .btn.primary { background:var(--accent); border-color:var(--accent); color:#0c1118; }
+    .btn.lime { background:rgba(184,223,56,0.16); border-color:rgba(184,223,56,0.45); color:var(--lime); }
+    #viewport { width:100%; height:540px; background:radial-gradient(circle at 50% 42%, #1d2536 0%, #0d1016 80%); }
+    .lightbox { position:fixed; inset:0; background:rgba(7,9,14,0.92); display:none; align-items:center; justify-content:center; padding:1.5rem; z-index:99; cursor:zoom-out; }
+    .lightbox.open { display:flex; }
+    .lightbox img { max-width:95vw; max-height:92vh; border-radius:12px; border:1px solid var(--border); }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div style="font-size:0.85rem;color:var(--muted);"><a href="../../index.html">← All 3D Print Projects</a> / Sidewinder X2 Webcam Gantry Arm</div>
+      <h1>Sidewinder X2 — Universal Webcam Z-Upright Arm</h1>
+      <p style="color:var(--muted);font-size:0.9rem;">3-piece modular support-free mount for the <strong>2040 Z-upright</strong> (`BVH dovetail fit = 0 hits`, `non_manifold = 0`). Positions a fixed-focus <strong>Logitech C500</strong> (~50 cm focus, 60&deg; FOV) at ~40 cm isometric distance from the 300&times;300 mm bed with zero X-gantry vibration, a ribbed <strong>monitor-edge clip lip</strong>, and a <strong>1/4"-20 tripod slot</strong> for future webcams.</p>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <h2>Interactive 3D Inspector — Full Printer + Composed Arm + Individual Parts</h2>
+      <div class="layout" style="margin-bottom:1.8rem;">
+        <aside class="panel"><div class="list" id="list"></div></aside>
+        <section class="panel">
+          <div class="bar">
+            <strong id="title">Loading...</strong>
+            <div style="display:flex;gap:0.4rem;align-items:center;">
+              <span id="dims" style="font-size:0.82rem;color:var(--muted);"></span>
+              <a class="btn primary" id="dl" download>Download STL ↓</a>
+            </div>
+          </div>
+          <div class="asm-bar" id="asm-bar">
+            <label>Assemble ↔ Explode <input type="range" id="explode" min="0" max="100" value="0" /></label>
+            <button class="btn lime" id="btn-snap">Assembled (0%)</button>
+            <button class="btn" id="btn-exp">Explode (100%)</button>
+            <button class="btn" id="btn-fov">Toggle 60&deg; Camera FOV</button>
+          </div>
+          <div id="viewport"></div>
+        </section>
+      </div>
+
+      <h2>Blender Cycles Previews</h2>
+      <div class="gallery">
+        <div class="card">
+          <img src="renders/render_x2_printer_with_arm.png" alt="Sidewinder X2 Printer with Webcam Arm" onclick="openLB(this.src)" />
+          <div class="card-body">
+            <div class="card-title"><span class="pill">1:1 CONTEXT</span>Sidewinder X2 + Mounted Z-Upright Arm</div>
+            <div class="card-desc">Clamps to the stationary 2040 Z-upright (~140 mm above the glass bed) and sweeps 175 mm forward so the camera sees the entire 300&times;300 mm bed and straight under the X-gantry to Layer 0 &amp; the nozzle.</div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="renders/render_x2_webcam_arm.png" alt="Close-up of 3-piece Webcam Arm + Logitech C500" onclick="openLB(this.src)" />
+          <div class="card-body">
+            <div class="card-title"><span class="pill lime">UNIVERSAL</span>3-Piece Dovetail Arm + Monitor Clip &amp; 1/4"-20 Perch</div>
+            <div class="card-desc">Tool-free 45&deg; sliding dovetails (+0.25 mm clearance, BVH verified 0 hits), C-shaped USB cable clips along the truss, ribbed 10 mm monitor-edge lip for the Logitech C500 clip, and a 1/4"-20 tripod screw slot.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div class="lightbox" id="lb" onclick="this.classList.remove('open')"><img id="lb-img" src="" alt="Preview" /></div>
+  <script>
+    function openLB(src) { document.getElementById('lb-img').src = src; document.getElementById('lb').classList.add('open'); }
+  </script>
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { STLLoader } from "three/addons/loaders/STLLoader.js";
+
+    const vp = document.getElementById("viewport");
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, vp.clientWidth / vp.clientHeight, 1, 5000);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(vp.clientWidth, vp.clientHeight);
+    vp.appendChild(renderer.domElement);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 0.85;
+    scene.add(new THREE.HemisphereLight(0xf4f8ff, 0x2c3448, 1.1));
+    const kl = new THREE.DirectionalLight(0xfff8eb, 1.55); kl.position.set(280, 420, 320); scene.add(kl);
+    const rl = new THREE.DirectionalLight(0xd8ecff, 0.75); rl.position.set(-280, 180, -240); scene.add(rl);
+    scene.add(new THREE.GridHelper(600, 30, 0x3b4963, 0x222a3a));
+
+    const loader = new STLLoader();
+    const loadGeo = (file) => new Promise((res, rej) => loader.load(`stl/${encodeURIComponent(file)}`, res, undefined, rej));
+    let root = null;
+    let state = null;
+    let showFov = true;
+
+    const explodeSlider = document.getElementById("explode");
+    const asmBar = document.getElementById("asm-bar");
+    const dlBtn = document.getElementById("dl");
+    const btnFov = document.getElementById("btn-fov");
+
+    const items = [
+      { id: "full_printer", kind: "composed", title: "Full Sidewinder X2 + Mounted Webcam Arm", sub: "1:1 Printer + 3-Part Brace + C500 + 60° FOV", cat: "Composed Assemblies" },
+      { id: "arm_only",     kind: "composed", title: "Composed 3-Part Webcam Arm (Close-Up)", sub: "Interactive Explode / Assemble Dovetails", cat: "Composed Assemblies" },
+      { id: "X2_2040_Z_Bracket.stl",      kind: "single", title: "Part 1: 2040 Z-Upright Bracket",     dims: "32.0×15.8×52.0 mm", color: "#4ea1f3", cat: "Individual Printable Parts" },
+      { id: "Webcam_Swept_Arm.stl",       kind: "single", title: "Part 2: 175 mm Swept Truss Arm",     dims: "98.5×177.5×18.0 mm", color: "#8e9cb0", cat: "Individual Printable Parts" },
+      { id: "Universal_Webcam_Perch.stl", kind: "single", title: "Part 3: Universal Clip + 1/4\"-20 Perch", dims: "62.0×36.7×24.0 mm", color: "#4ea1f3", cat: "Individual Printable Parts" },
+    ];
+
+    function clearRoot() {
+      if (!root) return;
+      scene.remove(root);
+      root.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+      root = null; state = null;
+    }
+
+    // Exact CAD constants matching build_webcam_arm.py (STL Z-up -> Three.js Y-up via rotateX(-PI/2)!)
+    const ARM_LEN = 175.0, SWEEP = 26.0 * Math.PI / 180, YAW = 38.0 * Math.PI / 180;
+    const T_LEN = 7.7;
+    const P1_X = -ARM_LEN * Math.sin(SWEEP);
+    const P1_Y = T_LEN + 0.6 + ARM_LEN * Math.cos(SWEEP);
+
+    function applyExplode() {
+      if (!state) return;
+      const t = Number(explodeSlider.value) / 100.0;
+      // Slide Arm UP (+Z in CAD -> +Y in Three.js) out of Bracket socket, and Perch UP + OUT off Arm tenon!
+      state.armObj.position.set(0, 5.0 + t * 48.0, -6.25);
+      state.perchGroup.position.set(P1_X, 5.0 + t * 92.0, -(6.25 + P1_Y));
+      if (state.fovCone) state.fovCone.visible = showFov && (t < 0.05);
+    }
+
+    explodeSlider.oninput = applyExplode;
+    document.getElementById("btn-snap").onclick = () => { explodeSlider.value = 0; applyExplode(); };
+    document.getElementById("btn-exp").onclick = () => { explodeSlider.value = 100; applyExplode(); };
+    btnFov.onclick = () => { showFov = !showFov; applyExplode(); };
+
+    async function loadComposed(mode) {
+      clearRoot();
+      asmBar.classList.add("show");
+      dlBtn.style.display = "none";
+      btnFov.style.display = mode === "full_printer" ? "inline-block" : "none";
+
+      const mDark = new THREE.MeshStandardMaterial({ color: 0x262d3a, roughness: 0.48, metalness: 0.45 });
+      const mBlue = new THREE.MeshStandardMaterial({ color: 0x3b8eea, roughness: 0.35, metalness: 0.16 });
+      const mArm  = new THREE.MeshStandardMaterial({ color: 0x9aa6b8, roughness: 0.40, metalness: 0.15 });
+      const mCam  = new THREE.MeshStandardMaterial({ color: 0x161920, roughness: 0.25, metalness: 0.35 });
+
+      const group = new THREE.Group();
+      root = group;
+      scene.add(group);
+
+      const files = ["X2_2040_Z_Bracket.stl", "Webcam_Swept_Arm.stl", "Universal_Webcam_Perch.stl", "Ref_Logitech_C500.stl"];
+      if (mode === "full_printer") files.push("Ref_Sidewinder_X2_Printer.stl");
+      const geos = await Promise.all(files.map(loadGeo));
+      geos.forEach(g => { g.rotateX(-Math.PI / 2); g.computeVertexNormals(); });
+
+      // Sub-assembly mounted in local Bracket frame (Three.js: X=right, Y=up, Z=-CAD_Y!)
+      const mountGrp = new THREE.Group();
+      const bracketMesh = new THREE.Mesh(geos[0], mBlue);
+      const armObj = new THREE.Mesh(geos[1], mArm);
+      const perchGroup = new THREE.Group();
+      perchGroup.rotation.y = YAW;
+      perchGroup.add(new THREE.Mesh(geos[2], mBlue));
+      perchGroup.add(new THREE.Mesh(geos[3], mCam));
+      mountGrp.add(bracketMesh, armObj, perchGroup);
+
+      let fovCone = null;
+      if (mode === "full_printer") {
+        document.getElementById("title").textContent = "Sidewinder X2 + Mounted Universal Webcam Arm";
+        document.getElementById("dims").textContent = "1:1 Scale (300×300×400 mm bed) · Left 2040 Z-Upright Mount";
+        const printerMesh = new THREE.Mesh(geos[4], mDark);
+        group.add(printerMesh);
+
+        // Place bracket on front (-Y in CAD -> +Z in Three.js) of left 2040 Z-upright (X=-195, Z=+20, Y=210)
+        mountGrp.position.set(-195, 210, 20);
+        mountGrp.rotation.y = Math.PI;
+        group.add(mountGrp);
+
+        // Translucent 60° FOV sightline cone from camera lens straight to glass bed center (0, 77, 0)!
+        const camWorld = new THREE.Vector3(-195 - P1_X - 24, 210 + 49, 20 + 6.25 + P1_Y + 26);
+        const bedCenter = new THREE.Vector3(0, 77, 0);
+        const dist = camWorld.distanceTo(bedCenter);
+        const coneR = Math.tan(27 * Math.PI / 180) * dist;
+        const coneGeo = new THREE.ConeGeometry(coneR, dist, 32, 1, true);
+        coneGeo.translate(0, -dist / 2, 0);
+        coneGeo.rotateX(-Math.PI / 2);
+        fovCone = new THREE.Mesh(
+          coneGeo,
+          new THREE.MeshBasicMaterial({ color: 0xb8df38, transparent: true, opacity: 0.13, side: THREE.DoubleSide, depthWrite: false })
+        );
+        fovCone.position.copy(camWorld);
+        fovCone.lookAt(bedCenter);
+        group.add(fovCone);
+
+        camera.position.set(-420, 390, 540);
+        controls.target.set(-10, 175, 10);
+      } else {
+        document.getElementById("title").textContent = "Composed 3-Part Webcam Arm + Logitech C500";
+        document.getElementById("dims").textContent = "Drag slider to inspect both 45° dovetail joints!";
+        mountGrp.position.set(30, 20, 85);
+        group.add(mountGrp);
+        camera.position.set(-195, 155, 195);
+        controls.target.set(-20, 35, -10);
+      }
+
+      state = { armObj, perchGroup, fovCone };
+      explodeSlider.value = mode === "arm_only" ? 35 : 0;
+      applyExplode();
+      controls.update();
+    }
+
+    function loadSingle(item) {
+      clearRoot();
+      asmBar.classList.remove("show");
+      dlBtn.style.display = "inline-block";
+      document.getElementById("title").textContent = item.title;
+      document.getElementById("dims").textContent = item.dims;
+      dlBtn.href = `stl/${encodeURIComponent(item.id)}`;
+      loader.load(`stl/${encodeURIComponent(item.id)}`, (g) => {
+        g.rotateX(-Math.PI / 2); g.computeBoundingBox();
+        const c = new THREE.Vector3(); g.boundingBox.getCenter(c);
+        g.translate(-c.x, -g.boundingBox.min.y, -c.z); g.computeVertexNormals(); g.computeBoundingSphere();
+        root = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: item.color, roughness: 0.36, metalness: 0.18 }));
+        scene.add(root);
+        const d = Math.max(45, g.boundingSphere.radius * 2.5);
+        camera.position.set(d * 0.85, d * 0.72, d * 0.9);
+        controls.target.set(0, g.boundingSphere.radius * 0.25, 0);
+        controls.update();
+      });
+    }
+
+    (function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+    const list = document.getElementById("list");
+    let active = "full_printer";
+
+    function renderList() {
+      list.innerHTML = "";
+      let lastCat = null;
+      for (const it of items) {
+        if (it.cat !== lastCat) {
+          lastCat = it.cat;
+          const h = document.createElement("div");
+          h.style.cssText = "font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);padding:0.55rem 0.65rem 0.25rem;";
+          h.textContent = it.cat;
+          list.appendChild(h);
+        }
+        const d = document.createElement("div");
+        d.className = "item" + (it.id === active ? " active" : "");
+        const dotCls = it.kind === "composed" ? "dot dual" : "dot";
+        const dotSty = it.kind === "composed" ? "" : `style="background:${it.color}"`;
+        d.innerHTML = `<span class="${dotCls}" ${dotSty}></span><div><div style="font-size:0.84rem;font-weight:650;">${it.title}</div><div style="font-size:0.72rem;color:var(--muted);">${it.sub || it.dims}</div></div>`;
+        d.onclick = () => { active = it.id; renderList(); it.kind === "composed" ? loadComposed(it.id) : loadSingle(it); };
+        list.appendChild(d);
+      }
+    }
+
+    window.addEventListener("resize", () => {
+      camera.aspect = vp.clientWidth / vp.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(vp.clientWidth, vp.clientHeight);
+    });
+    renderList();
+    loadComposed("full_printer");
+  </script>
+</body>
+</html>
