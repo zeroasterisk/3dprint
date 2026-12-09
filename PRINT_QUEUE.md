@@ -8,13 +8,15 @@
 
 ## Live Print & Loaded Spool
 
-- **Loaded Spool:** **en-PLA Gray** (`195–220 °C`, printing at `210 °C`, bed `65 °C → 60 °C`, `100%` flow, `90%` fan, `xy_offset = -0.10 mm`).
-- **Printer State (Dec 9, 2026 ~00:23 EST):** **PRINTING OVERNIGHT** `ASX2_Grey_Catan_3x_Hex_Mountains.gcode` (`3×` Catan `Hex_Mountains.stl`, `~9h 19m`, `~78.4 g`, `210 °C`, `0.16 mm` layers, `--preset interlock --brim 0`, ETA `~09:42 EST`).
-- **Next Action:** Monitor Layer 0 (`+12 min`) & completion (`~09:42 EST`); once finished, **100% of `en-PLA Gray` queue is COMPLETE!** Swap to **Silver PLA** next for the Pasta Playset **Funny Fork** (`~1 h`).
+- **Loaded Spool:** **Silver PLA** (`200–220 °C`, printing at `210 °C`, bed `65 °C → 60 °C`, `100%` flow, `90%` fan, `xy_offset = -0.10 mm`).
+- **Printer State (Dec 9, 2026 ~12:13 EST):** **PRINTING** `ASX2_Silver_3x_Funny_Forks_92XY.gcode` (`3×` Pasta Playset Funny Forks scaled `92% XY, 100% Z` to match printed Spiral Noodles, flipped `180°` tines-down per 3MF, `~3h 36m`, `~24.2 g`, `--preset tall --layer-height 0.16 --brim 5`, ETA `~15:50 EST`).
+- **Next Action:** Monitor Layer 0 (`+12 min`) & completion (`~15:50 EST`), then decide whether to print Catan `CK_Spear_Armory_Stand.stl` in Silver or swap to a bright Catan / Wandering Towers player color (Red, Blue, Yellow, Green, or Tan!).
 
 ---
 
 ## Completed
+
+- [x] **Catan — `3× Hex_Mountains.stl`** (`~9h 50m`, `~78.4 g`, en-PLA Gray `210 °C`, `0.16 mm`, `--preset interlock --brim 0` → **100% of Light Gray queue COMPLETE!**).
 
 - [x] **Wandering Towers — All `36×` Clamshell Potion Empty Backers (`Potion_Opt1_Empty_Half.stl`)** (`7h 20m`, `~66.5 g`, en-PLA Gray `210 °C`, `0.20 mm`, `--brim 0` → complete neutral empty-glass backers for all 6 players!).
 
@@ -58,11 +60,11 @@
 
 *(Always confirm the loaded spool's printed temp range before slicing with `slice_x2.py --temp <C>`.)*
 
-### 1. Silver / Grey PLA *(en-PLA Gray `195–220 °C` Currently Loaded!)*
+### 1. Silver / Grey PLA *(Silver PLA `200–220 °C` Currently Loaded!)*
 - [x] **Done (`14h 58m`, `~134.3 g`, `210 °C`, `0.20 mm`, `3` walls, `15%` gyroid, `xy_offset = -0.10`):** Wandering Towers `Tile_3_Golden_Farmland.stl` + `Tile_4_Mountain_Pass.stl` *(finishes Wandering Towers board!)* + `tools/razor_scraper/` Low-Angle `16°` Utility-Blade Bed Scraper (`Scraper_Body` + `Scraper_Slide_Lock`).
 - [x] **Done (`7h 20m`, `~66.5 g`, `210 °C`, `0.20 mm`, `--brim 0`):** Wandering Towers **all `36×` `Potion_Opt1_Empty_Half.stl`** (complete grey empty-glass backers for all 6 player colors!).
-- [ ] **Daytime (`~1 h`, `--preset flat --layer-height 0.16`):** Pasta Playset **Funny Fork** (extract from `food/Pasta+Playset_*.3mf`).
-- [ ] **Printing Overnight (`~9h 19m`, `~78.4 g`, `210 °C`, `--preset interlock --layer-height 0.16 --brim 0`):** Catan `3× Hex_Mountains.stl` *(finishes 100% of Grey queue!)*.
+- [x] **Done (`~9h 50m`, `~78.4 g`, `210 °C`, `--preset interlock --layer-height 0.16 --brim 0`):** Catan `3× Hex_Mountains.stl` *(finishes 100% of Light Gray queue!)*.
+- [ ] **Printing Now (`~3h 36m`, `~24.2 g`, Silver PLA `210 °C`, `--preset tall --layer-height 0.16 --brim 5`):** `3×` Pasta Playset **Funny Forks** (`92% XY, 100% Z`, flipped `180°` tines-down per 3MF — BVH fit-verified with `92% XY` Spiral Noodles!).
 
 ### 2. Silk Gold / Shiny Yellow PLA — COMPLETE!
 - [x] **Done (`~2.5 h`, `~23.8 g`, `--preset tall --brim 0`):** Catan `24× CK_Knight_Active_Spear.stl` (full 4-player game!) + `1×` Pasta Playset **Spiral Noodle** fit test (`100% XY` had Matte-PLA chute friction).
