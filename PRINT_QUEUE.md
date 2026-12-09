@@ -9,8 +9,8 @@
 ## Live Print & Loaded Spool
 
 - **Loaded Spool:** **en-PLA Gray** (`195–220 °C`, printing at `210 °C`, bed `65 °C → 60 °C`, `100%` flow, `90%` fan, `xy_offset = -0.10 mm`).
-- **Printer State (Dec 8, 2026 ~23:33 EST):** Idle (`Operational`, heaters `0 °C`, bed cool at `25.1 °C` after finishing `ASX2_Grey_WT_36x_Potion_Opt1_Empty_Half.gcode` in `7h 20m`).
-- **Next Action:** Clear the `36×` Grey potion backers (glass is already cool at `25.1 °C`!), then stay on **en-PLA Gray** for Catan **`3× Hex_Mountains.stl`** + Pasta **Funny Fork** (`~7.5 h` overnight) to finish 100% of the Grey queue!
+- **Printer State (Dec 9, 2026 ~00:23 EST):** **PRINTING OVERNIGHT** `ASX2_Grey_Catan_3x_Hex_Mountains.gcode` (`3×` Catan `Hex_Mountains.stl`, `~9h 19m`, `~78.4 g`, `210 °C`, `0.16 mm` layers, `--preset interlock --brim 0`, ETA `~09:42 EST`).
+- **Next Action:** Monitor Layer 0 (`+12 min`) & completion (`~09:42 EST`); once finished, **100% of `en-PLA Gray` queue is COMPLETE!** Swap to **Silver PLA** next for the Pasta Playset **Funny Fork** (`~1 h`).
 
 ---
 
@@ -62,7 +62,7 @@
 - [x] **Done (`14h 58m`, `~134.3 g`, `210 °C`, `0.20 mm`, `3` walls, `15%` gyroid, `xy_offset = -0.10`):** Wandering Towers `Tile_3_Golden_Farmland.stl` + `Tile_4_Mountain_Pass.stl` *(finishes Wandering Towers board!)* + `tools/razor_scraper/` Low-Angle `16°` Utility-Blade Bed Scraper (`Scraper_Body` + `Scraper_Slide_Lock`).
 - [x] **Done (`7h 20m`, `~66.5 g`, `210 °C`, `0.20 mm`, `--brim 0`):** Wandering Towers **all `36×` `Potion_Opt1_Empty_Half.stl`** (complete grey empty-glass backers for all 6 player colors!).
 - [ ] **Daytime (`~1 h`, `--preset flat --layer-height 0.16`):** Pasta Playset **Funny Fork** (extract from `food/Pasta+Playset_*.3mf`).
-- [ ] **Overnight (`~6.5 h`, `--preset interlock --layer-height 0.16`):** Catan `3× Hex_Mountains.stl`.
+- [ ] **Printing Overnight (`~9h 19m`, `~78.4 g`, `210 °C`, `--preset interlock --layer-height 0.16 --brim 0`):** Catan `3× Hex_Mountains.stl` *(finishes 100% of Grey queue!)*.
 
 ### 2. Silk Gold / Shiny Yellow PLA — COMPLETE!
 - [x] **Done (`~2.5 h`, `~23.8 g`, `--preset tall --brim 0`):** Catan `24× CK_Knight_Active_Spear.stl` (full 4-player game!) + `1×` Pasta Playset **Spiral Noodle** fit test (`100% XY` had Matte-PLA chute friction).
