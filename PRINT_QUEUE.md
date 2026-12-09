@@ -8,13 +8,15 @@
 
 ## Live Print & Loaded Spool
 
-- **Loaded Spool:** **Silver PLA** (`200–220 °C`, printing at `210 °C`, bed `65 °C → 60 °C`, `100%` flow, `90%` fan, `xy_offset = -0.10 mm`).
-- **Printer State (Dec 9, 2026 ~12:13 EST):** **PRINTING** `ASX2_Silver_3x_Funny_Forks_92XY.gcode` (`3×` Pasta Playset Funny Forks scaled `92% XY, 100% Z` to match printed Spiral Noodles, flipped `180°` tines-down per 3MF, `~3h 36m`, `~24.2 g`, `--preset tall --layer-height 0.16 --brim 5`, ETA `~15:50 EST`).
-- **Next Action:** Monitor Layer 0 (`+12 min`) & completion (`~15:50 EST`), then decide whether to print Catan `CK_Spear_Armory_Stand.stl` in Silver or swap to a bright Catan / Wandering Towers player color (Red, Blue, Yellow, Green, or Tan!).
+- **Loaded Spool:** **Bright Red PLA** (`210 °C`, bed `65 °C → 60 °C`, `100%` flow, `90%` fan, `xy_offset = -0.10 mm`).
+- **Printer State (Dec 9, 2026 ~17:21 EST):** **PRINTING** `ASX2_Red_Catan_Player_Set_33x.gcode` (Full Catan Red Player Set: `15×` Roads, `5×` Settlements, `4×` Cities, `3×` City Walls, `6×` v3 Spear-Knights, `~4h 24m`, `~34.6 g`, `--preset tall --brim 0 --bottom-layers 12`, ETA `~21:45 EST`).
+- **Next Action:** Monitor Layer 0 (`+12 min`) & completion (`~21:45 EST`); while printing, audit `Flasche_V2` (`Spielzeug-Ketchupflasche.3mf`) exterior tree supports for tonight's overnight **`2×` Red Ketchup Bottles** (`~10.5–11 h`), followed by tomorrow morning's **Wandering Towers Red Player Set (`5×` Wizards v3 + `6×` Clamshell Potions, `~2h 15m`)**!
 
 ---
 
 ## Completed
+
+- [x] **Pasta Playset — `3×` Silver Funny Forks (`92% XY, 100% Z`)** (`3h 32m`, `~24.2 g`, Silver PLA `210 °C` — power switch bumped at ~85–90%, helical fork heads + handles functional & usable!).
 
 - [x] **Catan — `3× Hex_Mountains.stl`** (`~9h 50m`, `~78.4 g`, en-PLA Gray `210 °C`, `0.16 mm`, `--preset interlock --brim 0` → **100% of Light Gray queue COMPLETE!**).
 
@@ -64,7 +66,7 @@
 - [x] **Done (`14h 58m`, `~134.3 g`, `210 °C`, `0.20 mm`, `3` walls, `15%` gyroid, `xy_offset = -0.10`):** Wandering Towers `Tile_3_Golden_Farmland.stl` + `Tile_4_Mountain_Pass.stl` *(finishes Wandering Towers board!)* + `tools/razor_scraper/` Low-Angle `16°` Utility-Blade Bed Scraper (`Scraper_Body` + `Scraper_Slide_Lock`).
 - [x] **Done (`7h 20m`, `~66.5 g`, `210 °C`, `0.20 mm`, `--brim 0`):** Wandering Towers **all `36×` `Potion_Opt1_Empty_Half.stl`** (complete grey empty-glass backers for all 6 player colors!).
 - [x] **Done (`~9h 50m`, `~78.4 g`, `210 °C`, `--preset interlock --layer-height 0.16 --brim 0`):** Catan `3× Hex_Mountains.stl` *(finishes 100% of Light Gray queue!)*.
-- [ ] **Printing Now (`~3h 36m`, `~24.2 g`, Silver PLA `210 °C`, `--preset tall --layer-height 0.16 --brim 5`):** `3×` Pasta Playset **Funny Forks** (`92% XY, 100% Z`, flipped `180°` tines-down per 3MF — BVH fit-verified with `92% XY` Spiral Noodles!).
+- [x] **Done (`3h 32m`, `~24.2 g`, Silver PLA `210 °C`, `--preset tall --layer-height 0.16 --brim 5`):** `3×` Pasta Playset **Funny Forks** (`92% XY, 100% Z`, flipped `180°` tines-down per 3MF — power blip at ~85–90%, functional shorter handles!).
 
 ### 2. Silk Gold / Shiny Yellow PLA — COMPLETE!
 - [x] **Done (`~2.5 h`, `~23.8 g`, `--preset tall --brim 0`):** Catan `24× CK_Knight_Active_Spear.stl` (full 4-player game!) + `1×` Pasta Playset **Spiral Noodle** fit test (`100% XY` had Matte-PLA chute friction).
@@ -97,7 +99,10 @@
     - `14×` Black Number Tokens (Cream → Black, `Z = 2.20 mm` / L15).
     - `4×` Red Number Tokens `6 & 8` (Cream → Red, `Z = 2.20 mm` / L15).
     - `9×` Harbor Tokens (Cream → Ocean Blue, `Z = 3.40 mm` / L23).
-- [ ] **Bright Red:** Catan **Red Player Set** (`~4 h`, 33 pcs, v3 Spear-Knights, `--preset tall --brim 0`).
+- [ ] **Bright Red *(Currently Loaded!)*:**
+  - [ ] **Printing Now (`~4h 24m`, `~34.6 g`, `--preset tall --brim 0 --bottom-layers 12`):** Catan **Red Player Set** (`33` pcs: `15×` Road, `5×` Settlement, `4×` City, `3×` City Wall, `6×` v3 Spear-Knights).
+  - [ ] **Overnight Tonight (`~10.5–11 h`):** `2×` Red **Ketchup Bottles** (`food/Spielzeug-Ketchupflasche.3mf` `Flasche_V2` — audit exterior supports first!).
+  - [ ] **Morning Wrap-Up (`~2h 15m`, `~18.1 g`, `--preset tall --brim 4 --bottom-layers 12`):** Wandering Towers **Red Player Set** (`5×` Wizards v3 + `6×` Option 1 Clamshell Potion Full Halves).
 - [ ] **Orange & Purple:**
   - Catan **Orange Player Set** (`~4 h`, 33 pcs, v3 Spear-Knights, `--preset tall --brim 0`).
   - `1× CK_Merchant.stl` (`~45 min`, Purple).

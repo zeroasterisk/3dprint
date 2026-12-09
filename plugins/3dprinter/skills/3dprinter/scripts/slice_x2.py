@@ -193,6 +193,7 @@ def main():
     p.add_argument("--flow", type=int, help="Override body material_flow %% (default: 100; use 103 for Silk PLA)")
     p.add_argument("--speed", type=int, help="Override print/wall/infill speed in mm/s (use 25 for Silk PLA)")
     p.add_argument("--silk", action="store_true", help="Silk/Dual-Color PLA Z-bond armor (fan=35%%, flow=103%%, speed=25mm/s, 0.20mm, 6 walls, 60%% gyroid)")
+    p.add_argument("--bottom-layers", type=int, help="Override bottom_layers (e.g., 12 for solid weighted bases)")
     p.add_argument("--supports", action="store_true", help="Enable supports (off by default)")
     p.add_argument("--support-type", choices=["buildplate", "everywhere"], default="buildplate", help="Support placement when --supports is set (default: buildplate)")
     p.add_argument("--support-structure", choices=["tree", "normal"], default="tree", help="Support structure when --supports is set (default: tree)")
@@ -230,6 +231,8 @@ def main():
         cfg["layer_height"] = args.layer_height
     if args.walls is not None:
         cfg["wall_line_count"] = args.walls
+    if args.bottom_layers is not None:
+        cfg["bottom_layers"] = args.bottom_layers
     if args.infill is not None:
         cfg["infill_sparse_density"] = args.infill
     if args.xy_offset is not None:
