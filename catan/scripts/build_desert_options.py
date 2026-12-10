@@ -363,20 +363,223 @@ def render_three_up():
     print(f"Rendered comparison to {RENDER_OUT}")
 
 
+def build_sphinx_pyramid_option():
+    """Option D (Alan's Custom Clean Combo): 1 stepped pyramid, 1 smoothed/simplified Sphinx,
+    2 small flowing sand dunes, and the sunken Ø20mm Robber courtyard — nothing else."""
+    obj = core.build_hex_blank("Hex_Desert_Opt_SphinxPyramid", has_dish=False)
+    Z_DECK = core.Z_DECK
+
+    # 1. Import, isolate, smooth & simplify Alan's harvested 2024 Sphinx bust (~2k clean stylized tris!)
+    bpy.ops.wm.stl_import(filepath=str(HARVESTED_SPHINX))
+    sphinx = bpy.context.active_object
+    sphinx.name = "SphinxSmooth"
+
+    bm = bmesh.new()
+    bm.from_mesh(sphinx.data)
+    xs = [v.co.x for v in bm.verts]
+    ys = [v.co.y for v in bm.verts]
+    cx, cy = (min(xs) + max(xs)) / 2.0, (min(ys) + max(ys)) / 2.0
+    for v in bm.verts:
+        v.co.x -= cx
+        v.co.y -= cy
+
+    # Trim off legacy hex slab + low tendrils cleanly
+    bmesh.ops.bisect_plane(
+        bm,
+        geom=bm.verts[:] + bm.edges[:] + bm.faces[:],
+        plane_co=(0, 0, 5.8),
+        plane_no=(0, 0, 1),
+        clear_inner=True,
+    )
+    # Keep only the main Sphinx island
+    visited = set()
+    islands = []
+    for v in bm.verts:
+        if v in visited:
+            continue
+        stack = [v]
+        comp = []
+        visited.add(v)
+        while stack:
+            cur = stack.pop()
+            comp.append(cur)
+            for e in cur.link_edges:
+                nb = e.other_vert(cur)
+                if nb not in visited:
+                    visited.add(nb)
+                    stack.append(nb)
+        islands.append(comp)
+    if len(islands) > 1:
+        keep_set = set(max(islands, key=len))
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if v not in keep_set], context="VERTS")
+
+    open_edges = [e for e in bm.edges if e.is_boundary]
+    if open_edges:
+        bmesh.ops.holes_fill(bm, edges=open_edges, sides=0)
+
+    min_z = min(v.co.z for v in bm.verts)
+    for v in bm.verts:
+        v.co.z -= min_z
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(sphinx.data)
+    bm.free()
+
+    # Smooth away 0.12mm G-code stair-stepping + clean voxel remesh + low-poly decimate
+    bpy.context.view_layer.objects.active = sphinx
+    sphinx.select_set(True)
+
+    rem = sphinx.modifiers.new("SmoothRemesh", "REMESH")
+    rem.mode = "VOXEL"
+    rem.voxel_size = 0.65
+    bpy.ops.object.modifier_apply(modifier="SmoothRemesh")
+
+    sm = sphinx.modifiers.new("SmoothSurf", "SMOOTH")
+    sm.factor = 0.55
+    sm.iterations = 8
+    bpy.ops.object.modifier_apply(modifier="SmoothSurf")
+
+    dec = sphinx.modifiers.new("Simplify", "DECIMATE")
+    dec.ratio = 0.08  # Brings ~28k faces down to ~2,200 crisp stylized tris!
+    bpy.ops.object.modifier_apply(modifier="Simplify")
+
+    # Scale to ~0.72x, slight 7 deg upward nose tilt (support-free), angle -25 deg toward courtyard
+    bm = bmesh.new()
+    bm.from_mesh(sphinx.data)
+    bmesh.ops.scale(bm, vec=(0.72, 0.72, 0.76), verts=bm.verts)
+    bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.radians(-7.0), 3, "X"))
+    bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.radians(26.0), 3, "Z"))
+    min_z2 = min(v.co.z for v in bm.verts)
+    sx, sy = 15.5, 9.5
+    for v in bm.verts:
+        v.co.x += sx
+        v.co.y += sy
+        v.co.z = v.co.z - min_z2 + Z_DECK - 1.2
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(sphinx.data)
+    bm.free()
+
+    parts = []
+    # Smooth tapered sand-dune collar embracing Sphinx neck/base (zero overhangs)
+    parts.append(core.make_cylinder_obj("SphinxCollar", sx, sy, Z_DECK - 0.5, Z_DECK + 3.2, 15.2, 11.4, segs=24))
+
+    # 2. ONE crisp 5-tier stepped sandstone pyramid on the northwest ridge (-14.0, +11.5)
+    px, py = -14.0, 11.5
+    tiers = [
+        (21.0, 0.0, 2.7),
+        (17.0, 2.4, 5.2),
+        (13.0, 4.9, 7.7),
+        (9.0, 7.4, 10.2),
+        (5.2, 9.9, 12.4),
+    ]
+    for ti, (w, dz0, dz1) in enumerate(tiers):
+        parts.append(make_box_obj(f"ComboPyr_{ti}", px, py, Z_DECK + dz0 - 0.3, Z_DECK + dz1, w, w, rot_z_deg=22.0, taper_top=0.88))
+    parts.append(make_box_obj("ComboPyrCap", px, py, Z_DECK + 12.1, Z_DECK + 14.3, 4.2, 4.2, rot_z_deg=22.0, taper_top=0.12))
+
+    # 3. TWO small, clean sand dunes framing the open desert without clutter
+    dune_arcs = [
+        (215, 25.5, 19.0, 3.6, 2.8),  # Southwest low crescent dune
+        (332, 25.0, 18.0, 3.4, 2.6),  # Southeast low crescent dune
+    ]
+    for di, (deg, rad, span, max_hw, max_h) in enumerate(dune_arcs):
+        ang = math.radians(deg)
+        n_dir = Vector((math.cos(ang), math.sin(ang)))
+        t_dir = Vector((-math.sin(ang), math.cos(ang)))
+        pts, hws, hs = [], [], []
+        for s in range(11):
+            u = (s / 10.0 - 0.5) * span
+            v = -0.04 * (u * u) + 1.1 * math.sin(u * 0.24 + di)
+            p = n_dir * (rad + v) + t_dir * u
+            pts.append((p.x, p.y))
+            env = math.sin(math.pi * s / 10.0)
+            hws.append(0.8 + max_hw * env)
+            hs.append(0.3 + max_h * (env ** 0.85))
+        parts.append(core.make_curved_ridge_obj(f"ComboDune_{di}", pts, hws, hs, Z_DECK - 0.3))
+
+    # Union pyramid + 2 dunes + smoothed Sphinx onto calibrated hex blank
+    # Use clean Exact boolean union on the Sphinx after triangulating to prevent degenerate edges
+    core.join_objects(obj, parts)
+    bm_s = bmesh.new()
+    bm_s.from_mesh(sphinx.data)
+    bmesh.ops.triangulate(bm_s, faces=bm_s.faces)
+    bmesh.ops.remove_doubles(bm_s, verts=bm_s.verts, dist=0.02)
+    bmesh.ops.recalc_face_normals(bm_s, faces=bm_s.faces)
+    bm_s.to_mesh(sphinx.data)
+    bm_s.free()
+    core.apply_bool(obj, sphinx, "UNION")
+    core.delete_obj(sphinx)
+
+    # 4. Sunken flat Ø20mm Robber courtyard in front at (0.0, -14.5) — clean, nothing else!
+    ry = -14.5
+    ring_cut = core.make_cylinder_obj("ComboCourtRing", 0.0, ry, Z_DECK - 0.8, Z_DECK + 1.2, 11.4, 11.8, segs=36)
+    ring_in = core.make_cylinder_obj("ComboCourtIn", 0.0, ry, Z_DECK - 1.0, Z_DECK + 1.5, 9.8, 9.8, segs=36)
+    core.apply_bool(ring_cut, ring_in, "DIFFERENCE")
+    core.delete_obj(ring_in)
+    core.apply_bool(obj, ring_cut, "DIFFERENCE")
+    core.delete_obj(ring_cut)
+
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.005)
+    bmesh.ops.dissolve_degenerate(bm, dist=0.005, edges=bm.edges)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    min_z = min(v.co.z for v in bm.verts)
+    if abs(min_z) > 1e-4:
+        for v in bm.verts:
+            v.co.z -= min_z
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(obj.data)
+    bm.free()
+    return obj
+
+
+def render_combo_closeup():
+    """Render clean 2-angle preview (3/4 hero + top-down) of Hex_Desert_Opt_SphinxPyramid.stl."""
+    clear_scene()
+    scene = bpy.context.scene
+    scene.render.engine = "BLENDER_WORKBENCH"
+    scene.display.shading.light = "STUDIO"
+    scene.display.shading.studio_light = "studio.sl"
+    scene.display.shading.color_type = "MATERIAL"
+    scene.display.shading.show_cavity = True
+    scene.render.resolution_x = 1280
+    scene.render.resolution_y = 680
+    out_png = CATAN_DIR / "renders" / "desert_sphinx_pyramid_combo.png"
+    scene.render.filepath = str(out_png)
+
+    mat_sand = bpy.data.materials.new("Sand")
+    mat_sand.diffuse_color = (0.82, 0.72, 0.50, 1.0)
+    mat_rob = bpy.data.materials.new("RobberBlack")
+    mat_rob.diffuse_color = (0.14, 0.16, 0.20, 1.0)
+
+    # Place two copies side-by-side: left = bare tile, right = with Piece_Robber standing in courtyard
+    for xoff, with_rob in [(-54.0, False), (54.0, True)]:
+        bpy.ops.wm.stl_import(filepath=str(STL_DIR / "Hex_Desert_Opt_SphinxPyramid.stl"))
+        ob = bpy.context.active_object
+        ob.location.x = xoff
+        ob.data.materials.append(mat_sand)
+        if with_rob:
+            bpy.ops.wm.stl_import(filepath=str(STL_DIR / "Piece_Robber.stl"))
+            rb = bpy.context.active_object
+            rb.location = (xoff, -14.5, core.Z_DECK)
+            rb.data.materials.append(mat_rob)
+
+    cam_data = bpy.data.cameras.new("Cam")
+    cam_data.lens = 48
+    cam = bpy.data.objects.new("Cam", cam_data)
+    scene.collection.objects.link(cam)
+    cam.location = (0.0, -165.0, 135.0)
+    direction = Vector((0.0, 2.0, 6.0)) - cam.location
+    cam.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
+    scene.camera = cam
+
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.render.render(write_still=True)
+    print(f"Rendered combo preview to {out_png}")
+
+
 if __name__ == "__main__":
     clear_scene()
-    sphinx_obj = build_sphinx_option()
-    st1 = core.export_stl(sphinx_obj, "Hex_Desert_Opt_Sphinx.stl", center_xy=True)
-    print("Exported Sphinx:", st1)
-
-    clear_scene()
-    pyr_obj = build_pyramid_oasis_option()
-    st2 = core.export_stl(pyr_obj, "Hex_Desert_Opt_PyramidOasis.stl", center_xy=True)
-    print("Exported PyramidOasis:", st2)
-
-    hits_orig = audit_robber_fit(STL_DIR / "Hex_Desert.stl", (0.0, 0.0))
-    hits_sphinx = audit_robber_fit(STL_DIR / "Hex_Desert_Opt_Sphinx.stl", (0.0, -15.5))
-    hits_pyr = audit_robber_fit(STL_DIR / "Hex_Desert_Opt_PyramidOasis.stl", (8.0, -9.5))
-    print(f"Robber BVH fit audit (hits, pad_z): Orig={hits_orig}, Sphinx={hits_sphinx}, PyramidOasis={hits_pyr}")
-
-    render_three_up()
+    combo_obj = build_sphinx_pyramid_option()
+    st_c = core.export_stl(combo_obj, "Hex_Desert_Opt_SphinxPyramid.stl", center_xy=True)
+    print("Exported SphinxPyramid:", st_c)
+    render_combo_closeup()

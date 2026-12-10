@@ -432,6 +432,24 @@
     "desc": "5-tier stepped sandstone pyramid with temple ramp, satellite shrine, layered canyon mesa & raised \u00d820mm Robber oasis pad (support-free)."
   },
   {
+    "file": "Hex_Desert_Opt_SphinxPyramid.stl",
+    "tris": 3974,
+    "size_kb": 194.1,
+    "dims": [
+      79.5,
+      91.8,
+      22.2
+    ],
+    "title": "Desert Hex \u2014 Option D: 1 Pyramid + 1 Smooth Sphinx + 2 Dunes",
+    "category": "Terrain Biomes",
+    "qty": 1,
+    "color": "#d2b880",
+    "filament": "Sand / Tan",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Alan's clean combo: 1 stepped pyramid, 1 smoothed/simplified version of Alan's sculpted Sphinx, 2 small sand dunes & sunken \u00d820mm Robber courtyard (support-free)."
+  },
+  {
     "file": "Hex_Fields.stl",
     "tris": 1866,
     "size_kb": 91.2,
