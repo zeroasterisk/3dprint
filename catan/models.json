@@ -105,7 +105,7 @@
     "filament": "Silk Gold (Universal)",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "41.5 mm chunky flat-printed Silk Gold war-spear with proven 2.8° collarless taper (zero wobble, prints brimless!), diamond lance head & swallowtail pinch pennant."
+    "desc": "41.5 mm chunky flat-printed Silk Gold war-spear with proven 2.8\u00b0 collarless taper (zero wobble, prints brimless!), diamond lance head & swallowtail pinch pennant."
   },
   {
     "file": "CK_Knight_Lv1_Spear.stl",
@@ -123,7 +123,7 @@
     "filament": "4 Player Colors",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "21.9 mm Lv1 Knight offset on a counterbalanced Ø18 mm beveled plinth (32.2° real-mass armed tip stability, zero brim, 0.0 mm² overhangs) with 14.5° diagonal through-body 2.8° tapered socket & shield (I)."
+    "desc": "21.9 mm Lv1 Knight offset on a counterbalanced \u00d818 mm beveled plinth (32.2\u00b0 real-mass armed tip stability, zero brim, 0.0 mm\u00b2 overhangs) with 14.5\u00b0 diagonal through-body 2.8\u00b0 tapered socket & shield (I)."
   },
   {
     "file": "CK_Knight_Lv2_Spear.stl",
@@ -141,7 +141,7 @@
     "filament": "4 Player Colors",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "25.8 mm Lv2 Knight on counterbalanced Ø18 mm beveled plinth (31.3° real-mass armed tip stability, zero brim, 0.0 mm² overhangs) with mohawk crest, unified left pauldron, 14.5° diagonal through-body socket & shield (II)."
+    "desc": "25.8 mm Lv2 Knight on counterbalanced \u00d818 mm beveled plinth (31.3\u00b0 real-mass armed tip stability, zero brim, 0.0 mm\u00b2 overhangs) with mohawk crest, unified left pauldron, 14.5\u00b0 diagonal through-body socket & shield (II)."
   },
   {
     "file": "CK_Knight_Lv3_Spear.stl",
@@ -159,7 +159,7 @@
     "filament": "4 Player Colors",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "29.4 mm Lv3 Royal Knight on counterbalanced Ø18 mm beveled plinth (30.6° real-mass armed tip stability, zero brim, 0.0 mm² overhangs) with rooted 3-point crown, plume, cape, 14.5° diagonal through-body socket & greatshield (III)."
+    "desc": "29.4 mm Lv3 Royal Knight on counterbalanced \u00d818 mm beveled plinth (30.6\u00b0 real-mass armed tip stability, zero brim, 0.0 mm\u00b2 overhangs) with rooted 3-point crown, plume, cape, 14.5\u00b0 diagonal through-body socket & greatshield (III)."
   },
   {
     "file": "CK_Spear_Armory_Stand.stl",
@@ -177,7 +177,7 @@
     "filament": "Charcoal / Black",
     "layer_height": "0.20mm",
     "m600": null,
-    "desc": "Anti-loss medieval weapons rack holding 12× Active Spears upright in matching 2.8° tapered funnel sockets (16 mm pitch) for zero wobble & instant box count."
+    "desc": "Anti-loss medieval weapons rack holding 12\u00d7 Active Spears upright in matching 2.8\u00b0 tapered funnel sockets (16 mm pitch) for zero wobble & instant box count."
   },
   {
     "file": "CK_Merchant.stl",
@@ -213,7 +213,7 @@
     "filament": "Silk Two-Tone / Royal Blue",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "Robust 3-tier imperial crenellated citadel with 8 buttress piers, 8 battlements, 8 face pilasters, 4 gabled senate pediments & faceted crown (min core Ø6.5 mm, 0.0 mm² overhangs, locked Ø6.6 mm City socket)."
+    "desc": "Robust 3-tier imperial crenellated citadel with 8 buttress piers, 8 battlements, 8 face pilasters, 4 gabled senate pediments & faceted crown (min core \u00d86.5 mm, 0.0 mm\u00b2 overhangs, locked \u00d86.6 mm City socket)."
   },
   {
     "file": "CK_Metropolis_Science.stl",
@@ -231,7 +231,7 @@
     "filament": "Silk Two-Tone / Emerald Green",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "Robust grand celestial observatory dome with 12 drum pilasters, 40° beveled equatorial astrolabe ring, 3.8 mm meridian telescope arch, zenith oculus & stout Ø5.5 mm scholar turret (min core Ø7.1 mm, 0.0 mm² overhangs)."
+    "desc": "Robust grand celestial observatory dome with 12 drum pilasters, 40\u00b0 beveled equatorial astrolabe ring, 3.8 mm meridian telescope arch, zenith oculus & stout \u00d85.5 mm scholar turret (min core \u00d87.1 mm, 0.0 mm\u00b2 overhangs)."
   },
   {
     "file": "CK_Metropolis_Trade.stl",
@@ -249,7 +249,7 @@
     "filament": "Silk Two-Tone / Gold",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "Robust Byzantine fluted-dome market cathedral with 8 swept meridian dome ribs, 4 deeply engaged corner pavilion turrets & stout Ø6.5 mm royal cupola lantern (min core Ø6.5 mm, 0.0 mm² overhangs)."
+    "desc": "Robust Byzantine fluted-dome market cathedral with 8 swept meridian dome ribs, 4 deeply engaged corner pavilion turrets & stout \u00d86.5 mm royal cupola lantern (min core \u00d86.5 mm, 0.0 mm\u00b2 overhangs)."
   },
   {
     "file": "CK_Tracker_Peg.stl",
@@ -386,7 +386,7 @@
       91.8,
       21.2
     ],
-    "title": "Desert Hex (Robber Arena)",
+    "title": "Desert Hex \u2014 Option A: Original (Obelisk & Dunes)",
     "category": "Terrain Biomes",
     "qty": 1,
     "color": "#d2b880",
@@ -394,6 +394,42 @@
     "layer_height": "0.16mm",
     "m600": null,
     "desc": "Flowing S-curved sand dunes, sunken oasis ring, obelisk & flat Robber arena."
+  },
+  {
+    "file": "Hex_Desert_Opt_Sphinx.stl",
+    "tris": 31164,
+    "size_kb": 1521.8,
+    "dims": [
+      79.5,
+      91.8,
+      24.4
+    ],
+    "title": "Desert Hex \u2014 Option B: Alan's Sculpted Sphinx",
+    "category": "Terrain Biomes",
+    "qty": 1,
+    "color": "#d2b880",
+    "filament": "Sand / Tan",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Alan's harvested 2024 Blender Sphinx head emerging from sweeping dunes, twin Egyptian pylons & sunken front \u00d820mm Robber courtyard (support-free)."
+  },
+  {
+    "file": "Hex_Desert_Opt_PyramidOasis.stl",
+    "tris": 1116,
+    "size_kb": 54.6,
+    "dims": [
+      79.5,
+      91.8,
+      22.8
+    ],
+    "title": "Desert Hex \u2014 Option C: Stepped Pyramid & Mesa Oasis",
+    "category": "Terrain Biomes",
+    "qty": 1,
+    "color": "#d2b880",
+    "filament": "Sand / Tan",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "5-tier stepped sandstone pyramid with temple ramp, satellite shrine, layered canyon mesa & raised \u00d820mm Robber oasis pad (support-free)."
   },
   {
     "file": "Hex_Fields.stl",
