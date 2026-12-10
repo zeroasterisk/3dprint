@@ -363,16 +363,16 @@ def render_three_up():
     print(f"Rendered comparison to {RENDER_OUT}")
 
 
-def build_sphinx_pyramid_option():
-    """Option D (Alan's Custom Clean Combo): 1 stepped pyramid, 1 smoothed/simplified Sphinx,
-    2 small flowing sand dunes, and the sunken Ø20mm Robber courtyard — nothing else."""
-    obj = core.build_hex_blank("Hex_Desert_Opt_SphinxPyramid", has_dish=False)
-    Z_DECK = core.Z_DECK
-
-    # 1. Import, isolate, smooth & simplify Alan's harvested 2024 Sphinx bust (~2k clean stylized tris!)
+def build_solid_smooth_sphinx(Z_DECK, sx, sy, scale_xy=0.72, scale_z=0.76, yaw_deg=26.0):
+    """Preserve Alan's true 3D sculpted Sphinx face/chin/lips/ears while:
+    1. Collapsing the hollow internal shell & deep hollow mouth/throat with a recessed solid core
+       (leaves a clean ~1.5mm sculpted mouth shadow without deep support-needing overhangs).
+    2. Applying fine Voxel Remesh (0.38mm) + 12 passes of Laplacian Smooth for silky-smooth polys
+       (~11-13k tris, zero chunky facets).
+    """
     bpy.ops.wm.stl_import(filepath=str(HARVESTED_SPHINX))
     sphinx = bpy.context.active_object
-    sphinx.name = "SphinxSmooth"
+    sphinx.name = "SphinxSilky"
 
     bm = bmesh.new()
     bm.from_mesh(sphinx.data)
@@ -383,7 +383,7 @@ def build_sphinx_pyramid_option():
         v.co.x -= cx
         v.co.y -= cy
 
-    # Trim off legacy hex slab + low tendrils cleanly
+    # Trim off legacy 2024 hex slab + dangling low tendrils cleanly
     bmesh.ops.bisect_plane(
         bm,
         geom=bm.verts[:] + bm.edges[:] + bm.faces[:],
@@ -391,7 +391,7 @@ def build_sphinx_pyramid_option():
         plane_no=(0, 0, 1),
         clear_inner=True,
     )
-    # Keep only the main Sphinx island
+    # Keep only the main Sphinx head island
     visited = set()
     islands = []
     for v in bm.verts:
@@ -424,44 +424,108 @@ def build_sphinx_pyramid_option():
     bm.to_mesh(sphinx.data)
     bm.free()
 
-    # Smooth away 0.12mm G-code stair-stepping + clean voxel remesh + low-poly decimate
+    # Plug the hollow internal cavity AND collapse the deep mouth throat solid!
+    # Core 1: Inner cranium/throat solid ellipsoid (eliminates hollow G-code shell)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=20, radius=1.0, location=(0.0, -2.0, 6.2))
+    core1 = bpy.context.active_object
+    core1.scale = (11.5, 11.5, 6.8)
+    bpy.ops.object.transform_apply(scale=True)
+
+    # Core 2: Recessed inner-mouth / under-snout tapered plug (leaves ~1.5mm sculpted lip shadow,
+    # collapses the deep hollow roof of the mouth into a gentle printable 45-deg slope!)
+    bpy.ops.mesh.primitive_cone_add(
+        vertices=32, radius1=10.5, radius2=7.2, depth=9.5, location=(0.0, -9.2, 4.75)
+    )
+    core2 = bpy.context.active_object
+
+    # Core 3: Tapered sand-dune collar around the base/neck so chin & cheeks rest cleanly on sand
+    bpy.ops.mesh.primitive_cone_add(
+        vertices=32, radius1=18.2, radius2=13.5, depth=5.2, location=(0.0, -1.5, 2.2)
+    )
+    core3 = bpy.context.active_object
+
+    # Join all 3 solid plugs into Sphinx BEFORE voxel remesh (Voxel Remesh fuses them seamlessly
+    # and automatically destroys ALL internal voids/hollow pockets!)
+    bpy.ops.object.select_all(action="DESELECT")
+    for ob in (sphinx, core1, core2, core3):
+        ob.select_set(True)
     bpy.context.view_layer.objects.active = sphinx
-    sphinx.select_set(True)
+    bpy.ops.object.join()
 
-    rem = sphinx.modifiers.new("SmoothRemesh", "REMESH")
+    # Fine 0.38mm Voxel Remesh -> continuous topology
+    rem = sphinx.modifiers.new("SolidRemesh", "REMESH")
     rem.mode = "VOXEL"
-    rem.voxel_size = 0.65
-    bpy.ops.object.modifier_apply(modifier="SmoothRemesh")
+    rem.voxel_size = 0.38
+    bpy.ops.object.modifier_apply(modifier="SolidRemesh")
 
-    sm = sphinx.modifiers.new("SmoothSurf", "SMOOTH")
+    # Strip any trapped internal hollow shell cavities (keep ONLY the single outer skin island!)
+    bm_clean = bmesh.new()
+    bm_clean.from_mesh(sphinx.data)
+    visited = set()
+    shells = []
+    for v in bm_clean.verts:
+        if v in visited:
+            continue
+        stack = [v]
+        comp = []
+        visited.add(v)
+        while stack:
+            cur = stack.pop()
+            comp.append(cur)
+            for e in cur.link_edges:
+                nb = e.other_vert(cur)
+                if nb not in visited:
+                    visited.add(nb)
+                    stack.append(nb)
+        shells.append(comp)
+    if len(shells) > 1:
+        outer_shell = set(max(shells, key=len))
+        inner_verts = [v for v in bm_clean.verts if v not in outer_shell]
+        bmesh.ops.delete(bm_clean, geom=inner_verts, context="VERTS")
+        print(f"[SOLIDIFY] Removed {len(shells)-1} internal hollow cavity shell(s) ({len(inner_verts)} inner verts)")
+    bmesh.ops.recalc_face_normals(bm_clean, faces=bm_clean.faces)
+    bm_clean.to_mesh(sphinx.data)
+    bm_clean.free()
+
+    # Silky Laplacian Smooth (erases 0.12mm G-code stair-steps while keeping eyes/nose/ears/mouth!)
+    sm = sphinx.modifiers.new("SilkySmooth", "SMOOTH")
     sm.factor = 0.55
-    sm.iterations = 8
-    bpy.ops.object.modifier_apply(modifier="SmoothSurf")
+    sm.iterations = 12
+    bpy.ops.object.modifier_apply(modifier="SilkySmooth")
 
-    dec = sphinx.modifiers.new("Simplify", "DECIMATE")
-    dec.ratio = 0.08  # Brings ~28k faces down to ~2,200 crisp stylized tris!
-    bpy.ops.object.modifier_apply(modifier="Simplify")
+    # Gentle decimate to ~11-13k silky-smooth tris (3x smoother than before, still super fast in browser!)
+    dec = sphinx.modifiers.new("SilkyDecimate", "DECIMATE")
+    dec.ratio = 0.20
+    bpy.ops.object.modifier_apply(modifier="SilkyDecimate")
 
-    # Scale to ~0.72x, slight 7 deg upward nose tilt (support-free), angle -25 deg toward courtyard
+    # Scale, gentle 8 deg nose-up tilt (further reduces under-chin overhang!), yaw toward courtyard
     bm = bmesh.new()
     bm.from_mesh(sphinx.data)
-    bmesh.ops.scale(bm, vec=(0.72, 0.72, 0.76), verts=bm.verts)
-    bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.radians(-7.0), 3, "X"))
-    bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.radians(26.0), 3, "Z"))
+    bmesh.ops.scale(bm, vec=(scale_xy, scale_xy, scale_z), verts=bm.verts)
+    bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.radians(-8.0), 3, "X"))
+    bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.radians(yaw_deg), 3, "Z"))
     min_z2 = min(v.co.z for v in bm.verts)
-    sx, sy = 15.5, 9.5
     for v in bm.verts:
         v.co.x += sx
         v.co.y += sy
-        v.co.z = v.co.z - min_z2 + Z_DECK - 1.2
+        v.co.z = v.co.z - min_z2 + Z_DECK - 1.0
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     bm.to_mesh(sphinx.data)
     bm.free()
+    return sphinx
+
+
+def build_sphinx_pyramid_option():
+    """Option D (Alan's Winning Clean Combo): 1 stepped pyramid, 1 silky-smooth solid-mouth Sphinx,
+    2 small flowing sand dunes, and the sunken Ø20mm Robber courtyard — nothing else."""
+    obj = core.build_hex_blank("Hex_Desert_Opt_SphinxPyramid", has_dish=False)
+    Z_DECK = core.Z_DECK
+
+    # 1. Silky-smooth, 100% solid-mouth, support-free version of Alan's harvested Sphinx
+    sx, sy = 15.0, 9.8
+    sphinx = build_solid_smooth_sphinx(Z_DECK, sx, sy, scale_xy=0.72, scale_z=0.78, yaw_deg=26.0)
 
     parts = []
-    # Smooth tapered sand-dune collar embracing Sphinx neck/base (zero overhangs)
-    parts.append(core.make_cylinder_obj("SphinxCollar", sx, sy, Z_DECK - 0.5, Z_DECK + 3.2, 15.2, 11.4, segs=24))
-
     # 2. ONE crisp 5-tier stepped sandstone pyramid on the northwest ridge (-14.0, +11.5)
     px, py = -14.0, 11.5
     tiers = [
@@ -495,13 +559,12 @@ def build_sphinx_pyramid_option():
             hs.append(0.3 + max_h * (env ** 0.85))
         parts.append(core.make_curved_ridge_obj(f"ComboDune_{di}", pts, hws, hs, Z_DECK - 0.3))
 
-    # Union pyramid + 2 dunes + smoothed Sphinx onto calibrated hex blank
-    # Use clean Exact boolean union on the Sphinx after triangulating to prevent degenerate edges
+    # Union pyramid + 2 dunes + silky-smooth Sphinx onto calibrated hex blank
     core.join_objects(obj, parts)
     bm_s = bmesh.new()
     bm_s.from_mesh(sphinx.data)
     bmesh.ops.triangulate(bm_s, faces=bm_s.faces)
-    bmesh.ops.remove_doubles(bm_s, verts=bm_s.verts, dist=0.02)
+    bmesh.ops.remove_doubles(bm_s, verts=bm_s.verts, dist=0.01)
     bmesh.ops.recalc_face_normals(bm_s, faces=bm_s.faces)
     bm_s.to_mesh(sphinx.data)
     bm_s.free()
@@ -527,6 +590,15 @@ def build_sphinx_pyramid_option():
         for v in bm.verts:
             v.co.z -= min_z
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+
+    # Audit steep overhang area (>48 deg, above Z_DECK + 0.5mm) — should be ~0.0 mm^2!
+    steep_area = sum(
+        f.calc_area()
+        for f in bm.faces
+        if f.normal.z < -math.cos(math.radians(48.0)) and f.calc_center_median().z > Z_DECK + 0.5
+    )
+    print(f"[OVERHANG AUDIT] Hex_Desert_Opt_SphinxPyramid steep overhangs (>48 deg above deck): {steep_area:.2f} mm^2")
+
     bm.to_mesh(obj.data)
     bm.free()
     return obj
