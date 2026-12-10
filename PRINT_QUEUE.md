@@ -9,12 +9,14 @@
 ## Live Print & Loaded Spool
 
 - **Loaded Spool:** **Bright Red PLA** (`210 °C`, bed `65 °C → 60 °C`, `100%` flow, `90%` fan, `xy_offset = -0.10 mm`).
-- **Printer State (Dec 9, 2026 ~17:21 EST):** **PRINTING** `ASX2_Red_Catan_Player_Set_33x.gcode` (Full Catan Red Player Set: `15×` Roads, `5×` Settlements, `4×` Cities, `3×` City Walls, `6×` v3 Spear-Knights, `~4h 24m`, `~34.6 g`, `--preset tall --brim 0 --bottom-layers 12`, ETA `~21:45 EST`).
-- **Next Action:** Monitor Layer 0 (`+12 min`) & completion (`~21:45 EST`); while printing, audit `Flasche_V2` (`Spielzeug-Ketchupflasche.3mf`) exterior tree supports for tonight's overnight **`2×` Red Ketchup Bottles** (`~10.5–11 h`), followed by tomorrow morning's **Wandering Towers Red Player Set (`5×` Wizards v3 + `6×` Clamshell Potions, `~2h 15m`)**!
+- **Printer State (Dec 9, 2026 ~23:20 EST):** **PRINTING OVERNIGHT** `ASX2_Red_2Bottles_5Wizards_6Potions.gcode` (`2×` Red Ketchup Bottles `Flasche_V2` + Wandering Towers Red Player Set `5×` Wizards v3 + `6×` Clamshell Potion Full Halves, `~14h 06m`, `~151.0 g`, `210 °C`, `0.20 mm` layers, `--bottom-layers 10 --brim 4`, `68°` buildplate tree supports, ETA `~13:25 EST` Dec 10).
+- **Next Action:** Monitor Layer 0 (`+12 min`) on webcam; once finished tomorrow afternoon, **100% of Red (Catan + Wandering Towers + 2× Ketchup Bottles) is COMPLETE!**
 
 ---
 
 ## Completed
+
+- [x] **Catan — Full Red Player Set (`33` pcs)** (`4h 57m`, `~34.6 g`, Bright Red PLA `210 °C`, `0.16 mm`, `--preset tall --brim 0 --bottom-layers 12` — `15×` Roads, `5×` Settlements, `4×` Cities, `3×` City Walls, `6×` v3 Spear-Knights!).
 
 - [x] **Pasta Playset — `3×` Silver Funny Forks (`92% XY, 100% Z`)** (`3h 32m`, `~24.2 g`, Silver PLA `210 °C` — power switch bumped at ~85–90%, helical fork heads + handles functional & usable!).
 
@@ -100,9 +102,8 @@
     - `4×` Red Number Tokens `6 & 8` (Cream → Red, `Z = 2.20 mm` / L15).
     - `9×` Harbor Tokens (Cream → Ocean Blue, `Z = 3.40 mm` / L23).
 - [ ] **Bright Red *(Currently Loaded!)*:**
-  - [ ] **Printing Now (`~4h 24m`, `~34.6 g`, `--preset tall --brim 0 --bottom-layers 12`):** Catan **Red Player Set** (`33` pcs: `15×` Road, `5×` Settlement, `4×` City, `3×` City Wall, `6×` v3 Spear-Knights).
-  - [ ] **Overnight Tonight (`~10.5–11 h`):** `2×` Red **Ketchup Bottles** (`food/Spielzeug-Ketchupflasche.3mf` `Flasche_V2` — audit exterior supports first!).
-  - [ ] **Morning Wrap-Up (`~2h 15m`, `~18.1 g`, `--preset tall --brim 4 --bottom-layers 12`):** Wandering Towers **Red Player Set** (`5×` Wizards v3 + `6×` Option 1 Clamshell Potion Full Halves).
+  - [x] **Done (`4h 57m`, `~34.6 g`, `--preset tall --brim 0 --bottom-layers 12`):** Catan **Red Player Set** (`33` pcs: `15×` Road, `5×` Settlement, `4×` City, `3×` City Wall, `6×` v3 Spear-Knights).
+  - [ ] **Printing Overnight (`~14h 06m`, `~151.0 g`, `0.20 mm`, `--brim 4 --bottom-layers 10`, `68°` buildplate tree supports):** `2×` Red **Ketchup Bottles** (`Flasche_V2`) + Wandering Towers **Red Player Set** (`5×` Wizards v3 + `6×` Option 1 Clamshell Potion Full Halves) → **finishes 100% of Red!**
 - [ ] **Orange & Purple:**
   - Catan **Orange Player Set** (`~4 h`, 33 pcs, v3 Spear-Knights, `--preset tall --brim 0`).
   - `1× CK_Merchant.stl` (`~45 min`, Purple).
