@@ -9,8 +9,8 @@
 ## Live Print & Loaded Spool
 
 - **Loaded Spool:** **Bright Red PLA** (`210 °C`, bed `65 °C → 60 °C`, `100%` flow, `90%` fan, `xy_offset = -0.10 mm`).
-- **Printer State (Dec 10, 2026 ~16:17 EST):** Idle (`Operational`, heaters `0 °C`, bed cool at `20.5 °C` after finishing `ASX2_Red_2Bottles_5Wizards_6Potions.gcode` in `15h 42m` — **100% of Red COMPLETE!**).
-- **Next Action:** Clear the finished Red plate (optional quick `~2.5 h` Red Ketchup spirals/splats on the same spool, or swap straight to **White / Ivory PLA** for Pasta Bowl + Catan White Player Set + Ketchup Bottle Caps, OR **Yellow PLA** for `4× Hex_Fields` + extra Spiral Noodles!).
+- **Active Print (Dec 10, 2026 ~16:30 EST):** `ASX2_Red_10x_Ketchup_Spirals.gcode` (`3h 13m`, `~30.2 g`, `0.20 mm` layers, `3` walls, `25%` gyroid, `xy_offset = -0.10 mm`, `--brim 0`, compact `5 × 2` center-bed cluster) — **`10×` Red Ketchup Spirals (`Spirale_20mm_V2` at `100%` scale, 5 per bottle, Blender BVH-verified `0` hits & `0.33–0.45 mm` total clearance inside `Flasche_V2`)**. ETA **~7:43 PM EST**.
+- **Next Action:** After `10×` Red Ketchup Spirals finish (~7:43 PM EST), swap to **White / Ivory PLA** (Pasta Bowl + `2×` Ketchup Bottle Caps + Catan White Player Set) OR **Yellow PLA** (`4× Hex_Fields` overnight + WT Yellow Set) OR **Blue PLA** (WT Blue Set + 2nd Pasta Box).
 
 ---
 
