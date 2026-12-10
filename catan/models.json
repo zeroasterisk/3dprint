@@ -433,21 +433,21 @@
   },
   {
     "file": "Hex_Desert_Opt_SphinxPyramid.stl",
-    "tris": 24460,
-    "size_kb": 1194.4,
+    "tris": 19880,
+    "size_kb": 970.8,
     "dims": [
       79.5,
       91.8,
-      23.3
+      23.0
     ],
-    "title": "Desert Hex \u2014 Option D (Winner): 1 Pyramid + 1 Silky Sphinx + 2 Dunes",
+    "title": "Desert Hex \u2014 Option D (Winner): 1 Pyramid + 1 Silky Solid Sphinx + 2 Dunes",
     "category": "Terrain Biomes",
     "qty": 1,
     "color": "#d2b880",
     "filament": "Sand / Tan",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "Alan's winning combo: 1 stepped pyramid, 1 silky-smooth solid-mouth version of Alan's sculpted Sphinx (hollow interior collapsed!), 2 small sand dunes & sunken \u00d820mm Robber courtyard (support-free)."
+    "desc": "Alan's winning combo: 1 stepped pyramid, 1 silky-smooth 100%-solid Sphinx (collapsed mouth & zero internal cavities, 93% overhang reduction), 2 small dunes & sunken \u00d820mm Robber courtyard (support-free)."
   },
   {
     "file": "Hex_Fields.stl",

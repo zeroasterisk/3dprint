@@ -424,35 +424,42 @@ def build_solid_smooth_sphinx(Z_DECK, sx, sy, scale_xy=0.72, scale_z=0.76, yaw_d
     bm.to_mesh(sphinx.data)
     bm.free()
 
-    # Plug the hollow internal cavity AND collapse the deep mouth throat solid!
-    # Core 1: Inner cranium/throat solid ellipsoid (eliminates hollow G-code shell)
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=20, radius=1.0, location=(0.0, -2.0, 6.2))
+    # Remesh raw Sphinx cleanly first so it's 100% manifold for exact Boolean UNION
+    bpy.context.view_layer.objects.active = sphinx
+    sphinx.select_set(True)
+    rem0 = sphinx.modifiers.new("PreRemesh", "REMESH")
+    rem0.mode = "VOXEL"
+    rem0.voxel_size = 0.40
+    bpy.ops.object.modifier_apply(modifier="PreRemesh")
+
+    # Fill the hollow internal skull & collapse the hollow mouth cavity via TRUE Boolean UNION!
+    # Core 1: Solid cranium core filling the interior skull cavity cleanly up under the crown
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=20, radius=1.0, location=(0.0, -2.5, 9.2))
     core1 = bpy.context.active_object
-    core1.scale = (11.5, 11.5, 6.8)
+    core1.scale = (12.0, 12.2, 8.6)
     bpy.ops.object.transform_apply(scale=True)
 
-    # Core 2: Recessed inner-mouth / under-snout tapered plug (leaves ~1.5mm sculpted lip shadow,
-    # collapses the deep hollow roof of the mouth into a gentle printable 45-deg slope!)
+    # Core 2: Recessed inner-mouth / under-snout tapered cone (leaves ~1.5mm sculpted lip shadow,
+    # collapses the deep hollow mouth cavity into a gentle printable slope!)
     bpy.ops.mesh.primitive_cone_add(
-        vertices=32, radius1=10.5, radius2=7.2, depth=9.5, location=(0.0, -9.2, 4.75)
+        vertices=32, radius1=11.5, radius2=7.8, depth=12.5, location=(0.0, -9.2, 4.5)
     )
     core2 = bpy.context.active_object
 
-    # Core 3: Tapered sand-dune collar around the base/neck so chin & cheeks rest cleanly on sand
+    # Core 3: Tall tapered sand-dune collar extending well below Z=0 so even after 8-deg nose-up tilt
+    # the entire footprint embeds solidly into the Z=7.0mm hex deck (ZERO air gap under chin!)
     bpy.ops.mesh.primitive_cone_add(
-        vertices=32, radius1=18.2, radius2=13.5, depth=5.2, location=(0.0, -1.5, 2.2)
+        vertices=32, radius1=19.8, radius2=13.8, depth=9.5, location=(0.0, -1.8, 0.2)
     )
     core3 = bpy.context.active_object
 
-    # Join all 3 solid plugs into Sphinx BEFORE voxel remesh (Voxel Remesh fuses them seamlessly
-    # and automatically destroys ALL internal voids/hollow pockets!)
-    bpy.ops.object.select_all(action="DESELECT")
-    for ob in (sphinx, core1, core2, core3):
-        ob.select_set(True)
-    bpy.context.view_layer.objects.active = sphinx
-    bpy.ops.object.join()
+    for plug in (core1, core2, core3):
+        core.apply_bool(sphinx, plug, "UNION")
+        core.delete_obj(plug)
 
-    # Fine 0.38mm Voxel Remesh -> continuous topology
+    # Fine 0.38mm Voxel Remesh -> seamless fused silky topology
+    bpy.context.view_layer.objects.active = sphinx
+    sphinx.select_set(True)
     rem = sphinx.modifiers.new("SolidRemesh", "REMESH")
     rem.mode = "VOXEL"
     rem.voxel_size = 0.38
@@ -498,17 +505,31 @@ def build_solid_smooth_sphinx(Z_DECK, sx, sy, scale_xy=0.72, scale_z=0.76, yaw_d
     dec.ratio = 0.20
     bpy.ops.object.modifier_apply(modifier="SilkyDecimate")
 
-    # Scale, gentle 8 deg nose-up tilt (further reduces under-chin overhang!), yaw toward courtyard
+    # Scale, gentle 8 deg nose-up tilt, yaw toward courtyard, and slice bottom flat at Z=Z_DECK-2.0
+    # so 100% of the tilted base embeds deeply into the Z=7.0mm hex deck with ZERO air gap!
     bm = bmesh.new()
     bm.from_mesh(sphinx.data)
     bmesh.ops.scale(bm, vec=(scale_xy, scale_xy, scale_z), verts=bm.verts)
     bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.radians(-8.0), 3, "X"))
     bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.radians(yaw_deg), 3, "Z"))
-    min_z2 = min(v.co.z for v in bm.verts)
+    # Position so top of Sphinx sits cleanly ~16mm above Z_DECK while base plunges below Z_DECK
+    max_z2 = max(v.co.z for v in bm.verts)
+    z_shift = (Z_DECK + 16.0) - max_z2
     for v in bm.verts:
         v.co.x += sx
         v.co.y += sy
-        v.co.z = v.co.z - min_z2 + Z_DECK - 1.0
+        v.co.z += z_shift
+    # Trim anything plunging below Z=2.0mm so it stays cleanly inside the 7.0mm hex slab
+    bmesh.ops.bisect_plane(
+        bm,
+        geom=bm.verts[:] + bm.edges[:] + bm.faces[:],
+        plane_co=(0, 0, 2.0),
+        plane_no=(0, 0, 1),
+        clear_inner=True,
+    )
+    open_bot = [e for e in bm.edges if e.is_boundary]
+    if open_bot:
+        bmesh.ops.holes_fill(bm, edges=open_bot, sides=0)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     bm.to_mesh(sphinx.data)
     bm.free()
@@ -564,7 +585,6 @@ def build_sphinx_pyramid_option():
     bm_s = bmesh.new()
     bm_s.from_mesh(sphinx.data)
     bmesh.ops.triangulate(bm_s, faces=bm_s.faces)
-    bmesh.ops.remove_doubles(bm_s, verts=bm_s.verts, dist=0.01)
     bmesh.ops.recalc_face_normals(bm_s, faces=bm_s.faces)
     bm_s.to_mesh(sphinx.data)
     bm_s.free()
