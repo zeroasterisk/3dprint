@@ -458,14 +458,68 @@
       91.8,
       16.4
     ],
-    "title": "Fields Hex (Wheat)",
+    "title": "Fields Hex (Wheat) \u2014 Original",
     "category": "Terrain Biomes",
     "qty": 4,
     "color": "#dca828",
-    "filament": "Golden Yellow",
+    "filament": "Golden Yellow / Tan",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "Sweeping curved wheat furrows, 45\u00b0 gabled barn, grain silo & haystacks."
+    "desc": "Original subtle curved wheat furrows (1.6mm), small gabled barn, silo & haystacks."
+  },
+  {
+    "file": "Hex_Fields_Opt_Windmill.stl",
+    "tris": 2932,
+    "size_kb": 143.2,
+    "dims": [
+      79.5,
+      91.8,
+      26.2
+    ],
+    "title": "Fields Hex (Wheat) \u2014 Option 1: Windmill & Sheaves",
+    "category": "Terrain Biomes",
+    "qty": 4,
+    "color": "#d6b66c",
+    "filament": "Tan / Golden Yellow",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Support-free octagonal windmill tower with 45\u00b0 embossed X-sails, 6 hourglass bundled wheat sheaves, 2-on-1 rolled hay bale pyramid, and deep 3.6mm patchwork furrows."
+  },
+  {
+    "file": "Hex_Fields_Opt_Patchwork.stl",
+    "tris": 2982,
+    "size_kb": 145.7,
+    "dims": [
+      79.5,
+      91.8,
+      14.6
+    ],
+    "title": "Fields Hex (Wheat) \u2014 Option 2: Aerial Patchwork & Hay Bales",
+    "category": "Terrain Biomes",
+    "qty": 4,
+    "color": "#d6b66c",
+    "filament": "Tan / Golden Yellow",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Zero buildings so player Settlements & Cities pop: 4 contrasting-angle deep 3.8mm wheat plots separated by raised farm lanes, 2 stacked rolled hay bale pyramids, and 5 wheat sheaves."
+  },
+  {
+    "file": "Hex_Fields_Opt_BarnFarmstead.stl",
+    "tris": 2932,
+    "size_kb": 143.2,
+    "dims": [
+      79.5,
+      91.8,
+      21.8
+    ],
+    "title": "Fields Hex (Wheat) \u2014 Option 3: Barn & Banded Silo",
+    "category": "Terrain Biomes",
+    "qty": 4,
+    "color": "#d6b66c",
+    "filament": "Tan / Golden Yellow",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Upgraded bold gabled granary barn with embossed door, tall banded domed grain silo, stacked rolled hay bale pyramid, wheat sheaves, and deep angled patchwork wheat plots."
   },
   {
     "file": "Hex_Forest.stl",
