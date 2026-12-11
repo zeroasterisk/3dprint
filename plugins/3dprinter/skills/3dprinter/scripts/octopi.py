@@ -230,30 +230,33 @@ def cmd_eta(args, cfg):
 
 
 def _infer_spool_from_filename(name):
-    low = name.lower()
-    if any(k in low for k in ("tan", "sand", "beige")):
+    import re
+    tokens = set(re.findall(r"[a-z0-9]+", name.lower()))
+    if tokens & {"tan", "sand", "beige"}:
         return ("tan_sand", "Tan / Sand PLA (light beige/off-white)")
-    if "orange" in low:
+    if "orange" in tokens:
         return ("orange", "Orange PLA")
-    if "green" in low:
+    if "silk" in tokens and (tokens & {"yellow", "green"}):
+        return ("silk_yellow_green", "Silk Two-Tone Yellow/Green PLA")
+    if "green" in tokens:
         return ("dark_green", "Green PLA")
-    if "black" in low:
+    if "black" in tokens:
         return ("black", "Black PLA")
-    if any(k in low for k in ("white", "ivory")):
+    if tokens & {"white", "ivory"}:
         return ("white", "White / Ivory PLA")
-    if "red" in low:
+    if tokens & {"red", "crimson"}:
         return ("bright_red", "Bright Red PLA")
-    if "blue" in low:
+    if tokens & {"blue", "navy"}:
         return ("matte_blue", "Matte Blue PLA")
-    if any(k in low for k in ("silver", "grey", "gray")):
+    if tokens & {"silver", "grey", "gray"}:
         return ("silver_grey", "Silver/Grey PLA")
-    if any(k in low for k in ("silk", "gold", "yellow")):
+    if tokens & {"silk", "gold", "yellow"}:
         return ("silk_gold", "Silk Gold / Yellow PLA")
     return ("", "")
 
 
-def _sync_octoguard_mandate(cfg, filename, spool_override=""):
-    """Best-effort, non-blocking POST /v1/mandate to OctoGuard if configured locally."""
+def _send_octoguard_handoff(cfg, filename, spool_override=""):
+    """Best-effort, non-blocking POST /v1/jobs/handoff before starting a print so OctoGuard enters Driver mode."""
     og_url = os.environ.get("OCTOGUARD_URL") or cfg.get("octoguard_url", "")
     og_tok = os.environ.get("OCTOGUARD_A2A_TOKEN") or cfg.get("octoguard_token", "")
     og_cfg_path = Path.home() / ".config" / "octoguard" / "config.json"
@@ -270,14 +273,17 @@ def _sync_octoguard_mandate(cfg, filename, spool_override=""):
     if spool_override and not code:
         code, desc = spool_override.strip().lower().replace(" ", "_"), spool_override.strip()
     payload = {
-        "expected_file": filename,
-        "notes": "Auto-synced by octopi.py upload --print",
+        "actor": "octopi_cli",
+        "source": "octopi_upload_print",
+        "file": filename,
+        "ttl_sec": 180,
+        "notes": "Pre-start Driver handoff from octopi.py upload --print",
     }
     if code:
-        payload["expected_spool"] = code
-        payload["expected_spool_desc"] = desc
+        payload["spool_id"] = code
+        payload["spool_desc"] = desc
     req = urllib.request.Request(
-        og_url.rstrip("/") + "/v1/mandate",
+        og_url.rstrip("/") + "/v1/jobs/handoff",
         data=json.dumps(payload).encode("utf-8"),
         headers={
             "Authorization": f"Bearer {og_tok}",
@@ -289,11 +295,11 @@ def _sync_octoguard_mandate(cfg, filename, spool_override=""):
         with urllib.request.urlopen(req, timeout=2.5) as resp:
             if resp.status == 200:
                 print(
-                    f"[octoguard] synced mandate: file={filename} spool={code or 'unchanged'}",
+                    f"[octoguard] Driver handoff registered: file={filename} spool={code or 'inferred'} (ttl=180s)",
                     file=sys.stderr,
                 )
     except Exception as exc:
-        print(f"[octoguard] mandate sync skipped: {exc}", file=sys.stderr)
+        print(f"[octoguard] Driver handoff skipped: {exc}", file=sys.stderr)
 
 
 def cmd_upload(args, cfg):
@@ -326,6 +332,10 @@ def cmd_upload(args, cfg):
     parts.append(f"\r\n--{boundary}--\r\n".encode("utf-8"))
     body = b"".join(parts)
 
+    # Register Driver handoff BEFORE starting the print so OctoGuard owns Layer 0 with zero race condition!
+    if args.print_now:
+        _send_octoguard_handoff(cfg, fpath.name, getattr(args, "spool", "") or "")
+
     st, data = api_request(
         cfg,
         "POST",
@@ -335,8 +345,6 @@ def cmd_upload(args, cfg):
         timeout=120,
     )
     print(json.dumps(data, indent=2) if isinstance(data, dict) else data)
-    if st in (200, 201) and args.print_now:
-        _sync_octoguard_mandate(cfg, fpath.name, getattr(args, "spool", "") or "")
     return 0 if st in (200, 201) else 1
 
 
