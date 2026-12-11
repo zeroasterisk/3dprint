@@ -8,13 +8,15 @@
 
 ## Live Print & Loaded Spool
 
-- **Loaded Spool:** **Bright Red PLA** (`210 °C`, bed `65 °C → 60 °C`, `100%` flow, `90%` fan, `xy_offset = -0.10 mm`).
-- **Active Print (Dec 10, 2026 ~16:30 EST):** `ASX2_Red_10x_Ketchup_Spirals.gcode` (`3h 13m`, `~30.2 g`, `0.20 mm` layers, `3` walls, `25%` gyroid, `xy_offset = -0.10 mm`, `--brim 0`, compact `5 × 2` center-bed cluster) — **`10×` Red Ketchup Spirals (`Spirale_20mm_V2` at `100%` scale, 5 per bottle, Blender BVH-verified `0` hits & `0.33–0.45 mm` total clearance inside `Flasche_V2`)**. ETA **~7:43 PM EST**.
-- **Next Action:** After `10×` Red Ketchup Spirals finish (~7:43 PM EST), swap to **White / Ivory PLA** (Pasta Bowl + `2×` Ketchup Bottle Caps + Catan White Player Set) OR **Yellow PLA** (`4× Hex_Fields` overnight + WT Yellow Set) OR **Blue PLA** (WT Blue Set + 2nd Pasta Box).
+- **Loaded Spool:** **Tan / Sand PLA** (`210 °C`, bed `65 °C → 60 °C`, `100%` flow, `90%` fan, `xy_offset = -0.10 mm`).
+- **Active Print (Dec 10, 2026 ~23:04 EST):** `ASX2_Tan_Desert_4Fields_Variety.gcode` (`14h 21m`, `~119.5 g`, `0.16 mm` layers, `--preset interlock --brim 0`, `5` hexes) — **Catan Tan Variety Pack**: **`1×` `Hex_Desert_Opt_SphinxPyramid.stl`** + **`1×` `Hex_Fields_Opt_Windmill.stl`** + **`1×` `Hex_Fields_Opt_BarnFarmstead.stl`** + **`2×` `Hex_Fields_Opt_Patchwork.stl`**! ETA **~1:25 PM EST tomorrow**.
+- **Next Action:** After Tan finishes (~1:25 PM tomorrow), swap to **White / Ivory PLA** (Pasta Bowl + `2×` Ketchup Bottle Caps + Catan White Player Set / WT White Set) OR **Dark Green / Lime Green / Terracotta PLA** for remaining Catan hexes.
 
 ---
 
 ## Completed
+
+- [x] **Food — `10×` Red Ketchup Spirals (`Spirale_20mm_V2`, `100%` scale, 5 per bottle)** (`3h 41m`, `~30.2 g`, Bright Red PLA `210 °C`, `0.20 mm`, `3` walls, `25%` gyroid, `xy_offset = -0.10 mm`, `--brim 0` → **100% of Red COMPLETE!**).
 
 - [x] **Food + Wandering Towers — `2×` Red Ketchup Bottles (`Flasche_V2`) + Full Wandering Towers Red Player Set (`5×` Wizards v3 + `6×` Clamshell Potions)** (`15h 42m`, `~151.0 g`, Bright Red PLA `210 °C`, `0.20 mm`, `--brim 4 --bottom-layers 10`, `68°` tree supports → **100% of Red COMPLETE!**).
 
