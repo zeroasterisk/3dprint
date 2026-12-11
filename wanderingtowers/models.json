@@ -183,27 +183,27 @@
   },
   {
     "file": "Tower_Raven_Vaulted.stl",
-    "tris": 49152,
-    "size_kb": 2400.1,
+    "tris": 48712,
+    "size_kb": 2378.6,
     "dims": [
       65.0,
       65.0,
       40.7
     ],
-    "title": "Raven Tower (Thick / Vaulted Ceiling)",
+    "title": "Raven Tower v2 (2.65mm Walls / True 44° Vault)",
     "category": "Towers (Reinforced)",
     "color": "#c9a97c"
   },
   {
     "file": "Tower_Plain_Vaulted.stl",
-    "tris": 49074,
-    "size_kb": 2396.3,
+    "tris": 48772,
+    "size_kb": 2381.5,
     "dims": [
       65.0,
       65.0,
       40.7
     ],
-    "title": "Plain Tower (Thick / Vaulted Ceiling)",
+    "title": "Plain Tower v2 (2.65mm Walls / True 44° Vault)",
     "category": "Towers (Reinforced)",
     "color": "#c9a97c"
   },

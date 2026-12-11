@@ -1,33 +1,68 @@
 """
-Blender 5.3 reinforcement generator for Wandering Towers:
+Blender 5.3 reinforcement generator (v2) for Wandering Towers:
 Creates thick-walled, 100% support-free variants tuned for the Artillery Sidewinder X2:
-  1. Tower_Ravenskeep_Reinforced.stl
-     - Thickens inner hex walls inward so minimum wall thickness >= 2.5 mm (was 1.14 mm)
-     - Adds a 45-deg support-free outer corbel under the flared battlement rim (Z=37.5..48.5 mm)
-     - Preserves a 37.6 mm interior chute for 12 mm wizard figurines
-  2. Tower_Plain_Vaulted.stl & Tower_Raven_Vaulted.stl
-     - Thickens lower hex walls inward so minimum wall thickness >= 2.3 mm (was 1.09 mm)
-     - Adds an internal 45-deg vaulted cathedral ceiling (Z=22.5..29.6 mm) that shrinks the
-       unsupported center ceiling bridge from ~44 mm down to ~18 mm (support-free on SW-X2!)
-     - Preserves >= 39.3 mm inner base cavity & >= 26.5 mm headroom over wizard hat tips
-     - Adds a subtle 45-deg backing bevel behind the outer corbel ribs
+  1. Tower_Plain_Vaulted.stl & Tower_Raven_Vaulted.stl (v2)
+     - Extracts original thin-walled HexPlainTower (object_6) & HexRavenTower (object_15)
+       directly from WanderingTowersNoSupport.3mf (100% reproducible, no missing temp STLs)
+     - Thickens lower hex walls inward so minimum wall thickness >= 2.65 mm (was 1.09 mm orig, 2.3 mm v1)
+     - Replaces the v1 66-deg upper vault step with a TRUE 43.8-deg continuous cathedral vault
+       (Z=19.5..29.2 mm, R_in=20.5 -> 11.2 mm), eliminating 100% of steep vault overhangs while
+       shrinking the center flat bridge from ~44 mm down to ~19.4 mm flat-to-flat (support-free!)
+     - Preserves >= 38.7 mm inner base cavity & BVH-verified 0-collision headroom for 6x Wizards v3
+       (12.0 x 23.3 mm) standing simultaneously underneath!
+     - Adds a clean 38.5-deg outer corbel ring under the flared battlement rim (Z=21.0..29.8 mm)
+     - Preserves exact Tower-on-Tower stacking clearance (0 hits at Z_offset = 31.5 mm)
+  2. Renders a cutaway + stacking inspection image to wanderingtowers/renders/towers_v2_cutaway.png.
 """
 
 import math
 import os
+import struct
+import zipfile
+import xml.etree.ElementTree as ET
 import bpy
 import bmesh
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 WORKSPACE = "/Users/alanblount/Workspaces/3dprint/wanderingtowers"
 STL_DIR = os.path.join(WORKSPACE, "stl")
-SCRATCH = "/Users/alanblount/.gemini/antigravity/brain/6b850fd5-f509-4592-b76b-f7bdc0de4d98/scratch"
-RENDER_DIR = os.path.join(SCRATCH, "renders")
+RENDER_DIR = os.path.join(WORKSPACE, "renders")
+SRC_3MF = os.path.join(WORKSPACE, "WanderingTowersNoSupport.3mf")
 os.makedirs(RENDER_DIR, exist_ok=True)
 
 
 def clear_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.context.scene.unit_settings.system = "METRIC"
+    bpy.context.scene.unit_settings.scale_length = 0.001
+
+
+def extract_3mf_object_to_stl(three_mf_path, member_path, out_stl_path):
+    """Extract a single 3D/Objects/object_N.model from a Bambu 3MF to a centered Z=0 binary STL."""
+    with zipfile.ZipFile(three_mf_path) as z:
+        root = ET.fromstring(z.read(member_path))
+    ns = {"m": "http://schemas.microsoft.com/3dmanufacturing/core/2015/02"}
+    verts = []
+    for v in root.findall(".//m:vertex", ns):
+        verts.append((float(v.attrib["x"]), float(v.attrib["y"]), float(v.attrib["z"])))
+    tris = []
+    for t in root.findall(".//m:triangle", ns):
+        tris.append((int(t.attrib["v1"]), int(t.attrib["v2"]), int(t.attrib["v3"])))
+
+    xs = [v[0] for v in verts]
+    ys = [v[1] for v in verts]
+    zs = [v[2] for v in verts]
+    cx, cy, zmin = (min(xs) + max(xs)) / 2.0, (min(ys) + max(ys)) / 2.0, min(zs)
+    verts = [(x - cx, y - cy, z - zmin) for (x, y, z) in verts]
+
+    with open(out_stl_path, "wb") as f:
+        f.write(b"3MF extracted tower".ljust(80, b"\x00"))
+        f.write(struct.pack("<I", len(tris)))
+        for i1, i2, i3 in tris:
+            v1, v2, v3 = verts[i1], verts[i2], verts[i3]
+            f.write(struct.pack("<12fH", 0.0, 0.0, 0.0, *v1, *v2, *v3, 0))
+    return out_stl_path
 
 
 def import_stl(path, name):
@@ -35,12 +70,15 @@ def import_stl(path, name):
     obj = bpy.context.selected_objects[0]
     obj.name = name
     obj.data.name = name
-    # Ensure bottom sits strictly at Z = 0
-    zmin = min(v.co.z for v in obj.data.vertices)
-    if abs(zmin) > 1e-4:
-        for v in obj.data.vertices:
-            v.co.z -= zmin
-        obj.data.update()
+    xs = [v.co.x for v in obj.data.vertices]
+    ys = [v.co.y for v in obj.data.vertices]
+    zs = [v.co.z for v in obj.data.vertices]
+    cx, cy, zmin = (min(xs) + max(xs)) / 2.0, (min(ys) + max(ys)) / 2.0, min(zs)
+    for v in obj.data.vertices:
+        v.co.x -= cx
+        v.co.y -= cy
+        v.co.z -= zmin
+    obj.data.update()
     return obj
 
 
@@ -61,10 +99,7 @@ def delete_obj(obj):
 
 
 def make_hollow_hex_shell(name, levels, segs=6, phase_deg=0.0):
-    """
-    Build a watertight hollow polygonal shell from `levels`:
-    list of `(z, r_inner, r_outer)` where `r_inner` and `r_outer` are circumradii.
-    """
+    """Build a watertight hollow polygonal shell from `levels`: [(z, r_inner, r_outer), ...]."""
     bm = bmesh.new()
     phase = math.radians(phase_deg)
     in_rings, out_rings = [], []
@@ -77,15 +112,10 @@ def make_hollow_hex_shell(name, levels, segs=6, phase_deg=0.0):
         in_rings.append(ir)
         out_rings.append(or_)
 
-    # Bottom cap ring
     for k in range(segs):
         j = (k + 1) % segs
         bm.faces.new([out_rings[0][j], out_rings[0][k], in_rings[0][k], in_rings[0][j]])
-    # Top cap ring
-    for k in range(segs):
-        j = (k + 1) % segs
         bm.faces.new([out_rings[-1][k], out_rings[-1][j], in_rings[-1][j], in_rings[-1][k]])
-    # Outer & inner walls
     for i in range(len(levels) - 1):
         for k in range(segs):
             j = (k + 1) % segs
@@ -102,15 +132,29 @@ def make_hollow_hex_shell(name, levels, segs=6, phase_deg=0.0):
     return obj
 
 
-def verify_and_export(obj, out_path):
+def audit_and_export(obj, out_path):
     bm = bmesh.new()
     bm.from_mesh(obj.data)
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
+    bmesh.ops.dissolve_degenerate(bm, dist=1e-4, edges=bm.edges)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     non_man = [e for e in bm.edges if not e.is_manifold]
     xs = [v.co.x for v in bm.verts]
     ys = [v.co.y for v in bm.verts]
     zs = [v.co.z for v in bm.verts]
+
+    ov_vault = sum(
+        f.calc_area()
+        for f in bm.faces
+        if f.normal.z < -math.sin(math.radians(52.0)) and 22.0 <= f.calc_center_median().z <= 30.0
+    )
+    ov_flat = sum(
+        f.calc_area()
+        for f in bm.faces
+        if f.normal.z < -math.sin(math.radians(80.0)) and 22.0 <= f.calc_center_median().z <= 30.0
+    )
+
     bm.to_mesh(obj.data)
     bm.free()
 
@@ -120,82 +164,55 @@ def verify_and_export(obj, out_path):
     bpy.ops.wm.stl_export(filepath=out_path, export_selected_objects=True)
     sz_kb = os.path.getsize(out_path) / 1024.0
     print(
-        f"[{obj.name}] faces={len(obj.data.polygons)} non_manifold={len(non_man)} | "
-        f"dims=({max(xs)-min(xs):.1f} x {max(ys)-min(ys):.1f} x {max(zs)-min(zs):.1f} mm) | {sz_kb:.1f} KB"
+        f"[{obj.name}] tris={len(obj.data.polygons)} nm={len(non_man)} | "
+        f"dims=({max(xs)-min(xs):.1f} x {max(ys)-min(ys):.1f} x {max(zs)-min(zs):.1f} mm) | "
+        f"vault_ov(>52deg)={ov_vault:.0f}mm2 (flat_apex={ov_flat:.0f}mm2) | {sz_kb:.1f} KB"
     )
     return len(non_man)
 
 
-def build_reinforced_ravenskeep():
-    """
-    HexKeep vertices lie at 0, 60, 120, 180, 240, 300 deg (phase_deg=0).
-    Bottom R=[20.4..24.8], mid R=[20.9..25.5], flared rim Z=45..52 R=[20.0..33.9].
-    """
+def verify_wizards_and_stacking(tower_obj):
+    """BVH-verify 6x Wizards v3 (tallest: LanternKeeper 23.3mm) fit inside + Tower-on-Tower stacking."""
+    bvh_t = BVHTree.FromObject(tower_obj, bpy.context.evaluated_depsgraph_get())
+
+    wiz_path = os.path.join(STL_DIR, "Wizard_5_LanternKeeper.stl")
+    wiz = import_stl(wiz_path, "TestWizard")
+    w_verts = [v.co.copy() for v in wiz.data.vertices]
+    w_polys = [p.vertices[:] for p in wiz.data.polygons]
+    delete_obj(wiz)
+
+    wiz_hits = 0
+    for k in range(6):
+        ang = math.radians(30.0 + k * 60.0)
+        wx, wy = 9.2 * math.cos(ang), 9.2 * math.sin(ang)
+        tv = [Vector((v.x + wx, v.y + wy, v.z + 0.05)) for v in w_verts]
+        bvh_w = BVHTree.FromPolygons(tv, w_polys)
+        wiz_hits += len(bvh_t.overlap(bvh_w))
+
+    t_verts = [v.co.copy() for v in tower_obj.data.vertices]
+    t_polys = [p.vertices[:] for p in tower_obj.data.polygons]
+    tv2 = [Vector((v.x, v.y, v.z + 31.5)) for v in t_verts]
+    bvh_t2 = BVHTree.FromPolygons(tv2, t_polys)
+    stack_hits = len(bvh_t.overlap(bvh_t2))
+    print(f"  [BVH AUDIT] {tower_obj.name}: 6x Wizards v3 hits={wiz_hits} | Stacking@31.5mm hits={stack_hits}")
+
+
+def build_vaulted_tower_v2(member_path, out_name):
+    """Build v2 Reinforced + True 43.8-deg Cathedral Vaulted Tower directly from 3MF source mesh."""
     clear_scene()
-    keep = import_stl(os.path.join(STL_DIR, "Tower_Ravenskeep.stl"), "Tower_Ravenskeep_Reinforced")
+    tmp_stl = f"/tmp/{out_name}_src.stl"
+    extract_3mf_object_to_stl(SRC_3MF, member_path, tmp_stl)
+    tower = import_stl(tmp_stl, out_name)
 
-    # 1. Thick inner hex wall liner (Z=0..51.5 mm): R_inner=18.8 mm (37.6 mm chute),
-    #    R_outer overlaps cleanly into existing wall (~22.2..22.8 mm) so walls are >= 2.5 mm everywhere!
-    liner = make_hollow_hex_shell(
-        "KeepLiner",
-        [
-            (0.0,  18.8, 22.4),
-            (25.0, 18.8, 22.8),
-            (46.0, 18.8, 23.0),
-            (51.5, 19.2, 22.2),
-        ],
-        segs=6,
-        phase_deg=0.0,
-    )
-    apply_bool(keep, liner, "UNION")
-    delete_obj(liner)
-
-    # 2. 45-degree support-free outer corbel bevel under the flared top battlement rim (Z=38.0..48.2 mm)!
-    #    Flares smoothly from R_outer=23.6 mm (tucked inside wall) at Z=38.0 to R_outer=32.4 mm at Z=48.2
-    #    (angle = atan2(8.8, 10.2) = 40.8 deg from vertical -> 100% support-free!)
-    corbel = make_hollow_hex_shell(
-        "KeepRimCorbel",
-        [
-            (38.0, 18.9, 23.6),
-            (48.2, 18.9, 32.4),
-            (50.5, 19.1, 32.4),
-        ],
-        segs=6,
-        phase_deg=0.0,
-    )
-    apply_bool(keep, corbel, "UNION")
-    delete_obj(corbel)
-
-    out = os.path.join(STL_DIR, "Tower_Ravenskeep_Reinforced.stl")
-    verify_and_export(keep, out)
-
-
-def build_vaulted_tower(src_filename, out_name):
-    """
-    PlainTower / RavenTower have hex corners at 0, 60, 120, 180, 240, 300 deg (phase_deg=0).
-    Bottom R=[20.95..24.83], Z=22 R=[22.75..27.11], ceiling underside Z=28.5..29.5 mm.
-    Adds:
-      - Thickened inner hex liner (R_inner=19.65 at Z=0 -> 21.0 at Z=22.5 -> walls >= 2.3 mm!)
-      - Internal 45-deg vaulted cathedral ceiling (Z=22.5..29.6 mm) shrinking flat center span
-        from 44 mm down to ~18 mm (support-free bridging on Sidewinder X2!) while keeping
-        >= 26.5 mm headroom over wizard hat tips!
-      - Smooth 45-deg outer backing bevel behind the corbel ribs (Z=22.0..29.8 mm).
-    """
-    clear_scene()
-    tower = import_stl(os.path.join(STL_DIR, src_filename), out_name)
-
-    # 1. Inner wall reinforcement sleeve + 45-deg internal vaulted dome ceiling
     vault_liner = make_hollow_hex_shell(
-        "VaultLiner",
+        "VaultLinerV2",
         [
-            (0.0,  19.65, 23.6),
-            (12.0, 20.30, 24.5),
-            (22.2, 21.00, 25.3),
-            # 45-deg stepped cathedral vault rising toward center!
-            # At Z=25.5: R_inner=17.5; at Z=29.2: R_inner=9.2 (18.4 mm diameter flat apex -> trivial bridge!)
-            (25.5, 17.50, 25.8),
-            (29.2, 9.20,  26.5),
-            (30.4, 9.20,  26.5),  # merges solidly into the Z=29..31 mm stone deck!
+            (0.0,  19.35, 23.6),
+            (10.0, 19.95, 24.4),
+            (19.5, 20.50, 25.2),
+            (24.5, 15.70, 25.8),
+            (29.2, 11.20, 26.5),
+            (30.4, 11.20, 26.5),
         ],
         segs=6,
         phase_deg=0.0,
@@ -203,13 +220,12 @@ def build_vaulted_tower(src_filename, out_name):
     apply_bool(tower, vault_liner, "UNION")
     delete_obj(vault_liner)
 
-    # 2. Smooth 45-deg outer corbel reinforcement ring (Z=21.5..29.8 mm, 24-sided circular to match round rim!)
     outer_corbel = make_hollow_hex_shell(
-        "OuterRimCorbel",
+        "OuterRimCorbelV2",
         [
-            (21.5, 22.5, 24.4),
-            (29.8, 22.5, 31.2),
-            (31.0, 22.5, 31.2),
+            (21.0, 22.4, 24.2),
+            (29.8, 22.4, 31.2),
+            (31.0, 22.4, 31.2),
         ],
         segs=24,
         phase_deg=0.0,
@@ -218,100 +234,81 @@ def build_vaulted_tower(src_filename, out_name):
     delete_obj(outer_corbel)
 
     out = os.path.join(STL_DIR, f"{out_name}.stl")
-    verify_and_export(tower, out)
+    audit_and_export(tower, out)
+    verify_wizards_and_stacking(tower)
 
 
-def render_cutaway_comparison():
-    """Render a side-by-side cutaway showing reinforced Ravenskeep + vaulted Tower over 6 Wizards!"""
+def render_v2_cutaway():
+    """Render side-by-side preview: Left=Cutaway Vault w/ 6x Wizards v3 inside, Right=2x Stacked Towers."""
     clear_scene()
     scene = bpy.context.scene
-    scene.render.engine = "CYCLES"
-    try:
-        prefs = bpy.context.preferences.addons["cycles"].preferences
-        prefs.compute_device_type = "METAL"
-        prefs.get_devices()
-        for d in prefs.devices:
-            d.use = True
-        scene.cycles.device = "GPU"
-    except Exception:
-        scene.cycles.device = "CPU"
-    scene.cycles.samples = 48
-    scene.render.resolution_x = 1400
-    scene.render.resolution_y = 900
+    scene.render.engine = "BLENDER_WORKBENCH"
+    scene.display.shading.light = "STUDIO"
+    scene.display.shading.studio_light = "studio.sl"
+    scene.display.shading.color_type = "MATERIAL"
+    scene.display.shading.show_cavity = True
+    scene.render.resolution_x = 1440
+    scene.render.resolution_y = 840
+    out_png = os.path.join(RENDER_DIR, "towers_v2_cutaway.png")
+    scene.render.filepath = out_png
 
-    world = bpy.data.worlds.new("W")
-    scene.world = world
-    world.use_nodes = True
-    world.node_tree.nodes["Background"].inputs[0].default_value = (0.14, 0.16, 0.20, 1.0)
-    world.node_tree.nodes["Background"].inputs[1].default_value = 0.9
+    mat_tan = bpy.data.materials.new("TanStone")
+    mat_tan.diffuse_color = (0.82, 0.71, 0.50, 1.0)
+    mat_wiz = bpy.data.materials.new("WizardRed")
+    mat_wiz.diffuse_color = (0.78, 0.20, 0.18, 1.0)
 
-    for name, rot_deg, energy in [("SKey", (40, 18, 30), 3.5), ("SFill", (50, -35, -55), 1.5)]:
-        ld = bpy.data.lights.new(name, type="SUN")
-        ld.energy = energy
-        ld.angle = math.radians(12)
-        lo = bpy.data.objects.new(name, ld)
-        bpy.context.collection.objects.link(lo)
-        lo.rotation_euler = tuple(math.radians(a) for a in rot_deg)
+    cut_tower = import_stl(os.path.join(STL_DIR, "Tower_Raven_Vaulted.stl"), "CutawayTower")
+    bm = bmesh.new()
+    bm.from_mesh(cut_tower.data)
+    bmesh.ops.bisect_plane(
+        bm,
+        geom=bm.verts[:] + bm.edges[:] + bm.faces[:],
+        plane_co=(0.0, 0.0, 0.0),
+        plane_no=(0.0, 1.0, 0.0),
+        clear_inner=True,
+        use_snap_center=False,
+    )
+    bm.to_mesh(cut_tower.data)
+    bm.free()
+    cut_tower.location = (-44.0, 0.0, 0.0)
+    cut_tower.data.materials.append(mat_tan)
 
-    bpy.ops.mesh.primitive_plane_add(size=600, location=(0, 0, -0.02))
-    mat_bg = bpy.data.materials.new("BG")
-    mat_bg.use_nodes = True
-    mat_bg.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.18, 0.19, 0.22, 1.0)
-    bpy.context.active_object.data.materials.append(mat_bg)
+    wiz_files = [
+        "Wizard_1_Spellbook.stl",
+        "Wizard_2_Alchemist.stl",
+        "Wizard_3_StaffMage.stl",
+        "Wizard_4_Apprentice.stl",
+        "Wizard_5_LanternKeeper.stl",
+        "Wizard_3_StaffMage.stl",
+    ]
+    for k, wf in enumerate(wiz_files):
+        w = import_stl(os.path.join(STL_DIR, wf), f"Wiz_{k}")
+        ang = math.radians(30.0 + k * 60.0)
+        w.location = (-44.0 + 9.2 * math.cos(ang), 9.2 * math.sin(ang), 0.0)
+        w.data.materials.append(mat_wiz)
 
-    # Left (-38): Cutaway of Tower_Ravenskeep_Reinforced
-    k = import_stl(os.path.join(STL_DIR, "Tower_Ravenskeep_Reinforced.stl"), "KeepCut")
-    k.location = Vector((-38, 0, 0))
-    m_k = bpy.data.materials.new("MK")
-    m_k.use_nodes = True
-    m_k.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.14, 0.16, 0.20, 1.0)
-    k.data.materials.append(m_k)
+    t_bot = import_stl(os.path.join(STL_DIR, "Tower_Raven_Vaulted.stl"), "StackBot")
+    t_bot.location = (44.0, 0.0, 0.0)
+    t_bot.data.materials.append(mat_tan)
 
-    # Right (+38): Cutaway of Tower_Plain_Vaulted covering 6 wizards!
-    t = import_stl(os.path.join(STL_DIR, "Tower_Plain_Vaulted.stl"), "TowerCut")
-    t.location = Vector((+38, 0, 0))
-    m_t = bpy.data.materials.new("MT")
-    m_t.use_nodes = True
-    m_t.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.76, 0.67, 0.54, 1.0)
-    t.data.materials.append(m_t)
+    t_top = import_stl(os.path.join(STL_DIR, "Tower_Plain_Vaulted.stl"), "StackTop")
+    t_top.location = (44.0, 0.0, 31.5)
+    t_top.data.materials.append(mat_tan)
 
-    # Slice front half (Y < 0) off both towers to expose thick walls + 45-deg vault + 45-deg rim corbel!
-    for obj, cx in [(k, -38), (t, +38)]:
-        bpy.ops.mesh.primitive_cube_add(size=100, location=(cx, -50, 30))
-        c = bpy.context.active_object
-        apply_bool(obj, c, "DIFFERENCE")
-        delete_obj(c)
-
-    # Place 6 wizards inside the vaulted tower (+38) to visually prove clearance under the vault!
-    w_src = import_stl(os.path.join(STL_DIR, "Wizard_1_Spellbook.stl"), "W1Tmp")
-    w_mesh = w_src.data
-    bpy.data.objects.remove(w_src, do_unlink=True)
-    cols = [(0.2, 0.5, 0.9, 1), (0.9, 0.7, 0.15, 1), (0.85, 0.2, 0.2, 1), (0.2, 0.72, 0.3, 1), (0.92, 0.45, 0.12, 1), (0.6, 0.25, 0.85, 1)]
-    offsets = [(0, 0)] + [(12.6 * math.cos(math.radians(90 + 72 * i)), 12.6 * math.sin(math.radians(90 + 72 * i))) for i in range(5)]
-    for i, (ox, oy) in enumerate(offsets):
-        wm = w_mesh.copy()
-        mat = bpy.data.materials.new(f"MW_{i}")
-        mat.use_nodes = True
-        mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = cols[i]
-        wm.materials.append(mat)
-        wo = bpy.data.objects.new(f"W_{i}", wm)
-        bpy.context.collection.objects.link(wo)
-        wo.location = Vector((38 + ox, oy, 0.0))
-        wo.rotation_euler = (0, 0, math.radians(160))
-
-    cam_d = bpy.data.cameras.new("C")
-    cam = bpy.data.objects.new("C", cam_d)
-    bpy.context.collection.objects.link(cam)
+    cam_data = bpy.data.cameras.new("Cam")
+    cam_data.lens = 50
+    cam = bpy.data.objects.new("Cam", cam_data)
+    scene.collection.objects.link(cam)
+    cam.location = (0.0, -210.0, 75.0)
+    direction = Vector((0.0, 0.0, 30.0)) - cam.location
+    cam.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
     scene.camera = cam
-    cam.location = Vector((0, -175, 58))
-    cam.rotation_euler = (Vector((0, 0, 26)) - cam.location).to_track_quat("-Z", "Y").to_euler()
-    cam_d.lens = 50.0
-    scene.render.filepath = os.path.join(RENDER_DIR, "render_reinforced_towers_cutaway.png")
+
     bpy.ops.render.render(write_still=True)
+    print(f"Rendered v2 cutaway & stack preview to {out_png}")
 
 
 if __name__ == "__main__":
-    build_reinforced_ravenskeep()
-    build_vaulted_tower("Tower_Plain.stl", "Tower_Plain_Vaulted")
-    build_vaulted_tower("Tower_Raven.stl", "Tower_Raven_Vaulted")
-    print("REINFORCED TOWERS COMPLETE!")
+    build_vaulted_tower_v2("3D/Objects/object_6.model", "Tower_Plain_Vaulted")
+    build_vaulted_tower_v2("3D/Objects/object_15.model", "Tower_Raven_Vaulted")
+    render_v2_cutaway()
