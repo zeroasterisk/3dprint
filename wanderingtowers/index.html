@@ -61,12 +61,21 @@
   </header>
   <main>
     <div class="wrap">
-      <h2>Reinforced Towers v2 — 2.65 mm Walls, True 44&deg; Support-Free Vault &amp; Stacking</h2>
-      <div class="card" style="margin-bottom:1.6rem;">
-        <img src="renders/towers_v2_cutaway.png" alt="Reinforced Towers v2 Cutaway & Stacking" onclick="openLB(this.src)" />
-        <div class="card-body">
-          <div class="card-title"><span class="pill">RECOMMENDED (V2 · 2.65 MM · 3 WALLS)</span>Plain Tower v2 (4&times;) &amp; Raven Tower v2 (5&times;) — Zero Supports</div>
-          <div class="card-desc"><strong>Left:</strong> Front cutaway showing <strong>&ge; 2.65 mm</strong> beefy hex walls (up from 1.09 mm original), a <strong>true 43.8&deg; continuous cathedral vault</strong> (eliminates the old 66&deg; overhang step; ~19.4 mm flat bridge apex), <strong>38.5&deg; outer rim corbel</strong>, and BVH-verified <strong>0-collision clearance for 6&times; Wizards v3</strong> simultaneously inside. <strong>Right:</strong> Two stacked v2 towers nesting dead-level (0 hits at Z = 31.5 mm). <strong>Print spec (Tan PLA, 0.20 mm, 3 walls, 15% gyroid, brimless):</strong> <code>~2h 44m · 27.0 g</code> per tower · <code>24h 44m · 243 g</code> for all 9 (recommended split: <code>5&times; Raven</code> overnight + <code>4&times; Plain</code>). Click image to zoom.</div>
+      <h2>Reinforced Towers v2 — 3-High Stacking Audit, True 44&deg; Vault &amp; Cutaway</h2>
+      <div class="gallery">
+        <div class="card">
+          <img src="renders/towers_3stack_audit.png" alt="3-High Tower Stack & Cutaway Joint Audit" onclick="openLB(this.src)" />
+          <div class="card-body">
+            <div class="card-title"><span class="pill">3-STACK VERIFIED</span>3-High Stack &amp; Cutaway Seating Audit</div>
+            <div class="card-desc"><strong>Left:</strong> 3 stacked v2 towers (Raven &rarr; Plain &rarr; Raven) seated at exact <code>Z = 0 / 31.55 / 63.10 mm</code> (identical to original to <code>0.01 mm</code>!). <strong>Right:</strong> Cutaway proving every tower rests dead-flat inside the battlements with zero wobble and full headroom over Wizards v3 on every floor.</div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="renders/towers_v2_cutaway.png" alt="Reinforced Towers v2 Cutaway & Stacking" onclick="openLB(this.src)" />
+          <div class="card-body">
+            <div class="card-title"><span class="pill">V2 · 2.65 MM · ZERO SUPPORTS</span>2-Wall Infill Core vs 3-Wall Solid</div>
+            <div class="card-desc"><strong>&ge; 2.65 mm</strong> beefy hex walls + <strong>true 43.8&deg; continuous cathedral vault</strong> (~19.4 mm flat apex bridge) + <strong>38.5&deg; outer rim corbel</strong>. Slice with <code>--walls 2 --infill 15</code> for lightweight infill-cored walls (<code>2h 31m · 23.6 g</code> per tower) or <code>--walls 3</code> for solid walls (<code>2h 44m · 27.0 g</code>). Click any image to zoom.</div>
+          </div>
         </div>
       </div>
 
@@ -147,8 +156,9 @@
     }
 
     const composedItems = [
-      { id: "asm_opt1", title: "Composed 3D: Option 1 (Clamshell + Wax Seal)", sub: "Interactive Explode + Flip · 2 Parts", category: "Interactive 2-Tone Assemblies" },
-      { id: "asm_opt2", title: "Composed 3D: Option 2 (Glass Frame + Belly)", sub: "Interactive Explode + Flip · 2 Parts", category: "Interactive 2-Tone Assemblies" },
+      { id: "asm_tower_stack", title: "Composed 3D: 3-Tower Stack (Raven → Plain → Raven)", sub: "Interactive Stack / Explode · 3 Towers", category: "Interactive Assemblies" },
+      { id: "asm_opt1", title: "Composed 3D: Option 1 (Clamshell + Wax Seal)", sub: "Interactive Explode + Flip · 2 Parts", category: "Interactive Assemblies" },
+      { id: "asm_opt2", title: "Composed 3D: Option 2 (Glass Frame + Belly)", sub: "Interactive Explode + Flip · 2 Parts", category: "Interactive Assemblies" },
     ];
 
     const explodeSlider = document.getElementById("explode");
@@ -159,6 +169,13 @@
       if (!asmState) return;
       const t = Number(explodeSlider.value) / 100.0;
       const gap = t * 18.0;
+      if (asmState.kind === "asm_tower_stack") {
+        const lift = t * 24.0;
+        asmState.t1.position.y = 0;
+        asmState.t2.position.y = 31.55 + lift;
+        asmState.t3.position.y = 63.10 + lift * 2.0;
+        return;
+      }
       if (asmState.kind === "asm_opt1") {
         // Both halves sit back-to-back around y = 0 in local group space
         asmState.topMesh.position.y = gap * 0.5;
@@ -190,6 +207,35 @@
       group.position.y = 14;
       root = group;
       scene.add(group);
+
+      if (kind === "asm_tower_stack") {
+        group.position.y = 0;
+        document.getElementById("title").textContent = "Composed 3-Tower Stack — Raven → Plain → Raven (v2)";
+        document.getElementById("dims").textContent = "65.0×65.0×103.8 mm stacked · Seated Z = 0 / 31.55 / 63.10 mm · Drag slider to stack/explode!";
+        const [gRav, gPln] = await Promise.all([
+          loadGeo("Tower_Raven_Vaulted.stl"),
+          loadGeo("Tower_Plain_Vaulted.stl"),
+        ]);
+        for (const g of [gRav, gPln]) {
+          g.rotateX(-Math.PI / 2); g.computeBoundingBox();
+          const c = new THREE.Vector3(); g.boundingBox.getCenter(c);
+          g.translate(-c.x, -g.boundingBox.min.y, -c.z); g.computeVertexNormals();
+        }
+        const m1 = new THREE.MeshStandardMaterial({ color: 0xd4b483, roughness: 0.42, metalness: 0.08 });
+        const m2 = new THREE.MeshStandardMaterial({ color: 0xc29f6d, roughness: 0.42, metalness: 0.08 });
+        const m3 = new THREE.MeshStandardMaterial({ color: 0xdcc092, roughness: 0.42, metalness: 0.08 });
+        const t1 = new THREE.Mesh(gRav, m1);
+        const t2 = new THREE.Mesh(gPln, m2);
+        const t3 = new THREE.Mesh(gRav.clone(), m3);
+        group.add(t1, t2, t3);
+        asmState = { kind, group, t1, t2, t3, flipped: false };
+        explodeSlider.value = 0;
+        updateAssemblyPose();
+        camera.position.set(95, 92, 120);
+        controls.target.set(0, 50, 0);
+        controls.update();
+        return;
+      }
 
       if (kind === "asm_opt1") {
         document.getElementById("title").textContent = "Composed Option 1 — Two-Half Clamshell + Wax Seal";
@@ -257,8 +303,7 @@
     (function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
     const models = await fetch("models.json").then(r => r.json());
     const list = document.getElementById("list");
-    const defaultModel = models.find(m => m.file === "Tower_Raven_Vaulted.stl") || models[0];
-    let active = defaultModel ? defaultModel.file : "asm_opt1";
+    let active = "asm_tower_stack";
 
     function renderList() {
       list.innerHTML = "";
@@ -297,7 +342,7 @@
       renderer.setSize(vp.clientWidth, vp.clientHeight);
     });
     renderList();
-    if (defaultModel) { loadSingle(defaultModel); } else { loadComposed("asm_opt1"); }
+    loadComposed("asm_tower_stack");
   </script>
 </body>
 </html>
