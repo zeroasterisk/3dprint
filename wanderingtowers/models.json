@@ -1,5 +1,44 @@
 [
   {
+    "file": "Tower_Raven_Vaulted.stl",
+    "tris": 48712,
+    "size_kb": 2378.6,
+    "dims": [
+      65.0,
+      65.0,
+      40.7
+    ],
+    "title": "Raven Tower v2 (2.65mm Walls / True 44\u00b0 Vault)",
+    "category": "Towers (Reinforced)",
+    "color": "#c9a97c"
+  },
+  {
+    "file": "Tower_Plain_Vaulted.stl",
+    "tris": 48772,
+    "size_kb": 2381.5,
+    "dims": [
+      65.0,
+      65.0,
+      40.7
+    ],
+    "title": "Plain Tower v2 (2.65mm Walls / True 44\u00b0 Vault)",
+    "category": "Towers (Reinforced)",
+    "color": "#c9a97c"
+  },
+  {
+    "file": "Tower_Ravenskeep_Reinforced.stl",
+    "tris": 61434,
+    "size_kb": 2999.8,
+    "dims": [
+      67.9,
+      61.2,
+      60.1
+    ],
+    "title": "Ravenskeep (Thick / Zero-Support)",
+    "category": "Towers (Reinforced)",
+    "color": "#2c2f36"
+  },
+  {
     "file": "Potion_Opt1_Full_Half.stl",
     "tris": 2772,
     "size_kb": 135.4,
@@ -9,7 +48,7 @@
       4.2
     ],
     "title": "Potion Opt 1: Full Half (Player Color)",
-    "category": "Potions — Opt 1 (Clamshell)",
+    "category": "Potions \u2014 Opt 1 (Clamshell)",
     "color": "#c9df2d"
   },
   {
@@ -22,7 +61,7 @@
       3.5
     ],
     "title": "Potion Opt 1: Empty Half (Wax-Seal Window)",
-    "category": "Potions — Opt 1 (Clamshell)",
+    "category": "Potions \u2014 Opt 1 (Clamshell)",
     "color": "#9aa4b2"
   },
   {
@@ -35,7 +74,7 @@
       4.2
     ],
     "title": "Potion Opt 1: 6x Player Set (Full Halves)",
-    "category": "Potions — Opt 1 (Clamshell)",
+    "category": "Potions \u2014 Opt 1 (Clamshell)",
     "color": "#c9df2d"
   },
   {
@@ -48,7 +87,7 @@
       5.6
     ],
     "title": "Potion Opt 2: Neutral Glass Frame",
-    "category": "Potions — Opt 2 (Frame + Belly)",
+    "category": "Potions \u2014 Opt 2 (Frame + Belly)",
     "color": "#9aa4b2"
   },
   {
@@ -61,7 +100,7 @@
       4.4
     ],
     "title": "Potion Opt 2: Colored Liquid Insert",
-    "category": "Potions — Opt 2 (Frame + Belly)",
+    "category": "Potions \u2014 Opt 2 (Frame + Belly)",
     "color": "#c9df2d"
   },
   {
@@ -74,7 +113,7 @@
       4.4
     ],
     "title": "Potion Opt 2: 6x Player Set (Liquid Inserts)",
-    "category": "Potions — Opt 2 (Frame + Belly)",
+    "category": "Potions \u2014 Opt 2 (Frame + Belly)",
     "color": "#c9df2d"
   },
   {
@@ -167,45 +206,6 @@
     "title": "Wizards v3: Full 6-Player Set (30x = 6x5)",
     "category": "Wizards v3 (Silk-PLA Hardened)",
     "color": "#7c6cf6"
-  },
-  {
-    "file": "Tower_Ravenskeep_Reinforced.stl",
-    "tris": 61434,
-    "size_kb": 2999.8,
-    "dims": [
-      67.9,
-      61.2,
-      60.1
-    ],
-    "title": "Ravenskeep (Thick / Zero-Support)",
-    "category": "Towers (Reinforced)",
-    "color": "#2c2f36"
-  },
-  {
-    "file": "Tower_Raven_Vaulted.stl",
-    "tris": 48712,
-    "size_kb": 2378.6,
-    "dims": [
-      65.0,
-      65.0,
-      40.7
-    ],
-    "title": "Raven Tower v2 (2.65mm Walls / True 44° Vault)",
-    "category": "Towers (Reinforced)",
-    "color": "#c9a97c"
-  },
-  {
-    "file": "Tower_Plain_Vaulted.stl",
-    "tris": 48772,
-    "size_kb": 2381.5,
-    "dims": [
-      65.0,
-      65.0,
-      40.7
-    ],
-    "title": "Plain Tower v2 (2.65mm Walls / True 44° Vault)",
-    "category": "Towers (Reinforced)",
-    "color": "#c9a97c"
   },
   {
     "file": "Tower_Hex_Cap.stl",
