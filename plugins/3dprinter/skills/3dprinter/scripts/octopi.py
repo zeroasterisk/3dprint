@@ -229,6 +229,73 @@ def cmd_eta(args, cfg):
     return 0
 
 
+def _infer_spool_from_filename(name):
+    low = name.lower()
+    if any(k in low for k in ("tan", "sand", "beige")):
+        return ("tan_sand", "Tan / Sand PLA (light beige/off-white)")
+    if "orange" in low:
+        return ("orange", "Orange PLA")
+    if "green" in low:
+        return ("dark_green", "Green PLA")
+    if "black" in low:
+        return ("black", "Black PLA")
+    if any(k in low for k in ("white", "ivory")):
+        return ("white", "White / Ivory PLA")
+    if "red" in low:
+        return ("bright_red", "Bright Red PLA")
+    if "blue" in low:
+        return ("matte_blue", "Matte Blue PLA")
+    if any(k in low for k in ("silver", "grey", "gray")):
+        return ("silver_grey", "Silver/Grey PLA")
+    if any(k in low for k in ("silk", "gold", "yellow")):
+        return ("silk_gold", "Silk Gold / Yellow PLA")
+    return ("", "")
+
+
+def _sync_octoguard_mandate(cfg, filename, spool_override=""):
+    """Best-effort, non-blocking POST /v1/mandate to OctoGuard if configured locally."""
+    og_url = os.environ.get("OCTOGUARD_URL") or cfg.get("octoguard_url", "")
+    og_tok = os.environ.get("OCTOGUARD_A2A_TOKEN") or cfg.get("octoguard_token", "")
+    og_cfg_path = Path.home() / ".config" / "octoguard" / "config.json"
+    if (not og_url or not og_tok) and og_cfg_path.exists():
+        try:
+            og_cfg = json.loads(og_cfg_path.read_text())
+            og_url = og_url or og_cfg.get("url", "")
+            og_tok = og_tok or og_cfg.get("token", "")
+        except Exception:
+            pass
+    if not og_url or not og_tok:
+        return
+    code, desc = _infer_spool_from_filename(spool_override or filename)
+    if spool_override and not code:
+        code, desc = spool_override.strip().lower().replace(" ", "_"), spool_override.strip()
+    payload = {
+        "expected_file": filename,
+        "notes": "Auto-synced by octopi.py upload --print",
+    }
+    if code:
+        payload["expected_spool"] = code
+        payload["expected_spool_desc"] = desc
+    req = urllib.request.Request(
+        og_url.rstrip("/") + "/v1/mandate",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {og_tok}",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=2.5) as resp:
+            if resp.status == 200:
+                print(
+                    f"[octoguard] synced mandate: file={filename} spool={code or 'unchanged'}",
+                    file=sys.stderr,
+                )
+    except Exception as exc:
+        print(f"[octoguard] mandate sync skipped: {exc}", file=sys.stderr)
+
+
 def cmd_upload(args, cfg):
     fpath = Path(args.file)
     if not fpath.is_file():
@@ -268,6 +335,8 @@ def cmd_upload(args, cfg):
         timeout=120,
     )
     print(json.dumps(data, indent=2) if isinstance(data, dict) else data)
+    if st in (200, 201) and args.print_now:
+        _sync_octoguard_mandate(cfg, fpath.name, getattr(args, "spool", "") or "")
     return 0 if st in (200, 201) else 1
 
 
@@ -381,6 +450,7 @@ def main():
     p_up.add_argument("--folder", default="alan", help="Target folder on OctoPi (default: alan)")
     p_up.add_argument("--select", action="store_true", help="Select file after upload")
     p_up.add_argument("--print", dest="print_now", action="store_true", help="Start printing immediately")
+    p_up.add_argument("--spool", default="", help="Optional spool color override for OctoGuard mandate sync")
 
     p_job = sub.add_parser("job", help="Control active print job")
     p_job.add_argument("action", choices=["start", "pause", "resume", "cancel"])
