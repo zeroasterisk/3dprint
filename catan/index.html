@@ -535,12 +535,15 @@
     const modelList = document.getElementById("modelList");
     const searchInput = document.getElementById("searchInput");
 
+    let showArchived = false;
+
     function renderCats() {
+      const visibleCount = models.filter((m) => showArchived || !m.archived).length;
       catPills.innerHTML = "";
       for (const c of categories) {
         const b = document.createElement("button");
         b.className = "cat-btn" + (c === activeCat ? " active" : "");
-        b.textContent = c === "All" ? `All (${models.length})` : c;
+        b.textContent = c === "All" ? `All (${visibleCount})` : c;
         b.onclick = () => { activeCat = c; renderCats(); renderList(); };
         catPills.appendChild(b);
       }
@@ -550,16 +553,18 @@
       const q = searchInput.value.trim().toLowerCase();
       modelList.innerHTML = "";
       const filtered = models.filter((m) =>
+        (showArchived || !m.archived) &&
         (activeCat === "All" || m.category === activeCat) &&
         (!q || m.title.toLowerCase().includes(q) || m.file.toLowerCase().includes(q) || m.category.toLowerCase().includes(q))
       );
       for (const m of filtered) {
         const div = document.createElement("div");
         div.className = "model-item" + (m.file === activeFile ? " active" : "");
+        if (m.archived) div.style.opacity = "0.55";
         div.innerHTML = `
           <span class="swatch" style="background:${m.color}"></span>
           <div class="m-info">
-            <div class="m-title">${m.title}</div>
+            <div class="m-title">${m.title}${m.archived ? " (Archived)" : ""}</div>
             <div class="m-sub">${m.dims[0]}×${m.dims[1]}×${m.dims[2]} mm · ${m.category}</div>
           </div>
           <span class="m-qty">${m.qty > 0 ? "×" + m.qty : "OPT"}</span>
@@ -570,6 +575,14 @@
           loadModel(m);
         };
         modelList.appendChild(div);
+      }
+      const archCount = models.filter((m) => m.archived).length;
+      if (archCount > 0) {
+        const foot = document.createElement("div");
+        foot.style.cssText = "padding:0.65rem 0.5rem;border-top:1px solid rgba(255,255,255,0.08);margin-top:0.5rem;font-size:0.76rem;color:#93a0b8;";
+        foot.innerHTML = `<label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;"><input type="checkbox" ${showArchived ? "checked" : ""}/> Show archived / unpicked (${archCount})</label>`;
+        foot.querySelector("input").onchange = (e) => { showArchived = e.target.checked; renderCats(); renderList(); };
+        modelList.appendChild(foot);
       }
     }
 

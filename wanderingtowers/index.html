@@ -157,8 +157,7 @@
 
     const composedItems = [
       { id: "asm_tower_stack", title: "Composed 3D: 3-Tower Stack (Raven → Plain → Raven)", sub: "Interactive Stack / Explode · 3 Towers", category: "Interactive Assemblies" },
-      { id: "asm_opt1", title: "Composed 3D: Option 1 (Clamshell + Wax Seal)", sub: "Interactive Explode + Flip · 2 Parts", category: "Interactive Assemblies" },
-      { id: "asm_opt2", title: "Composed 3D: Option 2 (Glass Frame + Belly)", sub: "Interactive Explode + Flip · 2 Parts", category: "Interactive Assemblies" },
+      { id: "asm_opt1", title: "Composed 3D: 2-Tone Potion (Clamshell + Wax Seal)", sub: "Interactive Explode + Flip · 2 Parts", category: "Interactive Assemblies" },
     ];
 
     const explodeSlider = document.getElementById("explode");
@@ -304,12 +303,13 @@
     const models = await fetch("models.json").then(r => r.json());
     const list = document.getElementById("list");
     let active = "asm_tower_stack";
+    let showArchived = false;
 
     function renderList() {
       list.innerHTML = "";
       const h0 = document.createElement("div");
       h0.style.cssText = "font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--lime);padding:0.55rem 0.65rem 0.25rem;";
-      h0.textContent = "Interactive 2-Tone Assemblies";
+      h0.textContent = "Interactive Assemblies";
       list.appendChild(h0);
       for (const c of composedItems) {
         const d = document.createElement("div");
@@ -319,8 +319,10 @@
         list.appendChild(d);
       }
 
+      const visible = models.filter(m => showArchived || !m.archived);
+      const archCount = models.filter(m => m.archived).length;
       let lastCat = null;
-      for (const m of models) {
+      for (const m of visible) {
         if (m.category !== lastCat) {
           lastCat = m.category;
           const h = document.createElement("div");
@@ -330,9 +332,17 @@
         }
         const d = document.createElement("div");
         d.className = "item" + (m.file === active ? " active" : "");
-        d.innerHTML = `<span class="dot" style="background:${m.color}"></span><div><div style="font-size:0.84rem;font-weight:650;">${m.title}</div><div style="font-size:0.72rem;color:var(--muted);">${m.dims[0]}×${m.dims[1]}×${m.dims[2]} mm · ${m.size_kb} KB</div></div>`;
+        if (m.archived) d.style.opacity = "0.55";
+        d.innerHTML = `<span class="dot" style="background:${m.color}"></span><div><div style="font-size:0.84rem;font-weight:650;">${m.title}${m.archived ? " (Archived)" : ""}</div><div style="font-size:0.72rem;color:var(--muted);">${m.dims[0]}×${m.dims[1]}×${m.dims[2]} mm · ${m.size_kb} KB</div></div>`;
         d.onclick = () => { active = m.file; renderList(); loadSingle(m); };
         list.appendChild(d);
+      }
+      if (archCount > 0) {
+        const foot = document.createElement("div");
+        foot.style.cssText = "padding:0.65rem;border-top:1px solid var(--border);margin-top:0.5rem;font-size:0.76rem;color:var(--muted);";
+        foot.innerHTML = `<label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;"><input type="checkbox" ${showArchived ? "checked" : ""}/> Show archived / deprecated (${archCount})</label>`;
+        foot.querySelector("input").onchange = (e) => { showArchived = e.target.checked; renderList(); };
+        list.appendChild(foot);
       }
     }
 

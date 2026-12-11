@@ -393,7 +393,8 @@
     "filament": "Sand / Tan",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "Flowing S-curved sand dunes, sunken oasis ring, obelisk & flat Robber arena."
+    "desc": "Flowing S-curved sand dunes, sunken oasis ring, obelisk & flat Robber arena.",
+    "archived": true
   },
   {
     "file": "Hex_Desert_Opt_Sphinx.stl",
@@ -411,7 +412,8 @@
     "filament": "Sand / Tan",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "Alan's harvested 2024 Blender Sphinx head emerging from sweeping dunes, twin Egyptian pylons & sunken front \u00d820mm Robber courtyard (support-free)."
+    "desc": "Alan's harvested 2024 Blender Sphinx head emerging from sweeping dunes, twin Egyptian pylons & sunken front \u00d820mm Robber courtyard (support-free).",
+    "archived": true
   },
   {
     "file": "Hex_Desert_Opt_PyramidOasis.stl",
@@ -429,7 +431,8 @@
     "filament": "Sand / Tan",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "5-tier stepped sandstone pyramid with temple ramp, satellite shrine, layered canyon mesa & raised \u00d820mm Robber oasis pad (support-free)."
+    "desc": "5-tier stepped sandstone pyramid with temple ramp, satellite shrine, layered canyon mesa & raised \u00d820mm Robber oasis pad (support-free).",
+    "archived": true
   },
   {
     "file": "Hex_Desert_Opt_SphinxPyramid.stl",
@@ -465,7 +468,8 @@
     "filament": "Golden Yellow / Tan",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "Original subtle curved wheat furrows (1.6mm), small gabled barn, silo & haystacks."
+    "desc": "Original subtle curved wheat furrows (1.6mm), small gabled barn, silo & haystacks.",
+    "archived": true
   },
   {
     "file": "Hex_Fields_Opt_Windmill.stl",

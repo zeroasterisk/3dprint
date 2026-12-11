@@ -9,12 +9,14 @@
 ## Live Print & Loaded Spool
 
 - **Loaded Spool:** **Tan / Sand PLA** (`210 °C`, bed `65 °C → 60 °C`, `100%` flow, `90%` fan, `xy_offset = -0.10 mm`).
-- **Active Print (Dec 10, 2026 ~23:04 EST):** `ASX2_Tan_Desert_4Fields_Variety.gcode` (`14h 21m`, `~119.5 g`, `0.16 mm` layers, `--preset interlock --brim 0`, `5` hexes) — **Catan Tan Variety Pack**: **`1×` `Hex_Desert_Opt_SphinxPyramid.stl`** + **`1×` `Hex_Fields_Opt_Windmill.stl`** + **`1×` `Hex_Fields_Opt_BarnFarmstead.stl`** + **`2×` `Hex_Fields_Opt_Patchwork.stl`**! ETA **~1:25 PM EST tomorrow**.
-- **Next Action:** After Tan finishes (~1:25 PM tomorrow), swap to **White / Ivory PLA** (Pasta Bowl + `2×` Ketchup Bottle Caps + Catan White Player Set / WT White Set) OR **Dark Green / Lime Green / Terracotta PLA** for remaining Catan hexes.
+- **Active Print (Dec 11, 2026 ~18:55 EST):** `ASX2_Tan_2x_WT_Towers_v2_2wall.gcode` (`5h 03m`, `~47.1 g`, `0.20 mm` layers, `2` walls + `15%` gyroid infill core, `--brim 0`) — **`2×` Wandering Towers v2 Test Pair (`1×` Raven Tower v2 + `1×` Plain Tower v2)** to physically verify stacking & strength! ETA **~11:58 PM EST**.
+- **Next Action:** After the `2×` test pair finishes & passes stacking test, print the remaining **`7×` Tan Towers v2** (`4×` Raven + `3×` Plain, `~17.5 h`, `~165 g`) in Tan PLA, then swap to **White / Ivory PLA** (Pasta Bowl + `2×` Ketchup Bottle Caps + Catan White Set).
 
 ---
 
 ## Completed
+
+- [x] **Catan — 5-Hex Tan Variety Pack (`1×` `Hex_Desert_Opt_SphinxPyramid` + `1×` `Hex_Fields_Opt_Windmill` + `1×` `Hex_Fields_Opt_BarnFarmstead` + `2×` `Hex_Fields_Opt_Patchwork`)** (`~14h 21m`, `~119.5 g`, Tan PLA `210 °C`, `0.16 mm`, `--preset interlock --brim 0` → **100% of Desert & Wheat COMPLETE!**).
 
 - [x] **Food — `10×` Red Ketchup Spirals (`Spirale_20mm_V2`, `100%` scale, 5 per bottle)** (`3h 41m`, `~30.2 g`, Bright Red PLA `210 °C`, `0.20 mm`, `3` walls, `25%` gyroid, `xy_offset = -0.10 mm`, `--brim 0` → **100% of Red COMPLETE!**).
 

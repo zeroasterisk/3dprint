@@ -88,7 +88,8 @@
     ],
     "title": "Potion Opt 2: Neutral Glass Frame",
     "category": "Potions \u2014 Opt 2 (Frame + Belly)",
-    "color": "#9aa4b2"
+    "color": "#9aa4b2",
+    "archived": true
   },
   {
     "file": "Potion_Opt2_Liquid_Insert.stl",
@@ -101,7 +102,8 @@
     ],
     "title": "Potion Opt 2: Colored Liquid Insert",
     "category": "Potions \u2014 Opt 2 (Frame + Belly)",
-    "color": "#c9df2d"
+    "color": "#c9df2d",
+    "archived": true
   },
   {
     "file": "Potion_Opt2_Liquid_Set_6x.stl",
@@ -114,7 +116,8 @@
     ],
     "title": "Potion Opt 2: 6x Player Set (Liquid Inserts)",
     "category": "Potions \u2014 Opt 2 (Frame + Belly)",
-    "color": "#c9df2d"
+    "color": "#c9df2d",
+    "archived": true
   },
   {
     "file": "Wizards_Player_Set_5x.stl",
@@ -218,7 +221,8 @@
     ],
     "title": "Tower Hex Cap",
     "category": "Towers",
-    "color": "#8b95a5"
+    "color": "#8b95a5",
+    "archived": true
   },
   {
     "file": "Tile_1_Ravenskeep_Coast.stl",
