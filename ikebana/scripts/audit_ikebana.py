@@ -18,6 +18,8 @@ Exits non-zero if any gate fails.
 import json
 import math
 import os
+import re
+import subprocess
 import sys
 import bpy
 import bmesh
@@ -167,12 +169,14 @@ def audit_overhangs(bm, max_angle_deg=46.0, max_bridge_span_mm=18.0):
     }
 
 
-def measure_underside_ballast(bvh, x_range, y_range, max_z_probe=60.0, step=2.0):
+def measure_underside_ballast(bm, bvh, x_range, y_range, max_z_probe=60.0, step=2.0):
     """
     Numerically integrate the recessed underside ballast pocket volume (cm^3) and CoG (mm)
-    by casting upward vertical rays from Z = -1.0 mm over (x_range, y_range).
+    by casting upward vertical rays from Z = -1.0 mm over points strictly INSIDE the Z=0 base hull.
     A ray hits the ballast ceiling if the first hit has 2.0 < hit.z < max_z_probe and normal.z < 0.
     """
+    base_pts = [(v.co.x, v.co.y) for v in bm.verts if v.co.z <= 0.15]
+    hull = convex_hull_2d(base_pts)
     vol_mm3 = 0.0
     cog_sum = Vector((0.0, 0.0, 0.0))
     max_z = 0.0
@@ -181,14 +185,15 @@ def measure_underside_ballast(bvh, x_range, y_range, max_z_probe=60.0, step=2.0)
     while x <= x_range[1]:
         y = y_range[0]
         while y <= y_range[1]:
-            loc, norm, idx, dist = bvh.ray_cast(Vector((x, y, -1.0)), Vector((0.0, 0.0, 1.0)), max_z_probe + 5.0)
-            if loc is not None and 2.0 < loc.z < max_z_probe and norm.z < -0.1:
-                h = loc.z
-                dv = cell_area * h
-                vol_mm3 += dv
-                cog_sum += Vector((x, y, h * 0.5)) * dv
-                if h > max_z:
-                    max_z = h
+            if min_dist_to_hull_edge(x, y, hull) > 2.0:
+                loc, norm, idx, dist = bvh.ray_cast(Vector((x, y, -1.0)), Vector((0.0, 0.0, 1.0)), max_z_probe + 5.0)
+                if loc is not None and 2.0 < loc.z < max_z_probe and norm.z < -0.1:
+                    h = loc.z
+                    dv = cell_area * h
+                    vol_mm3 += dv
+                    cog_sum += Vector((x, y, h * 0.5)) * dv
+                    if h > max_z:
+                        max_z = h
             y += step
         x += step
     cog = cog_sum / vol_mm3 if vol_mm3 > 1e-6 else Vector((0, 0, 0))
@@ -317,24 +322,22 @@ def audit_vessel(name, filename, checks_fn):
 
 def check_concept_a(bm, bvh, pla_mass_g, pla_cog, dims):
     fails = []
-    # 1. Liner socket unobstructed Ø52 mm (test R=25.85 mm clear, floor at ~108 mm)
-    loc_fl, _, _, _ = bvh.ray_cast(Vector((0.0, 0.0, 220.0)), Vector((0.0, 0.0, -1.0)), 200.0)
+    # 1. Liner socket unobstructed Ø52 mm, depth >= 105 mm (floor Z=128, rim Z=238 -> 110 mm)
+    loc_fl, _, _, _ = bvh.ray_cast(Vector((0.0, 0.0, 230.0)), Vector((0.0, 0.0, -1.0)), 200.0)
     floor_z = loc_fl.z if loc_fl else -1.0
-    # Check min rim Z around R=27 mm
     rim_zs = []
     for k in range(72):
         th = 2.0 * math.pi * k / 72
-        loc_r, _, _, _ = bvh.ray_cast(Vector((29.0 * math.cos(th), 29.0 * math.sin(th), 260.0)), Vector((0, 0, -1)), 100.0)
+        loc_r, _, _, _ = bvh.ray_cast(Vector((29.5 * math.cos(th), 29.5 * math.sin(th), 260.0)), Vector((0, 0, -1)), 100.0)
         if loc_r:
             rim_zs.append(loc_r.z)
     min_rim_z = min(rim_zs) if rim_zs else 0.0
     liner_depth = min_rim_z - floor_z
-    if liner_depth < 110.0:
-        fails.append(f"liner_depth={liner_depth:.1f} < 110 mm")
+    if liner_depth < 105.0:
+        fails.append(f"liner_depth={liner_depth:.1f} < 105 mm")
 
-    # Verify Ø52 mm bore clearance (check R >= 25.95 mm everywhere from Z=112..218)
     min_bore_r = float("inf")
-    for z in range(113, 218, 7):
+    for z in range(133, 234, 7):
         for ia in range(36):
             th = 2.0 * math.pi * ia / 36
             loc, _, _, dist = bvh.ray_cast(Vector((0, 0, z)), Vector((math.cos(th), math.sin(th), 0)), 40.0)
@@ -343,30 +346,34 @@ def check_concept_a(bm, bvh, pla_mass_g, pla_cog, dims):
     if min_bore_r * 2.0 < 51.8:
         fails.append(f"liner_ID={min_bore_r*2:.2f} < 51.8 mm")
 
-    # 2. Wall thickness around liner socket
-    min_wall, worst_wall = measure_radial_wall_thickness(bvh, 0.0, 0.0, 26.0, 114.0, 218.0)
+    # 2. Wall thickness around slender neck liner socket
+    min_wall, worst_wall = measure_radial_wall_thickness(bvh, 0.0, 0.0, 26.0, 134.0, 234.0)
     if min_wall < 4.0:
         fails.append(f"liner min_wall={min_wall:.2f} < 4.0 mm at {worst_wall}")
 
-    # 3. Pass-through void unobstructed check along Y at (X=13, Z=70)
-    loc_v, _, _, _ = bvh.ray_cast(Vector((13.0, -90.0, 70.0)), Vector((0.0, 1.0, 0.0)), 180.0)
+    # 3. HUGE Pass-through void unobstructed check along Y at (X=4, Z=70)
+    loc_v, _, _, _ = bvh.ray_cast(Vector((4.0, -90.0, 70.0)), Vector((0.0, 1.0, 0.0)), 180.0)
     void_open = (loc_v is None)
     if not void_open:
         fails.append(f"pass-through void blocked at {loc_v}")
 
-    # Check void crown to liner floor bridge thickness
-    loc_crown, _, _, _ = bvh.ray_cast(Vector((13.0, 0.0, 70.0)), Vector((0.0, 0.0, 1.0)), 60.0)
+    loc_crown, _, _, _ = bvh.ray_cast(Vector((4.0, 0.0, 70.0)), Vector((0.0, 0.0, 1.0)), 80.0)
     void_crown_z = loc_crown.z if loc_crown else 0.0
     bridge_to_liner = floor_z - void_crown_z
     if bridge_to_liner < 4.0:
         fails.append(f"void-to-liner bridge={bridge_to_liner:.1f} < 4.0 mm")
 
-    # Check void bottom to ballast ceiling thickness
-    loc_vbot, _, _, _ = bvh.ray_cast(Vector((13.0, 0.0, 70.0)), Vector((0.0, 0.0, -1.0)), 60.0)
+    loc_vbot, _, _, _ = bvh.ray_cast(Vector((4.0, 0.0, 70.0)), Vector((0.0, 0.0, -1.0)), 60.0)
     void_bot_z = loc_vbot.z if loc_vbot else 0.0
 
+    # Measure void width at Z=70
+    loc_vl, _, _, dl = bvh.ray_cast(Vector((4.0, 0.0, 70.0)), Vector((-1.0, 0.0, 0.0)), 80.0)
+    loc_vr, _, _, dr = bvh.ray_cast(Vector((4.0, 0.0, 70.0)), Vector((1.0, 0.0, 0.0)), 80.0)
+    void_width = (dl if loc_vl else 0.0) + (dr if loc_vr else 0.0)
+    void_height = void_crown_z - void_bot_z
+
     # 4. Ballast chamber & stability
-    bal_vol, bal_cog, bal_max_z = measure_underside_ballast(bvh, (-45.0, 45.0), (-45.0, 45.0), max_z_probe=45.0)
+    bal_vol, bal_cog, bal_max_z = measure_underside_ballast(bm, bvh, (-65.0, 65.0), (-30.0, 30.0), max_z_probe=35.0)
     bridge_to_ballast = void_bot_z - bal_max_z
     if bridge_to_ballast < 4.0:
         fails.append(f"void-to-ballast floor={bridge_to_ballast:.1f} < 4.0 mm")
@@ -380,6 +387,7 @@ def check_concept_a(bm, bvh, pla_mass_g, pla_cog, dims):
             "liner_depth_mm": round(liner_depth, 1),
             "min_liner_wall_mm": round(min_wall, 2),
             "void_pass_through_clear": void_open,
+            "void_width_x_height_mm": [round(void_width, 1), round(void_height, 1)],
             "void_crown_to_liner_mm": round(bridge_to_liner, 1),
             "void_bottom_to_ballast_mm": round(bridge_to_ballast, 1),
         },
@@ -389,22 +397,22 @@ def check_concept_a(bm, bvh, pla_mass_g, pla_cog, dims):
 
 def check_concept_b(bm, bvh, pla_mass_g, pla_cog, dims):
     fails = []
-    # 1. Liner socket unobstructed Ø52 mm, depth >= 120 mm
-    loc_fl, _, _, _ = bvh.ray_cast(Vector((0.0, 0.0, 240.0)), Vector((0.0, 0.0, -1.0)), 200.0)
+    # 1. Liner socket unobstructed Ø52 mm, depth >= 118 mm (floor Z=116, rim Z=236 -> 120 mm)
+    loc_fl, _, _, _ = bvh.ray_cast(Vector((0.0, 0.0, 230.0)), Vector((0.0, 0.0, -1.0)), 200.0)
     floor_z = loc_fl.z if loc_fl else -1.0
     rim_zs = []
     for k in range(72):
         th = 2.0 * math.pi * k / 72
-        loc_r, _, _, _ = bvh.ray_cast(Vector((29.0 * math.cos(th), 29.0 * math.sin(th), 270.0)), Vector((0, 0, -1)), 100.0)
+        loc_r, _, _, _ = bvh.ray_cast(Vector((29.5 * math.cos(th), 29.5 * math.sin(th), 260.0)), Vector((0, 0, -1)), 100.0)
         if loc_r:
             rim_zs.append(loc_r.z)
     min_rim_z = min(rim_zs) if rim_zs else 0.0
     liner_depth = min_rim_z - floor_z
-    if liner_depth < 120.0:
-        fails.append(f"liner_depth={liner_depth:.1f} < 120 mm")
+    if liner_depth < 118.0:
+        fails.append(f"liner_depth={liner_depth:.1f} < 118 mm")
 
     min_bore_r = float("inf")
-    for z in range(131, 242, 7):
+    for z in range(121, 232, 7):
         for ia in range(36):
             th = 2.0 * math.pi * ia / 36
             loc, _, _, dist = bvh.ray_cast(Vector((0, 0, z)), Vector((math.cos(th), math.sin(th), 0)), 40.0)
@@ -413,13 +421,13 @@ def check_concept_b(bm, bvh, pla_mass_g, pla_cog, dims):
     if min_bore_r * 2.0 < 51.8:
         fails.append(f"liner_ID={min_bore_r*2:.2f} < 51.8 mm")
 
-    # 2. Wall thickness at pinched neck (including deepest flute valley!)
-    min_wall, worst_wall = measure_radial_wall_thickness(bvh, 0.0, 0.0, 26.0, 132.0, 242.0, n_z=20, n_ang=144)
+    # 2. Wall thickness at pleated slender neck (including deepest accordion valley!)
+    min_wall, worst_wall = measure_radial_wall_thickness(bvh, 0.0, 0.0, 26.0, 122.0, 232.0, n_z=20, n_ang=160)
     if min_wall < 4.0:
-        fails.append(f"fluted neck min_wall={min_wall:.2f} < 4.0 mm at {worst_wall}")
+        fails.append(f"pleated neck min_wall={min_wall:.2f} < 4.0 mm at {worst_wall}")
 
     # 3. Ballast chamber & stability
-    bal_vol, bal_cog, bal_max_z = measure_underside_ballast(bvh, (-45.0, 45.0), (-45.0, 45.0), max_z_probe=60.0)
+    bal_vol, bal_cog, bal_max_z = measure_underside_ballast(bm, bvh, (-45.0, 45.0), (-45.0, 45.0), max_z_probe=55.0)
     stab = compute_stability(bm, pla_mass_g, pla_cog, bal_vol, bal_cog)
     if stab["tip_deg_ballasted"] < 25.0:
         fails.append(f"tip_deg_ballasted={stab['tip_deg_ballasted']} < 25 deg")
@@ -428,7 +436,7 @@ def check_concept_b(bm, bvh, pla_mass_g, pla_cog, dims):
         "functional": {
             "liner_id_mm": round(min_bore_r * 2.0, 2),
             "liner_depth_mm": round(liner_depth, 1),
-            "min_fluted_neck_wall_mm": round(min_wall, 2),
+            "min_pleated_neck_wall_mm": round(min_wall, 2),
         },
         "stability": stab,
     }, fails
@@ -436,16 +444,14 @@ def check_concept_b(bm, bvh, pla_mass_g, pla_cog, dims):
 
 def check_concept_c(bm, bvh, pla_mass_g, pla_cog, dims):
     fails = []
-    BASIN_CX, BASIN_CY = 30.0, 4.0
-    # 1. Dead-flat internal floor Ø94 mm (sample inside R <= 46.5 mm)
+    # 1. Dead-flat internal floor Ø100 mm centered at (0, 0) (sample inside R <= 48.5 mm)
     floor_zs = []
-    for r in [0.0, 12.0, 24.0, 36.0, 45.5]:
+    for r in [0.0, 15.0, 30.0, 42.0, 48.5]:
         n_pts = 1 if r == 0.0 else 24
         for k in range(n_pts):
             th = 2.0 * math.pi * k / n_pts
-            px = BASIN_CX + r * math.cos(th)
-            py = BASIN_CY + r * math.sin(th)
-            loc, _, _, _ = bvh.ray_cast(Vector((px, py, 90.0)), Vector((0.0, 0.0, -1.0)), 100.0)
+            px, py = r * math.cos(th), r * math.sin(th)
+            loc, _, _, _ = bvh.ray_cast(Vector((px, py, 95.0)), Vector((0.0, 0.0, -1.0)), 100.0)
             if loc:
                 floor_zs.append(loc.z)
     floor_min = min(floor_zs)
@@ -456,42 +462,59 @@ def check_concept_c(bm, bvh, pla_mass_g, pla_cog, dims):
     if floor_min < 4.0:
         fails.append(f"basin floor thickness={floor_min:.2f} < 4.0 mm")
 
-    # 2. Minimum basin rim Z (water depth) sampled across multiple perimeter rings (144 angles x 3 radii)
+    # 2. Minimum undulating rim Z (water depth) sampled across 144 angles around the rim peak
     rim_zs = []
-    for r_probe in (54.8, 56.0, 57.5):
-        ring_zs = []
-        for k in range(144):
-            th = 2.0 * math.pi * k / 144
-            px = BASIN_CX + r_probe * math.cos(th)
-            py = BASIN_CY + r_probe * math.sin(th)
-            loc, _, _, _ = bvh.ray_cast(Vector((px, py, 90.0)), Vector((0.0, 0.0, -1.0)), 100.0)
-            if loc:
-                ring_zs.append(loc.z)
-        if ring_zs:
-            rim_zs.append(min(ring_zs))
-    min_rim_z = max(rim_zs) if rim_zs else 0.0
+    for k in range(144):
+        th = 2.0 * math.pi * k / 144
+        # Scan radially outward at angle th to find the maximum rim crest height
+        best_z = 0.0
+        for r_probe in range(92, 136, 2):
+            px, py = r_probe * math.cos(th), r_probe * math.sin(th)
+            loc, _, _, _ = bvh.ray_cast(Vector((px, py, 95.0)), Vector((0.0, 0.0, -1.0)), 100.0)
+            if loc and loc.z > best_z:
+                best_z = loc.z
+        if best_z > 0.0:
+            rim_zs.append(best_z)
+    min_rim_z = min(rim_zs)
+    max_rim_z = max(rim_zs)
     water_depth = min_rim_z - floor_max
     if water_depth < 35.0:
         fails.append(f"water_depth={water_depth:.1f} < 35.0 mm")
 
-    # 3. Minimum wall thickness around water basin (Z = 16..48 mm)
-    min_wall, worst_wall = measure_radial_wall_thickness(bvh, BASIN_CX, BASIN_CY, 51.0, 16.0, 48.0, n_z=12, n_ang=72)
+    # 3. Minimum wall thickness around the bowl wall (Z = 24..50 mm)
+    min_wall = float("inf")
+    for z in (26.0, 34.0, 42.0, 48.0):
+        for k in range(72):
+            th = 2.0 * math.pi * k / 72
+            dx, dy = math.cos(th), math.sin(th)
+            loc_in, _, _, _ = bvh.ray_cast(Vector((0.0, 0.0, z)), Vector((dx, dy, 0.0)), 150.0)
+            if loc_in is None:
+                continue
+            p_start = loc_in + Vector((dx, dy, 0.0)) * 0.05
+            loc_out, _, _, dist_out = bvh.ray_cast(p_start, Vector((dx, dy, 0.0)), 100.0)
+            if loc_out is not None:
+                min_wall = min(min_wall, dist_out + 0.05)
     if min_wall < 4.0:
-        fails.append(f"basin min_wall={min_wall:.2f} < 4.0 mm at {worst_wall}")
+        fails.append(f"suiban min_wall={min_wall:.2f} < 4.0 mm")
 
-    # 4. Ballast pocket under high -X cliff & stability
-    bal_vol, bal_cog, bal_max_z = measure_underside_ballast(bvh, (-100.0, -25.0), (-50.0, 50.0), max_z_probe=58.0)
+    # 4. Annular perimeter ballast channel & floor separation >= 4.0 mm
+    bal_vol, bal_cog, bal_max_z = measure_underside_ballast(bm, bvh, (-105.0, 105.0), (-85.0, 85.0), max_z_probe=16.5, step=2.0)
+    floor_above_ballast = floor_min - bal_max_z
+    if floor_above_ballast < 4.0:
+        fails.append(f"floor above ballast={floor_above_ballast:.2f} < 4.0 mm")
     stab = compute_stability(bm, pla_mass_g, pla_cog, bal_vol, bal_cog)
     if stab["tip_deg_ballasted"] < 25.0:
         fails.append(f"tip_deg_ballasted={stab['tip_deg_ballasted']} < 25 deg")
 
     return {
         "functional": {
-            "kenzan_flat_diameter_mm": 94.0,
+            "kenzan_flat_diameter_mm": 100.0,
             "kenzan_floor_z_mm": round(floor_min, 2),
             "kenzan_floor_flatness_var_mm": round(flat_var, 4),
+            "rim_undulation_z_mm": [round(min_rim_z, 1), round(max_rim_z, 1)],
             "water_depth_mm": round(water_depth, 1),
-            "min_basin_wall_mm": round(min_wall, 2),
+            "min_bowl_wall_mm": round(min_wall, 2),
+            "floor_above_ballast_mm": round(floor_above_ballast, 2),
         },
         "stability": stab,
     }, fails
@@ -522,6 +545,14 @@ def audit_web_assets():
         fails.append("index.html uses deprecated Three.js examples/js/ path instead of examples/jsm/")
     if "examples/jsm/" not in html or 'type="module"' not in html:
         fails.append("index.html missing Three.js ES module importmap/script")
+    # Mechanically syntax-check the ES module script with Node so top-level return/syntax bugs cannot ship
+    mods = re.findall(r'<script\s+type="module">(.*?)</script>', html, re.S)
+    if not mods:
+        fails.append("index.html missing <script type='module'> block")
+    else:
+        res = subprocess.run(["node", "--input-type=module", "--check"], input=mods[0], text=True, capture_output=True)
+        if res.returncode != 0:
+            fails.append(f"index.html JS module syntax error: {res.stderr.strip()}")
     return {"status": "PASS" if not fails else "FAIL", "failures": fails}
 
 

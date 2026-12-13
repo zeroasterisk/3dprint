@@ -118,14 +118,14 @@
       <h1>Sculptural Ikebana Vessels (<em>Kaki</em>) — Matte Black PLA</h1>
       <p class="subtitle">
         Three gallery-grade, support-free FDM vessels ("90% Natural Stone / 10% Digital Craft") built in Blender 5.3 for the Artillery Sidewinder X2:
-        two tall <em>Nageire</em> columns with hidden Ø52 mm glass tube liner sockets and one low asymmetric <em>Moribana</em> terraced basin with a dead-flat Ø94 mm <em>kenzan</em> well.
+        a wide negative-space <strong>Sculptural Void Arch</strong>, an architectural <strong>Origami Pleated Trumpet</strong>, and a wide shallow <strong>Undulating Zen <em>Suiban</em> Bowl</strong> with a dead-flat Ø100 mm <em>kenzan</em> well.
       </p>
       <div class="pills">
         <span class="pill good">3 Watertight Manifold STLs</span>
         <span class="pill good">0.0 mm² Overhangs &gt; 46°</span>
         <span class="pill gold">4 Native Blender 5.3 (.blend) Files</span>
         <span class="pill">Vaulted Underside Ballast Chambers</span>
-        <span class="pill">36°–72° Ballasted Tip Stability</span>
+        <span class="pill">27°–77° Ballasted Tip Stability</span>
         <a class="pill" href="PRINT_GUIDE.md" style="color:var(--blue);border-color:rgba(88,166,255,0.4);">Print &amp; Finishing Guide ↗</a>
       </div>
     </div>
@@ -168,29 +168,29 @@
         <div class="card">
           <img src="renders/render_hero_trio.png" alt="All 3 Matte Black Ikebana Vessels Side-by-Side" onclick="openLB(this.src)" />
           <div class="card-body">
-            <div class="card-title">Complete Collection — Matte Black PLA Lineup</div>
-            <div class="card-desc">Concept A (Void Monolith, 237 mm), Concept B (Twisted Basalt Spire, 254 mm), and Concept C (Topographic Canyon Basin, 209×148×76 mm) under raking gallery light.</div>
+            <div class="card-title">Complete Collection — Matte Black PLA Lineup (v2)</div>
+            <div class="card-desc">Concept A (Sculptural Void Arch, 192×76×238 mm), Concept B (Origami Pleated Trumpet, Ø196×236 mm), and Concept C (Undulating Zen Suiban Bowl, 254×212×73 mm) under raking gallery light.</div>
           </div>
         </div>
         <div class="card">
-          <img src="renders/render_concept_a_void.png" alt="Concept A Void Monolith Hero and Cutaway" onclick="openLB(this.src)" />
+          <img src="renders/render_concept_a_void.png" alt="Concept A Sculptural Void Arch Hero and Cutaway" onclick="openLB(this.src)" />
           <div class="card-body">
-            <div class="card-title">Concept A — Void Monolith (Hero + Cutaway)</div>
-            <div class="card-desc">Off-center 42° pointed stone-arch pass-through void (0.0 mm² overhang), hidden Ø52 × 115 mm glass liner socket, and 95 cm³ vaulted underside ballast pocket.</div>
+            <div class="card-title">Concept A — Sculptural Void Arch (Hero + Cutaway)</div>
+            <div class="card-desc">Bold 66 × 82 mm 42° pointed-arch negative-space void (0.0 mm² overhang), subtle 9° twist + partial architectural ribbing on one shoulder, hidden Ø52 × 108 mm glass liner socket, and twin vaulted underside ballast pockets.</div>
           </div>
         </div>
         <div class="card">
-          <img src="renders/render_concept_b_spire.png" alt="Concept B Twisted Basalt Spire Hero and Cutaway" onclick="openLB(this.src)" />
+          <img src="renders/render_concept_b_spire.png" alt="Concept B Origami Pleated Trumpet Hero and Cutaway" onclick="openLB(this.src)" />
           <div class="card-body">
-            <div class="card-title">Concept B — Twisted Basalt Spire (Hero + Cutaway)</div>
-            <div class="card-desc">72 helical flutes (1.65 mm filleted valleys, 34° twist), smooth Layer-0 base circle, hidden Ø52 × 120 mm glass liner socket, and 113.6 cm³ vaulted ballast chamber (~2.49 lbs ballasted).</div>
+            <div class="card-title">Concept B — Origami Pleated Trumpet (Hero + Cutaway)</div>
+            <div class="card-desc">40 crisp accordion pleats with a +22° / -34° chevron twist reversal at the equatorial crease, sweeping concave trumpet neck, hidden Ø52 × 120 mm glass liner socket, and 93.5 cm³ vaulted ballast chamber.</div>
           </div>
         </div>
         <div class="card">
-          <img src="renders/render_concept_c_basin.png" alt="Concept C Topographic Canyon Basin Hero and Cutaway" onclick="openLB(this.src)" />
+          <img src="renders/render_concept_c_basin.png" alt="Concept C Undulating Zen Suiban Bowl Hero and Cutaway" onclick="openLB(this.src)" />
           <div class="card-body">
-            <div class="card-title">Concept C — Topographic Canyon Basin (Hero + Cutaway)</div>
-            <div class="card-desc">Inward-stepped 3.8 mm slate strata, Ø94 mm dead-flat kenzan floor (8.0 mm thick, 45 mm water depth, 4 mm epoxy fillet), and 96.5 cm³ counterbalance ballast pocket under the high cliff.</div>
+            <div class="card-title">Concept C — Undulating Zen Suiban Bowl (Hero + Cutaway)</div>
+            <div class="card-desc">Wide, shallow wabi-sabi flower bowl with sweeping curved walls, organically undulating thick rounded rim (56.5–73.3 mm), Ø100 mm dead-flat kenzan well (39 mm min water depth), and an invisible 43°-peaked annular perimeter ballast trench.</div>
           </div>
         </div>
       </div>
@@ -321,9 +321,9 @@
 
         const mat = makeMaterial();
         const placements = [
-          { idx: 0, x: -175, z: 0, ry: 0.2 },
+          { idx: 0, x: -235, z: 0, ry: 0.22 },
           { idx: 1, x: -10, z: 0, ry: -0.1 },
-          { idx: 2, x: 185, z: 0, ry: -0.25 },
+          { idx: 2, x: 250, z: 0, ry: -0.25 },
         ];
         const geos = await Promise.all(models.map((m) => loadGeo(m.file)));
         placements.forEach((p) => {
@@ -335,7 +335,7 @@
         specEl.innerHTML = `
           <div><div class="spec-k">Archetypes</div><div class="spec-v">2 Tall Nageire + 1 Low Moribana</div></div>
           <div><div class="spec-k">Printability</div><div class="spec-v">0.0 mm² overhangs &gt; 46° · 0% supports · Brimless</div></div>
-          <div><div class="spec-k">Ballast System</div><div class="spec-v">Vaulted underside cavities (95–114 cm³ · 1.8–2.5 lbs)</div></div>
+          <div><div class="spec-k">Ballast System</div><div class="spec-v">Vaulted underside pockets + annular perimeter trench (1.6–3.0 lbs)</div></div>
           <div><div class="spec-k">Blender Source</div><div class="spec-v">Procedural Blender 5.3 (.blend + build_ikebana.py)</div></div>
         `;
         frameRoot(group);
