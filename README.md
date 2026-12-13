@@ -11,6 +11,7 @@ Parametric Blender 5.3 models for single-extruder FDM printing on the **Artiller
 
 | Project | Parts | Notes | Links |
 | :--- | :---: | :--- | :--- |
+| **Sculptural Ikebana Vessels (*Kaki*)** | 3 STLs + 4 `.blend` | Support-free Matte Black PLA *Nageire* & *Moribana* collection: Void Monolith (pointed-arch pass-through), Twisted Basalt Spire (72 helical flutes), and Topographic Canyon Basin (stepped strata + `Ø94 mm` flat *kenzan* well), with vaulted underside ballast chambers. | [3D Viewer](https://zeroasterisk.github.io/3dprint/ikebana/) · [Print Guide](ikebana/PRINT_GUIDE.md) |
 | **Catan: Cities & Knights** | 49 STLs | Interlocking Sea Border (zero magnets), 6 biomes, 3-tier City/Wall/Metropolis stack, counterbalanced `Ø18 mm` Spear-Knights + Silk Gold Spears + Armory Stand, `M600` 2-color tokens and dashboards. | [3D Viewer](https://zeroasterisk.github.io/3dprint/catan/) · [Print Guide](catan/PRINT_GUIDE.md) · [Design Spec](catan/DESIGN_SPEC.md) |
 | **Wandering Towers** | 15 STLs | Reinforced zero-support Towers & Ravenskeep, 4 interlocking Voronoi board tiles with Raven pockets, and 4 Wizard figurines. | [3D Viewer](https://zeroasterisk.github.io/3dprint/wanderingtowers/) |
 | **Astronaut Lamp Knob** | 4 STLs | Support-free rotary knob for `6.0 mm` T18 split shafts (`9` ribs, `6.02 mm` calibrated bore) plus a 3-min S/M/L fit gauge. | [3D Viewer](https://zeroasterisk.github.io/3dprint/astronaut_lamp_knob/) · [Print Guide](astronaut_lamp_knob/PRINT_GUIDE.md) |

@@ -1,0 +1,53 @@
+[
+  {
+    "id": "concept_a",
+    "file": "Ikebana_A_Void_Monolith.stl",
+    "blend": "Ikebana_A_Void_Monolith.blend",
+    "title": "Concept A — Void Monolith (Tall Nageire)",
+    "short_title": "Void Monolith",
+    "category": "Nageire · Tall Sculptural",
+    "dims": [122.4, 98.3, 237.2],
+    "tris": 29204,
+    "volume_cm3": 1232.6,
+    "waterproofing": "Hidden Ø52.0 × 114.8 mm glass tube liner socket (fits standard Ø50 mm cylinder)",
+    "ballast": "95.2 cm³ vaulted underside pocket (~2.15–2.61 lbs total, 36.4° ballasted tip stability)",
+    "overhangs": "0.0 mm² > 46° (42° pointed stone-arch void + 44° vaulted ballast ceiling)",
+    "min_wall_mm": 10.71,
+    "color": "#1e2024",
+    "description": "Asymmetric river-stone monolith with an ~8.8° sculpted rim, an off-center support-free pointed-arch pass-through void in the lower third, a 52 mm vertical glass liner socket above the void, and a vaulted underside ballast chamber."
+  },
+  {
+    "id": "concept_b",
+    "file": "Ikebana_B_Twisted_Basalt_Spire.stl",
+    "blend": "Ikebana_B_Twisted_Basalt_Spire.blend",
+    "title": "Concept B — Twisted Basalt Spire (Tall Nageire)",
+    "short_title": "Twisted Basalt Spire",
+    "category": "Nageire · Tall Sculptural",
+    "dims": [119.1, 113.2, 253.8],
+    "tris": 84370,
+    "volume_cm3": 1390.0,
+    "waterproofing": "Hidden Ø52.0 × 120.2 mm glass tube liner socket (fits standard Ø50 mm cylinder)",
+    "ballast": "113.6 cm³ vaulted underside pocket (~2.49–3.04 lbs total, 37.7° ballasted tip stability)",
+    "overhangs": "0.0 mm² > 46° (smooth Layer-0 circle, 43° vaulted ballast cone)",
+    "min_wall_mm": 6.84,
+    "color": "#1a1c20",
+    "description": "Softly curved amphora spire wrapped in 72 helical basalt flutes (1.65 mm filleted valleys, 34° twist) with a subtle living lean, a 120 mm deep vertical glass liner socket, and a large underside ballast chamber."
+  },
+  {
+    "id": "concept_c",
+    "file": "Ikebana_C_Topographic_Canyon_Basin.stl",
+    "blend": "Ikebana_C_Topographic_Canyon_Basin.blend",
+    "title": "Concept C — Topographic Canyon Basin (Low Moribana)",
+    "short_title": "Topographic Canyon Basin",
+    "category": "Moribana · Shallow Basin",
+    "dims": [209.4, 148.3, 76.0],
+    "tris": 19752,
+    "volume_cm3": 675.8,
+    "waterproofing": "Direct-hold epoxy-ready basin: Ø94 mm dead-flat kenzan floor (8.0 mm thick), 45.0 mm depth, 4 mm internal fillet",
+    "ballast": "96.5 cm³ vaulted pocket under high cliff (~1.78–2.25 lbs total, 71.8° ballasted tip stability)",
+    "overhangs": "0.0 mm² > 46° (strictly inward-stepped 3.8 mm slate strata + 44° ballast vault)",
+    "min_wall_mm": 10.09,
+    "color": "#202226",
+    "description": "Asymmetric stepped slate landform rising to a 76 mm terraced cliff behind an offset Ø94 mm flat-bottomed Moribana kenzan basin, with a counterbalance ballast pocket tucked underneath the high mesa."
+  }
+]
