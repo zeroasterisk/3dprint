@@ -403,44 +403,48 @@
     };
 
     // Build sidebar list from models.json (with clear error notice if opened via file:// without a local server)
-    try {
-      const res = await fetch("models.json");
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      models = await res.json();
-    } catch (err) {
-      document.getElementById("v-title").textContent = "Local Server Required for 3D STL Loading";
-      document.getElementById("spec-strip").innerHTML = `
-        <div style="grid-column:1/-1;color:#f0b866;">
-          Could not load <code>models.json</code> (${err.message}). If you opened this file directly via <code>file://</code>,
-          run <code>python3 -m http.server 8000</code> in the repository root and visit <code>http://localhost:8000/ikebana/</code>,
-          or browse the Cycles renders below.
-        </div>`;
-      return;
-    }
-    const listEl = document.getElementById("model-list");
-    listEl.innerHTML = `
-      <div class="cat">Studio Comparison</div>
-      <div class="item active" data-id="trio">
-        <div class="item-title">All 3 Vessels — Gallery Lineup</div>
-        <div class="item-sub">1:1 scale comparison · Studio .blend</div>
-      </div>
-      <div class="cat">Individual Printable Vessels</div>
-    `;
-    models.forEach((m) => {
-      const div = document.createElement("div");
-      div.className = "item";
-      div.dataset.id = m.id;
-      div.innerHTML = `
-        <div class="item-title">${m.title}</div>
-        <div class="item-sub">${m.dims[0]} × ${m.dims[1]} × ${m.dims[2]} mm · ${m.category}</div>
+    async function init() {
+      try {
+        const res = await fetch("models.json");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        models = await res.json();
+      } catch (err) {
+        document.getElementById("v-title").textContent = "Local Server Required for 3D STL Loading";
+        document.getElementById("spec-strip").innerHTML = `
+          <div style="grid-column:1/-1;color:#f0b866;">
+            Could not load <code>models.json</code> (${err.message}). If you opened this file directly via <code>file://</code>,
+            run <code>python3 -m http.server 8000</code> in the repository root and visit <code>http://localhost:8000/ikebana/</code>,
+            or browse the Cycles renders below.
+          </div>`;
+        return;
+      }
+      const listEl = document.getElementById("model-list");
+      listEl.innerHTML = `
+        <div class="cat">Studio Comparison</div>
+        <div class="item active" data-id="trio">
+          <div class="item-title">All 3 Vessels — Gallery Lineup</div>
+          <div class="item-sub">1:1 scale comparison · Studio .blend</div>
+        </div>
+        <div class="cat">Individual Printable Vessels</div>
       `;
-      listEl.appendChild(div);
-    });
-    listEl.querySelectorAll(".item").forEach((el) => {
-      el.onclick = () => selectView(el.dataset.id);
-    });
+      models.forEach((m) => {
+        const div = document.createElement("div");
+        div.className = "item";
+        div.dataset.id = m.id;
+        div.innerHTML = `
+          <div class="item-title">${m.title}</div>
+          <div class="item-sub">${m.dims[0]} × ${m.dims[1]} × ${m.dims[2]} mm · ${m.category}</div>
+        `;
+        listEl.appendChild(div);
+      });
+      listEl.querySelectorAll(".item").forEach((el) => {
+        el.onclick = () => selectView(el.dataset.id);
+      });
 
-    await selectView("trio");
+      await selectView("trio");
+    }
+
+    init();
 
     window.addEventListener("resize", () => {
       camera.aspect = vp.clientWidth / vp.clientHeight;
