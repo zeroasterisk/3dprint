@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concept A — 9 Organic Botanical-Ceramic Ikebana Variations</title>
+  <style>
+    :root {
+      --bg: #0e1014; --surface: #15181f; --surface2: #1d222c; --border: #2a3140;
+      --text: #eceff5; --muted: #98a2b5; --accent: #d4a84f; --green: #45c486; --blue: #58a6ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    a { color: var(--blue); text-decoration: none; }
+    header { border-bottom: 1px solid var(--border); background: linear-gradient(180deg, #161922 0%, #0e1014 100%); padding: 1.5rem; }
+    .wrap { max-width: 1320px; margin: 0 auto; }
+    .crumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.35rem; }
+    h1 { font-size: clamp(1.45rem, 3vw, 2.1rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.35rem; }
+    .subtitle { color: var(--muted); font-size: 0.93rem; max-width: 900px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; }
+    .pill { font-size: 0.74rem; font-weight: 650; padding: 0.2rem 0.6rem; border-radius: 999px; background: var(--surface2); border: 1px solid var(--border); color: #cdd6e6; }
+    .pill.good { color: var(--green); border-color: rgba(69,196,134,0.35); background: rgba(69,196,134,0.08); }
+    .pill.gold { color: var(--accent); border-color: rgba(212,168,79,0.38); background: rgba(212,168,79,0.1); }
+
+    main { padding: 1.7rem 1.5rem 3.5rem; }
+    h2 { font-size: 1.1rem; font-weight: 750; margin-bottom: 0.8rem; }
+    .layout { display: grid; grid-template-columns: 340px 1fr; gap: 1.1rem; margin-bottom: 2.2rem; }
+    @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
+
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .list { padding: 0.55rem; max-height: 670px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.35rem; }
+    .cat { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 0.4rem 0.55rem 0.15rem; }
+    .item { padding: 0.62rem 0.75rem; border-radius: 10px; cursor: pointer; border: 1px solid transparent; transition: all 0.15s ease; }
+    .item:hover { background: var(--surface2); }
+    .item.active { background: rgba(212,168,79,0.12); border-color: rgba(212,168,79,0.48); }
+    .item-title { font-size: 0.9rem; font-weight: 700; }
+    .item-sub { font-size: 0.76rem; color: var(--muted); margin-top: 0.12rem; }
+
+    .bar { padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+    .ctrl-bar { padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); background: #12151c; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); }
+    .ctrl-bar label { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; }
+    .ctrl-bar input[type=range] { width: 140px; accent-color: var(--accent); }
+    .btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.78rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .btn:hover { border-color: var(--accent); }
+    .btn.active, .btn.primary { background: var(--accent); border-color: var(--accent); color: #14120c; }
+
+    #viewport { width: 100%; height: 550px; background: radial-gradient(circle at 50% 38%, #2a2f3b 0%, #12151c 75%); }
+    .spec-strip { padding: 0.9rem 1rem; border-top: 1px solid var(--border); background: #12151c; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; font-size: 0.82rem; }
+    .spec-k { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+    .spec-v { color: var(--text); margin-top: 0.1rem; }
+
+    .gallery { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.1rem; }
+    @media (max-width: 900px) { .gallery { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .card img { width: 100%; display: block; cursor: zoom-in; background: #181b22; }
+    .card-body { padding: 0.9rem 1.05rem; }
+    .card-title { font-size: 0.96rem; font-weight: 750; margin-bottom: 0.25rem; }
+    .card-desc { font-size: 0.83rem; color: var(--muted); }
+
+    .lightbox { position: fixed; inset: 0; background: rgba(7,9,14,0.92); display: none; align-items: center; justify-content: center; padding: 1.5rem; z-index: 99; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 12px; border: 1px solid var(--border); }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="crumb"><a href="../../index.html">← All Projects</a> / <a href="../index.html">Ikebana Collection</a> / Concept A — 9 Variations</div>
+      <h1>Concept A — 9 Organic Botanical-Ceramic Arch Variations</h1>
+      <p class="subtitle">
+        "Half like a plant, half like ceramics": nine asymmetric <em>C²</em>-curved intertwined arch vessels with thicker grounded roots tapering thinner as they rise,
+        twists up to 90° (25% rotation), seamless liquid-clay joins into an intermediate neck, built-in Ø42 mm watertight glass-tube liner sockets (fits 38–40 mm flower tubes), and vaulted underside ballast pockets.
+      </p>
+      <div class="pills">
+        <span class="pill good">9/9 Watertight Manifold STLs</span>
+        <span class="pill good">0.0 mm² Overhangs &gt; 48°</span>
+        <span class="pill gold">10 Native Blender 5.3 (.blend) Files</span>
+        <span class="pill">Ø42 mm Glass Tube Liner Socket</span>
+        <span class="pill">31°–49° Ballasted Tip Stability</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h2>Interactive 3D Explorer — Compare All 9 or Inspect Individually</h2>
+      <div class="layout">
+        <aside class="panel"><div class="list" id="model-list"></div></aside>
+        <section class="panel">
+          <div class="bar">
+            <div>
+              <strong id="v-title">Loading…</strong>
+              <span id="v-dims" style="margin-left:0.6rem;font-size:0.82rem;color:var(--muted);"></span>
+            </div>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+              <a class="btn" id="dl-blend" download>Download .blend ↓</a>
+              <a class="btn primary" id="dl-stl" download>Download STL ↓</a>
+            </div>
+          </div>
+          <div class="ctrl-bar">
+            <span>Finish:</span>
+            <button class="btn active" id="mat-black">Matte Black PLA</button>
+            <button class="btn" id="mat-stone">Matte Stone PLA</button>
+            <button class="btn" id="btn-wire">Wireframe</button>
+            <span style="margin-left:0.4rem;">|</span>
+            <label><input type="checkbox" id="clip-on" /> Cross-Section Cutaway</label>
+            <label id="clip-wrap" style="opacity:0.45;">Slice Depth <input type="range" id="clip-slider" min="-70" max="70" value="0" disabled /></label>
+          </div>
+          <div id="viewport"></div>
+          <div class="spec-strip" id="spec-strip"></div>
+        </section>
+      </div>
+
+      <h2>Cycles Studio Contact Sheets (3×3 Gallery &amp; Cutaways)</h2>
+      <div class="gallery">
+        <div class="card">
+          <img src="../renders/render_concept_a_9_grid.png" alt="3x3 Gallery of 9 Concept A Variations" onclick="openLB(this.src)" />
+          <div class="card-body">
+            <div class="card-title">All 9 Variations — Matte Black PLA 3×3 Showcase</div>
+            <div class="card-desc">Top row: A1 Calla Swoop · A2 Helical Embrace · A3 Noguchi Bone-Arch. Middle row: A4 Wind-Swept Reed · A5 Mother &amp; Tendril · A6 Ceramic Ribbons. Bottom row: A7 Low-Belly Amphora Loop · A8 Tri-Root Chalice · A9 Botanical Fluted Stalks.</div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="../renders/render_concept_a_9_cutaways.png" alt="Cutaway verification of Concept A variations" onclick="openLB(this.src)" />
+          <div class="card-body">
+            <div class="card-title">Internal Cutaway Verification (A1, A2, A4, A6, A8)</div>
+            <div class="card-desc">Confirms seamless liquid-clay organic joins, standardized Ø42.0 × 95.6–96.5 mm watertight glass liner sockets (6.4–7.8 mm walls) with 2.0 mm flange chamfers, and 43°-vaulted underside ballast pockets inside every swollen root base.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="lightbox" id="lb" onclick="this.classList.remove('open')"><img id="lb-img" src="" alt="Preview" /></div>
+  <script>
+    function openLB(src) { document.getElementById('lb-img').src = src; document.getElementById('lb').classList.add('open'); }
+  </script>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { STLLoader } from "three/addons/loaders/STLLoader.js";
+
+    const vp = document.getElementById("viewport");
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, vp.clientWidth / vp.clientHeight, 1, 6000);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(vp.clientWidth, vp.clientHeight);
+    renderer.localClippingEnabled = true;
+    vp.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.6;
+
+    scene.add(new THREE.HemisphereLight(0xf6f8fc, 0x3b4252, 1.15));
+    const keyLight = new THREE.DirectionalLight(0xfff6e8, 2.2);
+    keyLight.position.set(420, 520, 420);
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0xcbe2ff, 1.35);
+    rimLight.position.set(-420, 320, -360);
+    scene.add(rimLight);
+    const frontFill = new THREE.DirectionalLight(0xffffff, 0.75);
+    frontFill.position.set(0, 220, 500);
+    scene.add(frontFill);
+    scene.add(new THREE.GridHelper(900, 36, 0x454f63, 0x262c38));
+
+    const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+    let clipEnabled = false;
+    let finishMode = "black";
+    let wireMode = false;
+    let activeRoot = null;
+    let models = [];
+    const geoCache = new Map();
+    const loader = new STLLoader();
+
+    function loadGeo(file) {
+      if (geoCache.has(file)) return Promise.resolve(geoCache.get(file));
+      return new Promise((res, rej) => {
+        loader.load(`../stl/concept_a/${encodeURIComponent(file)}`, (g) => {
+          g.rotateX(-Math.PI / 2);
+          g.computeVertexNormals();
+          geoCache.set(file, g);
+          res(g);
+        }, undefined, rej);
+      });
+    }
+
+    function makeMaterial() {
+      const isBlack = finishMode === "black";
+      return new THREE.MeshStandardMaterial({
+        color: isBlack ? 0x23262c : 0xc9c3b8,
+        roughness: isBlack ? 0.50 : 0.78,
+        metalness: isBlack ? 0.08 : 0.02,
+        wireframe: wireMode,
+        side: clipEnabled ? THREE.DoubleSide : THREE.FrontSide,
+        clippingPlanes: clipEnabled ? [clipPlane] : [],
+      });
+    }
+
+    function refreshMaterials() {
+      if (!activeRoot) return;
+      const mat = makeMaterial();
+      activeRoot.traverse((o) => {
+        if (o.isMesh) {
+          if (o.material) o.material.dispose();
+          o.material = mat;
+        }
+      });
+    }
+
+    function clearRoot() {
+      if (!activeRoot) return;
+      scene.remove(activeRoot);
+      activeRoot.traverse((o) => { if (o.isMesh && o.material) o.material.dispose(); });
+      activeRoot = null;
+    }
+
+    function frameRoot(obj) {
+      const box = new THREE.Box3().setFromObject(obj);
+      const center = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3());
+      const maxDim = Math.max(size.x, size.y, size.z);
+      const dist = maxDim * 1.55;
+      controls.target.copy(center);
+      camera.position.set(center.x + dist * 0.36, center.y + dist * 0.42, center.z + dist * 0.96);
+      controls.update();
+      // Dynamically update cutaway slider bounds to cover the full Z-depth of single vessel or 3x3 gallery
+      const halfZ = Math.ceil(Math.max(70, size.z * 0.55));
+      clipSlider.min = String(-halfZ);
+      clipSlider.max = String(halfZ);
+      clipPlane.constant = Number(clipSlider.value);
+    }
+
+    async function selectView(id) {
+      document.querySelectorAll(".item").forEach((el) => el.classList.toggle("active", el.dataset.id === id));
+      clearRoot();
+      const group = new THREE.Group();
+      activeRoot = group;
+      scene.add(group);
+
+      const titleEl = document.getElementById("v-title");
+      const dimsEl = document.getElementById("v-dims");
+      const dlStl = document.getElementById("dl-stl");
+      const dlBlend = document.getElementById("dl-blend");
+      const specEl = document.getElementById("spec-strip");
+
+      if (id === "grid9") {
+        titleEl.textContent = "All 9 Concept A Variations — 3×3 Gallery";
+        dimsEl.textContent = "Loading 9 watertight STLs (1:1 mm scale)…";
+        dlStl.style.display = "none";
+        dlBlend.style.display = "inline-flex";
+        dlBlend.href = "../blender/concept_a/Ikebana_A_9_Gallery.blend";
+        dlBlend.textContent = "Download 9-Gallery .blend ↓";
+
+        const mat = makeMaterial();
+        const geos = await Promise.all(models.map((m) => loadGeo(m.file)));
+        geos.forEach((g, idx) => {
+          const row = Math.floor(idx / 3);
+          const col = idx % 3;
+          const mesh = new THREE.Mesh(g, mat);
+          mesh.position.set((col - 1) * 235, 0, (row - 1) * 215);
+          group.add(mesh);
+        });
+        dimsEl.textContent = "9 variations · 1:1 scale comparison";
+        specEl.innerHTML = `
+          <div><div class="spec-k">Design Language</div><div class="spec-v">Half plant / half ceramic — C² Bezier swoopy stems + liquid-clay join</div></div>
+          <div><div class="spec-k">Watertight Liner</div><div class="spec-v">Standardized Ø42.0 × 95.6–96.5 mm glass flower-tube socket (all 9)</div></div>
+          <div><div class="spec-k">Ballast System</div><div class="spec-v">43° vaulted underside root pockets (42–61 cm³ · 31°–49° tip stability)</div></div>
+          <div><div class="spec-k">Printability</div><div class="spec-v">9/9 PASS · non_manifold=0 · 0.0 mm² overhangs &gt; 48°</div></div>
+        `;
+        frameRoot(group);
+        return;
+      }
+
+      const m = models.find((x) => x.id === id);
+      if (!m) return;
+      titleEl.textContent = m.title;
+      dimsEl.textContent = `${m.dims[0]} × ${m.dims[1]} × ${m.dims[2]} mm · ${m.tris.toLocaleString()} tris`;
+      dlStl.style.display = "inline-flex";
+      dlStl.href = `../stl/concept_a/${encodeURIComponent(m.file)}`;
+      dlStl.textContent = "Download STL ↓";
+      dlBlend.style.display = "inline-flex";
+      dlBlend.href = `../blender/concept_a/${encodeURIComponent(m.blend)}`;
+      dlBlend.textContent = "Download .blend ↓";
+
+      const geo = await loadGeo(m.file);
+      group.add(new THREE.Mesh(geo, makeMaterial()));
+
+      specEl.innerHTML = `
+        <div><div class="spec-k">Sculptural Theme</div><div class="spec-v">${m.subtitle}</div></div>
+        <div><div class="spec-k">Watertight Holder</div><div class="spec-v">${m.liner}</div></div>
+        <div><div class="spec-k">Base Ballast</div><div class="spec-v">${m.ballast}</div></div>
+        <div><div class="spec-k">Support-Free Gate</div><div class="spec-v">${m.overhangs}</div></div>
+      `;
+      frameRoot(group);
+    }
+
+    const btnBlack = document.getElementById("mat-black");
+    const btnStone = document.getElementById("mat-stone");
+    const btnWire = document.getElementById("btn-wire");
+    const clipOn = document.getElementById("clip-on");
+    const clipSlider = document.getElementById("clip-slider");
+    const clipWrap = document.getElementById("clip-wrap");
+
+    btnBlack.onclick = () => { finishMode = "black"; btnBlack.classList.add("active"); btnStone.classList.remove("active"); refreshMaterials(); };
+    btnStone.onclick = () => { finishMode = "stone"; btnStone.classList.add("active"); btnBlack.classList.remove("active"); refreshMaterials(); };
+    btnWire.onclick = () => { wireMode = !wireMode; btnWire.classList.toggle("active", wireMode); refreshMaterials(); };
+    clipOn.onchange = () => {
+      clipEnabled = clipOn.checked;
+      clipSlider.disabled = !clipEnabled;
+      clipWrap.style.opacity = clipEnabled ? "1" : "0.45";
+      clipPlane.constant = Number(clipSlider.value);
+      refreshMaterials();
+    };
+    clipSlider.oninput = () => { clipPlane.constant = Number(clipSlider.value); };
+
+    async function init() {
+      try {
+        const res = await fetch("models.json");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        models = await res.json();
+      } catch (err) {
+        document.getElementById("v-title").textContent = "Local Server Required for 3D STL Loading";
+        document.getElementById("spec-strip").innerHTML = `<div style="grid-column:1/-1;color:#f0b866;">Could not load models.json (${err.message}).</div>`;
+        return;
+      }
+      const listEl = document.getElementById("model-list");
+      listEl.innerHTML = `
+        <div class="cat">Complete Study</div>
+        <div class="item" data-id="grid9">
+          <div class="item-title">All 9 Variations — 3×3 Gallery</div>
+          <div class="item-sub">1:1 scale comparison · Gallery .blend</div>
+        </div>
+        <div class="cat">Individual Variations (A1–A9)</div>
+      `;
+      models.forEach((m) => {
+        const div = document.createElement("div");
+        div.className = "item";
+        div.dataset.id = m.id;
+        div.innerHTML = `<div class="item-title">${m.title}</div><div class="item-sub">${m.subtitle}</div>`;
+        listEl.appendChild(div);
+      });
+      listEl.querySelectorAll(".item").forEach((el) => { el.onclick = () => selectView(el.dataset.id); });
+      await selectView("A1");
+    }
+
+    init();
+
+    window.addEventListener("resize", () => {
+      camera.aspect = vp.clientWidth / vp.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(vp.clientWidth, vp.clientHeight);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>

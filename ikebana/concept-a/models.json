@@ -1,0 +1,110 @@
+[
+  {
+    "id": "A1",
+    "file": "Ikebana_A1_Calla_Swoop.stl",
+    "blend": "Ikebana_A1_Calla_Swoop.blend",
+    "title": "A1 — Calla Swoop",
+    "subtitle": "Lush S-Curved Botanical Arch & Flared Calla Lip (+75° / -45° Twist)",
+    "dims": [151.3, 71.8, 271.5],
+    "tris": 82398,
+    "liner": "Standardized Ø42.0 × 95.0 mm glass liner socket + flat horizontal flange ledge (6.93 mm min wall)",
+    "ballast": "37.6 cm³ triple 43° vaulted root pockets (29.2° dry / 20.3° loaded tip stability)",
+    "overhangs": "0.0 mm² > 48° · 0% supports"
+  },
+  {
+    "id": "A2",
+    "file": "Ikebana_A2_Twinned_Tendril.stl",
+    "blend": "Ikebana_A2_Twinned_Tendril.blend",
+    "title": "A2 — Helical Embrace",
+    "subtitle": "3D Spiraling Vines (90° Twist, Opposing Front/Back Depth)",
+    "dims": [138.8, 89.2, 273.1],
+    "tris": 81786,
+    "liner": "Standardized Ø42.0 × 95.0 mm glass liner socket + flat horizontal flange ledge (7.20 mm min wall)",
+    "ballast": "42.5 cm³ twin 43° vaulted root pockets (35.8° dry / 24.9° loaded tip stability)",
+    "overhangs": "0.0 mm² > 48° · 0% supports"
+  },
+  {
+    "id": "A3",
+    "file": "Ikebana_A3_Noguchi_Bridge.stl",
+    "blend": "Ikebana_A3_Noguchi_Bridge.blend",
+    "title": "A3 — Noguchi Bone-Arch",
+    "subtitle": "Planar Squircle Outer Facets / Soft Liquid Inner Void",
+    "dims": [154.4, 71.8, 266.9],
+    "tris": 81486,
+    "liner": "Standardized Ø42.0 × 95.0 mm glass liner socket + flat horizontal flange ledge (6.57 mm min wall)",
+    "ballast": "38.6 cm³ triple 43° vaulted root pockets (31.3° dry / 21.4° loaded tip stability)",
+    "overhangs": "0.0 mm² > 48° · 0% supports"
+  },
+  {
+    "id": "A4",
+    "file": "Ikebana_A4_Leaning_Reed.stl",
+    "blend": "Ikebana_A4_Leaning_Reed.blend",
+    "title": "A4 — Wind-Swept Reed",
+    "subtitle": "Fukinagashi Asymmetric Lean (+24 mm Swept Crown)",
+    "dims": [155.5, 71.8, 281.1],
+    "tris": 84416,
+    "liner": "Standardized Ø42.0 × 95.0 mm glass liner socket + flat horizontal flange ledge (6.79 mm min wall)",
+    "ballast": "40.4 cm³ triple 43° vaulted root pockets (29.6° dry / 20.5° loaded tip stability)",
+    "overhangs": "0.0 mm² > 48° · 0% supports"
+  },
+  {
+    "id": "A5",
+    "file": "Ikebana_A5_Rooted_Fork.stl",
+    "blend": "Ikebana_A5_Rooted_Fork.blend",
+    "title": "A5 — Mother & Tendril",
+    "subtitle": "Massive Sculpted Primary Trunk + Delicate Looping Tendril",
+    "dims": [147.6, 75.8, 274.4],
+    "tris": 82146,
+    "liner": "Standardized Ø42.0 × 95.0 mm glass liner socket + flat horizontal flange ledge (6.85 mm min wall)",
+    "ballast": "36.6 cm³ triple 43° vaulted root pockets (30.4° dry / 21.1° loaded tip stability)",
+    "overhangs": "0.0 mm² > 48° · 0% supports"
+  },
+  {
+    "id": "A6",
+    "file": "Ikebana_A6_Ribbon_Twist.stl",
+    "blend": "Ikebana_A6_Ribbon_Twist.blend",
+    "title": "A6 — Ceramic Ribbons",
+    "subtitle": "Wide 2:1 Architectural Ribbons with Full 90° (25%) Twist",
+    "dims": [147.6, 76.1, 269.1],
+    "tris": 84412,
+    "liner": "Standardized Ø42.0 × 95.0 mm glass liner socket + flat horizontal flange ledge (6.66 mm min wall)",
+    "ballast": "40.5 cm³ triple 43° vaulted root pockets (32.4° dry / 22.2° loaded tip stability)",
+    "overhangs": "0.0 mm² > 48° · 0% supports"
+  },
+  {
+    "id": "A7",
+    "file": "Ikebana_A7_Canyon_Loop.stl",
+    "blend": "Ikebana_A7_Canyon_Loop.blend",
+    "title": "A7 — Low-Belly Amphora Loop",
+    "subtitle": "Grounded Low-Slung Loop Sweeping into Tall Slender Throat",
+    "dims": [161.5, 79.7, 272.6],
+    "tris": 85038,
+    "liner": "Standardized Ø42.0 × 95.0 mm glass liner socket + flat horizontal flange ledge (6.40 mm min wall)",
+    "ballast": "45.3 cm³ triple 43° vaulted root pockets (34.6° dry / 24.1° loaded tip stability)",
+    "overhangs": "0.0 mm² > 48° · 0% supports"
+  },
+  {
+    "id": "A8",
+    "file": "Ikebana_A8_Tri_Root_Arch.stl",
+    "blend": "Ikebana_A8_Tri_Root_Arch.blend",
+    "title": "A8 — Tri-Root Chalice",
+    "subtitle": "Three Asymmetric Tapering Stems (360° Shifting Windows)",
+    "dims": [142.8, 138.3, 273.1],
+    "tris": 105736,
+    "liner": "Standardized Ø42.0 × 95.0 mm glass liner socket + flat horizontal flange ledge (7.82 mm min wall)",
+    "ballast": "44.4 cm³ tripod 43° vaulted root pockets (47.7° dry / 36.6° loaded tip stability)",
+    "overhangs": "0.0 mm² > 48° · 0% supports"
+  },
+  {
+    "id": "A9",
+    "file": "Ikebana_A9_Fluted_Stalk.stl",
+    "blend": "Ikebana_A9_Fluted_Stalk.blend",
+    "title": "A9 — Botanical Fluted Stalks",
+    "subtitle": "Ribbed Bamboo-Like Stems Melting into Satin Ceramic Join",
+    "dims": [150.7, 75.8, 270.1],
+    "tris": 84774,
+    "liner": "Standardized Ø42.0 × 95.0 mm glass liner socket + flat horizontal flange ledge (6.79 mm min wall)",
+    "ballast": "38.8 cm³ triple 43° vaulted root pockets (31.6° dry / 21.8° loaded tip stability)",
+    "overhangs": "0.0 mm² > 48° · 0% supports"
+  }
+]
