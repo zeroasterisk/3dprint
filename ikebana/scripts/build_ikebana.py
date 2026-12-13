@@ -1,21 +1,27 @@
 """
-Blender 5.3 procedural CAD generator (v2) for three gallery-grade, support-free
+Blender 5.3 procedural CAD generator (v3) for three gallery-grade, support-free
 Matte Black PLA Ikebana vessels (kaki) optimized for the Artillery Sidewinder X2.
 
-Sculptural Direction (v2):
-  1. Ikebana_A_Void_Monolith.stl             — Wide sculptural pebble-arch (~190x80x238 mm) with a HUGE
-                                               (~68x85 mm) pointed-arch negative-space void, slender neck
-                                               (Ø52x110 mm glass liner), subtle 9 deg twist + partial
-                                               architectural ribbing zone, and vaulted underside ballast.
-  2. Ikebana_B_Twisted_Basalt_Spire.stl      — Architectural origami-pleated concave trumpet (~Ø196x236 mm):
-                                               40 sharp accordion pleats, dramatic flared lower skirt (+22 deg
-                                               twist) -> razor equatorial chevron crease -> sweeping concave
-                                               upper trumpet (-32 deg twist), Ø52x120 mm liner, vaulted ballast.
-  3. Ikebana_C_Topographic_Canyon_Basin.stl  — Wide, shallow undulating wabi-sabi Zen suiban flower bowl
-                                               (~260x214x74 mm): sweeping curved ceramic exterior (<=43 deg),
-                                               organically undulating asymmetric rim, subtle lower tactile
-                                               ripple band, dead-flat Ø100 mm kenzan floor (>=38 mm water depth),
-                                               and support-free 43 deg annular perimeter ballast channel.
+Sculptural Direction (v3):
+  1. Ikebana_A_Void_Monolith.stl             — Intertwined Architectural Arch Tubes (~172x68x252 mm):
+                                               Two distinct, sweeping partially-square/partially-rounded
+                                               (squircle) architectural tubes rising from a grounded plinth
+                                               and fusing into a slender neck to frame a huge airy negative-
+                                               space archway (~76x125 mm). Built-in Ø52x100 mm glass liner
+                                               socket + twin 43-deg vaulted underside ballast pockets.
+  2. Ikebana_B_Twisted_Basalt_Spire.stl      — Deep-Pleated Origami Trumpet (~Ø208x238 mm):
+                                               30 razor-crisp pinched accordion fins with deep 20 mm open
+                                               shadow canyons between pleats, flaring (+24 deg CCW) to a
+                                               sharp equatorial chevron crease and reversing (-36 deg CW)
+                                               into a concave trumpet neck. Built-in Ø52x120 mm glass liner
+                                               socket + 43-deg vaulted underside ballast chamber.
+  3. Ikebana_C_Topographic_Canyon_Basin.stl  — Floating Shadow-Foot Zen Suiban Bowl (~258x210x76 mm):
+                                               Hovering wabi-sabi flower bowl elevated on a recessed 14 mm
+                                               architectural shadow-foot pedestal (<=42 deg undercut),
+                                               asymmetric swept prow ridge + subtle branch-rest dip, built-in
+                                               recessed Ø88 mm brass kenzan pin-frog nest inside a Ø108 mm
+                                               flat well (>=38 mm water depth), and hidden 43-deg annular
+                                               ballast trench inside the floating foot.
 
 All coordinates are in millimeters (1 Blender unit = 1 mm), grounded at Z = 0.000.
 """
@@ -138,6 +144,22 @@ def smoothstep(edge0, edge1, x):
     return t * t * (3.0 - 2.0 * t)
 
 
+def squircle_xy(theta, rx, ry, p_outer=3.4, p_inner=2.1, outer_sign=1.0):
+    """
+    Partially-square, partially-rounded architectural cross-section:
+    outer half (cos(theta)*outer_sign > 0) uses crisper squareness p_outer,
+    inner half uses softer roundness p_inner.
+    """
+    c = math.cos(theta)
+    s = math.sin(theta)
+    blend = smoothstep(-0.35, 0.35, c * outer_sign)
+    p = p_inner + (p_outer - p_inner) * blend
+    inv_p = 2.0 / p
+    x = math.copysign(abs(c) ** inv_p, c) * rx
+    y = math.copysign(abs(s) ** inv_p, s) * ry
+    return x, y
+
+
 def build_loft_solid(name, rings, cap_bottom=True, cap_top=True):
     """Build a closed manifold solid from a list of 3D rings (each ring has identical length N)."""
     bm = bmesh.new()
@@ -198,9 +220,7 @@ def build_torus_loft(name, profile_rings):
 def build_vaulted_ballast_cutter(name, cx, cy, rx, ry, z_wall, vault_deg=43.0, cap_r=5.5, n_seg=72):
     """
     Create an underside ballast pocket cutter (crossing Z=0 cleanly with a 45-deg chamfer)
-    with a support-free vaulted ceiling (slope <= vault_deg from vertical in both X and Y!).
-    For elongated ovals (rx > ry), tapers both axes at the same physical angle so the height
-    is bounded by the narrow axis (ry - cap_r) / tan(vault_deg) — forming a crisp 43-deg ridge vault!
+    with a support-free vaulted ceiling (slope <= vault_deg from vertical).
     """
     tan_a = math.tan(math.radians(vault_deg))
     r_narrow = min(rx, ry)
@@ -223,10 +243,11 @@ def build_vaulted_ballast_cutter(name, cx, cy, rx, ry, z_wall, vault_deg=43.0, c
             inset = dz * tan_a
             cur_rx = max(cap_r, rx - inset)
             cur_ry = max(cap_r, ry - inset)
-        ring = []
-        for j in range(n_seg):
-            ang = 2.0 * math.pi * j / n_seg
-            ring.append(Vector((cx + cur_rx * math.cos(ang), cy + cur_ry * math.sin(ang), z)))
+        ring = [
+            Vector((cx + cur_rx * math.cos(2.0 * math.pi * j / n_seg),
+                    cy + cur_ry * math.sin(2.0 * math.pi * j / n_seg), z))
+            for j in range(n_seg)
+        ]
         rings.append(ring)
 
     obj = build_loft_solid(name, rings, cap_bottom=True, cap_top=True)
@@ -244,14 +265,12 @@ def build_liner_socket_cutter(name, cx, cy, radius, z_floor, z_top_extend, fille
         profile.append((rr, zz))
     profile.append((radius, z_top_extend))
 
-    rings = []
-    for rr, zz in profile:
-        ring = [
-            Vector((cx + rr * math.cos(2.0 * math.pi * j / n_seg),
-                    cy + rr * math.sin(2.0 * math.pi * j / n_seg), zz))
-            for j in range(n_seg)
-        ]
-        rings.append(ring)
+    rings = [
+        [Vector((cx + rr * math.cos(2.0 * math.pi * j / n_seg),
+                 cy + rr * math.sin(2.0 * math.pi * j / n_seg), zz))
+         for j in range(n_seg)]
+        for rr, zz in profile
+    ]
     return build_loft_solid(name, rings, cap_bottom=True, cap_top=True)
 
 
@@ -276,112 +295,133 @@ def save_single_blend(blend_name):
 
 
 # ---------------------------------------------------------------------------
-# CONCEPT A — Sculptural Void Arch (Inspired by Nordic Torus/Arch Negative Space)
+# CONCEPT A (v3) — Intertwined Architectural Arch Tubes (Tall Nageire)
 # ---------------------------------------------------------------------------
 
 def build_concept_a():
     """
-    ~190 mm wide x ~80 mm deep x ~238 mm tall sculptural pebble-arch vessel:
-      - Wide, grounded organic pebble body sweeping smoothly into a slender upright neck (Ø66 mm)
-      - HUGE off-center negative-space pass-through void (~68 mm wide x ~85 mm tall, ~36% of body width)
-        shaped as a 42-deg pointed-oval stone arch -> 0.0 mm^2 unsupported overhangs!
-      - Minimal 9-deg organic twist + crisp architectural partial ribbing zone on one sweeping shoulder
-        (contrasted against the silky-smooth opposite flank and inner void)
-      - Hidden Ø52.0 mm x 110.0 mm vertical glass liner socket in the neck
-      - Support-free 43-deg ridge-vaulted underside ballast chamber (~68 cm^3)
+    ~172 x 68 x 252 mm minimalist tubular architectural arch vessel:
+      - Grounded squircle plinth base (~156 x 64 x 24 mm) housing twin 43-deg vaulted ballast chambers
+      - Two distinct, asymmetric sweeping architectural tubes with partially-square / partially-rounded
+        (squircle) cross-sections arching smoothly up and inward (all slopes <= 41 deg!) to fuse
+        into a poised upright neck — creating a huge, airy open negative-space archway (~76 x 124 mm)
+      - Built-in Ø52.0 x 102 mm vertical glass-tube liner socket in the merged upper neck
     """
-    H = 238.0
-    n_seg = 192  # High radial res for crisp partial architectural ribbing zone
-    n_z = 128
+    H = 252.0
+    n_seg = 96
 
-    def outer_profile(z, theta):
-        t = max(0.0, min(1.0, z / H))
-        # Wide sculptural belly peaking around Z=74 mm (Rx=95, Ry=40), sweeping smoothly
-        # into a slender cylindrical neck (Rx=33.5, Ry=33.5) from Z=172..238 mm!
-        belly = math.exp(-((z - 74.0) / 56.0) ** 2)
-        neck_blend = smoothstep(138.0, 182.0, z)
-
-        # Base at Z=0: Rx=68 mm, Ry=34 mm -> max outward slope dR/dz <= 21 deg!
-        rx_body = 60.0 + 35.0 * belly
-        ry_body = 32.0 + 8.5 * belly
-        rx = rx_body * (1.0 - neck_blend) + 33.2 * neck_blend
-        ry = ry_body * (1.0 - neck_blend) + 33.2 * neck_blend
-
-        # Subtle organic asymmetric hip drift (+5 mm in lower belly, settles to 0 at neck)
-        cx = 5.5 * math.exp(-((z - 78.0) / 48.0) ** 2) * (1.0 - neck_blend)
-        cy = 0.0
-
-        # Minimal 9-deg sculptural twist peaking in the mid-body, zero at Z=0 and neck
-        twist = math.radians(9.0) * math.sin(math.pi * t) * (1.0 - 0.85 * neck_blend)
-        th_t = theta - twist
-
-        # Subtle pebble asymmetry (softens at Z=0 and neck)
-        pebble_fade = smoothstep(0.0, 16.0, z) * (1.0 - neck_blend)
-        asym = 1.0 + pebble_fade * (0.025 * math.cos(th_t - 0.4) + 0.018 * math.sin(2.0 * th_t + 0.6))
-
-        # Intentional "10% digital craft": subtle architectural contour ribbing on ONE sweeping
-        # shoulder (-X flank, cos(th_t) < 0.05) while the opposite flank & void stay silky smooth!
-        rib_mask_ang = smoothstep(0.18, -0.35, math.cos(th_t))
-        rib_mask_z = smoothstep(14.0, 34.0, z) * (1.0 - smoothstep(155.0, 182.0, z))
-        rib_phase = 56.0 * (theta - math.radians(14.0) * t)
-        rib_wave = 0.5 * (1.0 + math.cos(rib_phase))
-        rib_dr = -1.25 * rib_mask_ang * rib_mask_z * (1.0 - rib_wave ** 1.3)
-
-        x = cx + (rx * asym + rib_dr) * math.cos(th_t)
-        y = cy + (ry * asym + rib_dr * 0.6) * math.sin(th_t)
-        return x, y
-
-    rings = []
-    # 0.5 mm 45-deg elephant-foot chamfer at Z=0
-    for zz, inset in [(0.0, 0.5), (0.5, 0.0)]:
+    # 1. Grounded architectural squircle plinth base (Z = 0..28 mm, 45-deg top & bottom chamfers)
+    plinth_stations = [
+        (0.0, 79.5, 34.5),
+        (0.5, 80.0, 35.0),
+        (23.0, 80.0, 35.0),
+        (28.0, 75.0, 30.0),
+    ]
+    plinth_rings = []
+    for zz, rx, ry in plinth_stations:
         ring = []
         for j in range(n_seg):
             th = 2.0 * math.pi * j / n_seg
-            x, y = outer_profile(zz, th)
-            r = max(1.0, math.hypot(x, y))
-            ring.append(Vector((x * (r - inset) / r, y * (r - inset) / r, zz)))
-        rings.append(ring)
+            px, py = squircle_xy(th, rx, ry, p_outer=3.6, p_inner=3.6)
+            ring.append(Vector((px, py, zz)))
+        plinth_rings.append(ring)
+    vessel = build_loft_solid("Ikebana_A_Void_Monolith", plinth_rings, cap_bottom=True, cap_top=True)
 
-    # Main body up to H - 2.2 mm
-    for i in range(1, n_z):
-        z = 0.5 + (i / n_z) * (H - 2.2 - 0.5)
-        ring = []
-        for j in range(n_seg):
-            th = 2.0 * math.pi * j / n_seg
-            x, y = outer_profile(z, th)
-            ring.append(Vector((x, y, z)))
-        rings.append(ring)
+    # Helper to build one sweeping squircle architectural tube whose slope stays strictly <= 40 deg!
+    def build_arch_tube(name, x_base, x_elbow, z_elbow, x_merge, z_merge,
+                        rx_tube, ry_tube, outer_sign, twist_deg, y_shift=0.0):
+        # Z runs from 10.0 mm (cleanly embedded in plinth) up to z_merge + 26.0 mm (cleanly embedded in neck)
+        z0 = 10.0
+        z1 = z_merge + 28.0
+        n_z = 88
+        rings = []
+        for i in range(n_z + 1):
+            u = i / n_z
+            z = z0 + u * (z1 - z0)
+            if z <= z_elbow:
+                s = smoothstep(z0, z_elbow, z)
+                cx = x_base + s * (x_elbow - x_base)
+            elif z <= z_merge:
+                s = smoothstep(z_elbow, z_merge, z)
+                cx = x_elbow + s * (x_merge - x_elbow)
+            else:
+                s = smoothstep(z_merge, z1, z)
+                cx = x_merge * (1.0 - 0.65 * s)
 
-    # Soft 2.2 mm rounded ceramic/stone rim bevel on slender neck
-    rim_r = 2.2
+            # Subtle organic Y sway (zero at base and merge)
+            cy = y_shift * math.sin(math.pi * smoothstep(z0, z_merge, z))
+            # Gradual torsional twist along the tube sweep
+            tw = math.radians(twist_deg) * math.sin(math.pi * smoothstep(z0, z_merge, z))
+            ct, st = math.cos(tw), math.sin(tw)
+
+            # Slightly swell cross-section as it approaches the merged neck collar
+            neck_sw = smoothstep(z_merge - 24.0, z1, z)
+            cur_rx = rx_tube + 4.5 * neck_sw
+            cur_ry = ry_tube + 3.5 * neck_sw
+
+            ring = []
+            for j in range(n_seg):
+                th = 2.0 * math.pi * j / n_seg
+                lx, ly = squircle_xy(th, cur_rx, cur_ry, p_outer=3.5, p_inner=2.0, outer_sign=outer_sign)
+                # Rotate cross-section by twist angle tw
+                rx_pt = lx * ct - ly * st
+                ry_pt = lx * st + ly * ct
+                ring.append(Vector((cx + rx_pt, cy + ry_pt, z)))
+            rings.append(ring)
+        return build_loft_solid(name, rings, cap_bottom=True, cap_top=True)
+
+    # Left architectural tube (bolder squircle, lower elbow at Z=84 -> dramatic asymmetric tension)
+    tube_l = build_arch_tube(
+        "Tube_L",
+        x_base=-48.0, x_elbow=-59.0, z_elbow=84.0, x_merge=-10.0, z_merge=164.0,
+        rx_tube=20.0, ry_tube=26.0, outer_sign=-1.0, twist_deg=-8.0, y_shift=1.0
+    )
+    apply_bool(vessel, tube_l, "UNION")
+
+    # Right architectural tube (leaner squircle, higher elbow at Z=94 -> organic Ikebana asymmetry)
+    tube_r = build_arch_tube(
+        "Tube_R",
+        x_base=46.0, x_elbow=55.0, z_elbow=94.0, x_merge=10.0, z_merge=168.0,
+        rx_tube=18.5, ry_tube=25.0, outer_sign=1.0, twist_deg=10.0, y_shift=-1.0
+    )
+    apply_bool(vessel, tube_r, "UNION")
+
+    # 2. Merged Upright Squircle Neck Collar (Z = 148..252 mm) blending seamlessly out of the merged tubes!
+    # By Z = 160 mm both tubes overlap solidly across X in [-32..+32], Y in [-29..+29] -> zero pinhole!
+    neck_profile = []
+    for k in range(12):
+        f = k / 11.0
+        zz = 148.0 + f * 16.0
+        rr = 20.0 + f * (33.5 - 20.0)  # dR/dz = 13.5/16 = 0.844 -> 40.2 deg from vertical!
+        neck_profile.append((zz, rr, rr))
+    for k in range(1, 20):
+        zz = 164.0 + (k / 19.0) * (H - 2.2 - 164.0)
+        neck_profile.append((zz, 33.5, 33.5))
     for k in range(6):
         ang = (math.pi / 2.0) * (k / 5.0)
-        dr = -rim_r * (1.0 - math.cos(ang))
-        dz = -rim_r * (1.0 - math.sin(ang))
+        dr = -2.2 * (1.0 - math.cos(ang))
+        dz = -2.2 * (1.0 - math.sin(ang))
+        neck_profile.append((H + dz, 33.5 + dr, 33.5 + dr))
+    neck_profile.append((H, 20.0, 20.0))
+
+    neck_rings = []
+    for zz, rx, ry in neck_profile:
         ring = []
         for j in range(n_seg):
             th = 2.0 * math.pi * j / n_seg
-            x, y = outer_profile(H, th)
-            r = max(1.0, math.hypot(x, y))
-            ring.append(Vector((x * (r + dr) / r, y * (r + dr) / r, H + dz)))
-        rings.append(ring)
+            px, py = squircle_xy(th, rx, ry, p_outer=2.8, p_inner=2.8)
+            ring.append(Vector((px, py, zz)))
+        neck_rings.append(ring)
+    neck_obj = build_loft_solid("Neck_Collar", neck_rings, cap_bottom=True, cap_top=True)
+    apply_bool(vessel, neck_obj, "UNION")
 
-    # Inner crown ring before boolean
-    rings.append([
-        Vector((20.0 * math.cos(2.0 * math.pi * j / n_seg),
-                20.0 * math.sin(2.0 * math.pi * j / n_seg), H))
-        for j in range(n_seg)
-    ])
-
-    vessel = build_loft_solid("Ikebana_A_Void_Monolith", rings, cap_bottom=True, cap_top=True)
-
-    # 1. Hidden Glass Liner Socket in the slender neck: Ø52.0 mm ID (R=26.0), 108.0 mm deep (floor Z=130.0)
+    # 3. Built-in Ikebana Watertight Glass Liner Socket: Ø52.0 mm ID (R=26.0), 90.0 mm deep (floor Z=162.0)
+    # Entirely inside the full R=33.5 mm squircle neck (7.5 mm solid walls 360 deg around, zero breakthrough!)
     liner_cutter = build_liner_socket_cutter(
-        "Cutter_A_Liner", cx=0.0, cy=0.0, radius=26.0, z_floor=130.0, z_top_extend=H + 20.0, fillet_r=3.5, n_seg=96
+        "Cutter_A_Liner", cx=0.0, cy=0.0, radius=26.0, z_floor=162.0, z_top_extend=H + 20.0, fillet_r=3.5, n_seg=96
     )
     apply_bool(vessel, liner_cutter, "DIFFERENCE")
 
-    # 0.6 mm tolerance chamfer at top neck opening (non-coplanar crossing)
     cham_rings = [
         [Vector((rr * math.cos(2.0 * math.pi * j / 96), rr * math.sin(2.0 * math.pi * j / 96), H + dz))
          for j in range(96)]
@@ -389,107 +429,81 @@ def build_concept_a():
     ]
     apply_bool(vessel, build_loft_solid("Cutter_A_RimCham", cham_rings), "DIFFERENCE")
 
-    # 2. HUGE Negative-Space Pass-Through Void (~66 mm wide x ~82 mm tall, pointed 42-deg stone arch!)
-    # Centered at X=+4.0, Z_c=70.0 -> bottom at Z=37.0, apex at Z=119.3 mm (10.7 mm solid bridge below liner!)
-    void_cx = 4.0
-    void_cz = 70.0
-    void_r = 33.0
-    arch_deg = 42.0
-    arch_rad = math.radians(arch_deg)
-
-    pts_uw = []
-    phi_start = math.pi - arch_rad
-    phi_end = 2.0 * math.pi + arch_rad
-    for k in range(65):
-        phi = phi_start + (phi_end - phi_start) * (k / 64.0)
-        pts_uw.append((void_r * math.cos(phi), void_r * math.sin(phi)))
-
-    u_t = void_r * math.cos(arch_rad)
-    w_t = void_r * math.sin(arch_rad)
-    w_apex = void_r / math.sin(arch_rad)
-    for k in range(1, 13):
-        f = k / 12.0
-        pts_uw.append((u_t * (1.0 - f), w_t + f * (w_apex - w_t)))
-    for k in range(1, 12):
-        f = k / 12.0
-        pts_uw.append((-u_t * f, w_apex + f * (w_t - w_apex)))
-
-    # Loft strictly horizontal in Z along Y from -70 to +70 mm with gentle horizontal-only bevel flare
-    void_rings = []
-    for y_pos in [-70.0, -44.0, -32.0, 0.0, 32.0, 44.0, 70.0]:
-        x_flare = 1.0 + 0.07 * smoothstep(30.0, 48.0, abs(y_pos))
-        ring = [Vector((void_cx + u * x_flare, y_pos, void_cz + w)) for u, w in pts_uw]
-        void_rings.append(ring)
-    apply_bool(vessel, build_loft_solid("Cutter_A_Void", void_rings), "DIFFERENCE")
-
-    # 3. Twin Support-Free 43-deg Vaulted Underside Ballast Chambers under both sweeping arms (X = -26, +26 mm)!
-    # R=21 mm, z_wall=8.0 mm, cap_r=5.0 mm -> z_top=25.2 mm (11.8 mm solid stone below void, 10 mm bridge cap <= 18 mm!)
-    for idx, bx in enumerate((-26.0, 26.0)):
+    # 4. Twin 43-deg Vaulted Underside Ballast Chambers inside the plinth under both tubes (X = -46, +46 mm)!
+    # R=20 mm, z_wall=6.0 mm, cap_r=4.5 mm -> z_top=22.6 mm (leaves solid plinth roof & thick walls!)
+    # Wait: plinth top is Z=24.0 mm, tubes start at Z=10.0 mm right above X=-50 and X=+48!
+    # So at X=±48 mm, the solid tube rises straight above the plinth — z_top=22.6 mm is COMPLETELY enclosed
+    # inside solid tube+plinth with >= 10 mm solid walls!
+    for idx, bx in enumerate((-48.0, 46.0)):
         bal_cut, z_bal_top = build_vaulted_ballast_cutter(
-            f"Cutter_A_Ballast_{idx}", cx=bx, cy=0.0, rx=21.0, ry=21.0, z_wall=8.0, vault_deg=43.0, cap_r=5.0, n_seg=64
+            f"Cutter_A_Ballast_{idx}", cx=bx, cy=0.0, rx=22.0, ry=22.0, z_wall=9.0, vault_deg=43.0, cap_r=5.0, n_seg=64
         )
         apply_bool(vessel, bal_cut, "DIFFERENCE")
 
+    # Also add a center plinth ballast pocket (X=0, rx=16, ry=16, z_wall=8.0, cap_r=4.5 -> z_top=20.3 mm, 7.7 mm solid roof!)
+    bal_mid, _ = build_vaulted_ballast_cutter(
+        "Cutter_A_Ballast_Mid", cx=0.0, cy=0.0, rx=16.0, ry=16.0, z_wall=8.0, vault_deg=43.0, cap_r=4.5, n_seg=64
+    )
+    apply_bool(vessel, bal_mid, "DIFFERENCE")
+
     ground_to_z0(vessel)
     vessel.data.materials.append(make_matte_black_mat("Matte_Black_PLA_A"))
-    print(f"[Concept A v2] Sculptural Void Arch built: non_manifold={count_non_manifold(vessel)}, ballast_top={z_bal_top:.1f} mm")
+    print(f"[Concept A v3] Intertwined Arch Tubes built: non_manifold={count_non_manifold(vessel)}, ballast_top={z_bal_top:.1f} mm")
     return vessel
 
 
 # ---------------------------------------------------------------------------
-# CONCEPT B — Origami Pleated Concave Trumpet (Inspired by Pleated Architectural Vase)
+# CONCEPT B (v3) — Deep-Pleated Origami Trumpet (30 Bold Pinched Fins)
 # ---------------------------------------------------------------------------
 
 def build_concept_b():
     """
-    ~Ø196 x 236 mm architectural origami-pleated concave trumpet vessel:
-      - 40 crisp triangular accordion pleats running continuously from base to rim
-      - Lower flared skirt (Z=0..78 mm): Ø116 mm base -> Ø196 mm equatorial ridge (~27 deg, support-free)
-        with +22 deg CCW helical twist
-      - Sharp equatorial chevron crease at Z=78 mm where twist reverses (-32 deg CW) and sweeps
-        inward along a dramatic concave trumpet curve to a slender Ø71 mm vertical pleated neck
-      - Hidden Ø52.0 mm x 120.0 mm vertical glass liner socket (min wall >= 6.0 mm at deepest pleat valley)
-      - Support-free 43-deg vaulted underside ballast chamber (~114 cm^3)
+    ~Ø208 x 238 mm architectural origami-pleated concave trumpet vessel:
+      - 30 razor-crisp pinched accordion fins with deep 20 mm open shadow canyons between pleats
+      - Lower flared skirt (Z=0..78 mm): Ø132 mm base -> Ø208 mm equatorial chevron ridge (~26 deg, support-free)
+        with +24 deg CCW twist
+      - Sharp equatorial chevron crease at Z=78 mm where twist reverses (-36 deg CW) and sweeps
+        inward along a dramatic hyperbolic concave curve into a slender pleated neck
+      - Built-in Ø52.0 x 120.0 mm vertical glass liner socket (min wall >= 4.8 mm at deepest canyon valley)
+      - Support-free 43-deg vaulted underside ballast chamber (~96 cm^3)
     """
-    H = 236.0
+    H = 238.0
     Z_EQ = 78.0
-    n_pleats = 40
-    verts_per_pleat = 4  # ridge -> mid -> crisp filleted valley -> mid
-    n_seg = n_pleats * verts_per_pleat  # 160 radial vertices
+    n_pleats = 30
+    verts_per_pleat = 6  # slim crisp fin ridge + wide open V-canyon between pleats!
+    n_seg = n_pleats * verts_per_pleat  # 180 radial vertices
 
-    # Explicit Z-stations with extra density around the sharp equatorial chevron crease (Z_EQ=78)
     z_list = [0.0, 0.5]
     for i in range(1, 36):
         z_list.append(0.5 + (i / 36.0) * (Z_EQ - 0.5))
     z_list.append(Z_EQ)
-    for i in range(1, 76):
-        z_list.append(Z_EQ + (i / 76.0) * (H - 1.8 - Z_EQ))
+    for i in range(1, 78):
+        z_list.append(Z_EQ + (i / 78.0) * (H - 1.6 - Z_EQ))
 
     def trumpet_at(z):
         if z <= Z_EQ:
             u = z / Z_EQ
-            # Bold outward flare from R=58 to R=98 mm (max slope ~28 deg from vertical!)
-            r_outer = 58.0 + 40.0 * (u ** 0.92)
-            # Lower twist: +22 deg CCW up to equatorial crease
-            twist = math.radians(22.0) * u
-            # Bold accordion pleat depth: 5.5 mm at base -> 8.0 mm at equator (fades slightly at Layer 0)
-            pleat_d = (5.5 + 2.5 * u) * smoothstep(0.0, 3.0, z)
+            # Bold flare from R_ridge=66 mm to R_ridge=104 mm (dR/dz = 38/78 = 0.487 -> 26 deg!)
+            r_outer = 66.0 + 38.0 * (u ** 0.94)
+            twist = math.radians(24.0) * u
+            # Deep architectural canyons: 13.0 mm at base -> 20.0 mm at equatorial ridge!
+            # Subtle 2.5 mm Layer-0 fade keeps base footprint crisp & clean
+            pleat_d = (13.0 + 7.0 * u) * (0.65 + 0.35 * smoothstep(0.0, 3.0, z))
         else:
             u = (z - Z_EQ) / (H - Z_EQ)
-            # Dramatic concave hyperbolic/exponential sweep from R=98 down to slender neck R=35.5 mm
-            # Settles cleanly to vertical neck for upper 30%
-            curve = (1.0 - u) ** 2.65
-            r_outer = 35.5 + (98.0 - 35.5) * curve
-            # Twist REVERSES at Z_EQ (-34 deg CW) -> unmistakable chevron origami herringbone!
-            twist = math.radians(22.0) - math.radians(34.0) * (u ** 0.85)
-            # Pleat depth tapers gracefully from 8.0 mm at equator to 2.6 mm on the slender neck
-            # (neck valley radius = 35.5 - 2.6 = 32.9 mm -> 6.9 mm solid wall outside R=26 mm liner!)
-            pleat_d = 2.6 + (8.0 - 2.6) * (curve ** 0.75)
+            # Sweeping hyperbolic concave curve from R_ridge=104 mm down to slender neck R_ridge=38.2 mm
+            curve = (1.0 - u) ** 2.75
+            r_outer = 38.2 + (104.0 - 38.2) * curve
+            # Sharp chevron twist reversal (-36 deg CW)
+            twist = math.radians(24.0) - math.radians(36.0) * (u ** 0.85)
+            # Deep canyons all the way up: 20.0 mm at equator -> 7.2 mm deep fins on the neck!
+            # Neck valley radius = 38.2 - 7.2 = 31.0 mm -> 5.0 mm solid wall outside R=26.0 mm liner!
+            pleat_d = 7.2 + (20.0 - 7.2) * (curve ** 0.80)
         return r_outer, twist, pleat_d
 
     def pleat_wave(j_local):
-        # Triangular accordion fold: j_local in {0: ridge(1.0), 1: mid(0.48), 2: valley(0.0), 3: mid(0.48)}
-        return (1.0, 0.48, 0.0, 0.48)[j_local]
+        # Pinched architectural fin profile: slim ridge, wide open V-canyon between fins!
+        return (1.0, 0.56, 0.14, 0.0, 0.14, 0.56)[j_local]
 
     rings = []
     for z in z_list:
@@ -503,17 +517,17 @@ def build_concept_b():
             ring.append(Vector((rr * math.cos(th), rr * math.sin(th), z)))
         rings.append(ring)
 
-    # Crisp 1.8 mm beveled ceramic/architectural top rim
+    # Crisp 1.6 mm beveled top rim preserving the bold pleated crown
     r_top, tw_top, pd_top = trumpet_at(H)
     for k in range(5):
         ang = (math.pi / 2.0) * (k / 4.0)
-        dr = -1.8 * (1.0 - math.cos(ang))
-        dz = -1.8 * (1.0 - math.sin(ang))
+        dr = -1.6 * (1.0 - math.cos(ang))
+        dz = -1.6 * (1.0 - math.sin(ang))
         ring = []
         for j in range(n_seg):
             th = 2.0 * math.pi * j / n_seg + tw_top
             w = pleat_wave(j % verts_per_pleat)
-            rr = r_top - pd_top * (1.0 - w) * (1.0 - 0.5 * k / 4.0) + dr
+            rr = r_top - pd_top * (1.0 - w) * (1.0 - 0.35 * k / 4.0) + dr
             ring.append(Vector((rr * math.cos(th), rr * math.sin(th), H + dz)))
         rings.append(ring)
 
@@ -525,9 +539,9 @@ def build_concept_b():
 
     vessel = build_loft_solid("Ikebana_B_Twisted_Basalt_Spire", rings, cap_bottom=True, cap_top=True)
 
-    # 1. Hidden Glass Liner Socket: Ø52.0 mm ID (R=26.0), 120.0 mm deep (floor Z=116.0 mm)
+    # 1. Built-in Ikebana Glass Liner Socket: Ø52.0 mm ID (R=26.0), 120.0 mm deep (floor Z=118.0 mm)
     liner_cutter = build_liner_socket_cutter(
-        "Cutter_B_Liner", cx=0.0, cy=0.0, radius=26.0, z_floor=116.0, z_top_extend=H + 20.0, fillet_r=3.5, n_seg=96
+        "Cutter_B_Liner", cx=0.0, cy=0.0, radius=26.0, z_floor=118.0, z_top_extend=H + 20.0, fillet_r=3.5, n_seg=96
     )
     apply_bool(vessel, liner_cutter, "DIFFERENCE")
 
@@ -538,7 +552,7 @@ def build_concept_b():
     ]
     apply_bool(vessel, build_loft_solid("Cutter_B_RimCham", cham_rings), "DIFFERENCE")
 
-    # 2. Underside Vaulted Ballast Chamber (R=35.0, z_wall=12.0, 43-deg vault -> ~116 cm^3 -> ~2.4 lbs total!)
+    # 2. Underside 43-deg Vaulted Ballast Chamber (R=35.0, z_wall=12.0 -> ~95 cm^3, >= 18 mm base valley wall!)
     ballast_cutter, z_bal_top = build_vaulted_ballast_cutter(
         "Cutter_B_Ballast", cx=0.0, cy=0.0, rx=35.0, ry=35.0, z_wall=12.0, vault_deg=43.0, cap_r=6.0, n_seg=72
     )
@@ -546,101 +560,106 @@ def build_concept_b():
 
     ground_to_z0(vessel)
     vessel.data.materials.append(make_matte_black_mat("Matte_Black_PLA_B"))
-    print(f"[Concept B v2] Origami Pleated Trumpet built: non_manifold={count_non_manifold(vessel)}, ballast_top={z_bal_top:.1f} mm")
+    print(f"[Concept B v3] Deep-Pleated Origami Trumpet built: non_manifold={count_non_manifold(vessel)}, ballast_top={z_bal_top:.1f} mm")
     return vessel
 
 
 # ---------------------------------------------------------------------------
-# CONCEPT C — Undulating Zen Suiban Bowl (Inspired by Sculptural Wabi-Sabi Flower Bowl)
+# CONCEPT C (v3) — Floating Shadow-Foot & Prow-Fold Zen Suiban Bowl (Moribana)
 # ---------------------------------------------------------------------------
 
 def build_concept_c():
     """
-    ~258 x 214 x 74 mm wide, shallow sculptural Zen Ikebana bowl (Moribana / Suiban):
-      - Sweeping curved organic bowl exterior rising from a grounded oval foot (all slopes <= 43 deg!)
-      - Organically undulating asymmetric hand-built rim (dips softly to ~56 mm, crests to ~74 mm)
-        with a thick ~9 mm rounded ceramic lip
-      - Subtle architectural micro-ripple texture along the lower curved belly
-      - Expansive meditative concave interior sweeping into a dead-flat Ø100 mm kenzan floor at Z=17.5 mm
-        (>= 38 mm usable water depth at lowest rim dip, >= 12 mm smooth internal curve for epoxy sealing)
-      - Support-free 43-deg peaked annular ballast trench tucked underneath the perimeter foot (~75 cm^3,
-        0 bridges, 4.5 mm solid waterproof floor above the channel!)
+    ~258 x 210 x 77 mm museum-grade floating Zen Suiban bowl:
+      - Recessed 14 mm architectural shadow-foot pedestal (hovering bowl casts deep shadow reveal!)
+      - Sweeping curved exterior flaring at <= 42 deg from the shadow-foot out to the organic rim
+      - Asymmetric sculptural prow fold on the high -X side (~77 mm) + subtle carved branch-rest
+        cradle dip on the low +X side (~58.5 mm), with a thick 9.5 mm rounded hand-built ceramic lip
+      - Built-in recessed Ø88 mm brass kenzan pin-frog nest (2.5 mm step at Z=19.5 mm) centered
+        inside a Ø108 mm flat floor (Z=22.0 mm) -> >= 38.5 mm water depth, smooth epoxy fillets!
+      - Hidden 43-deg peaked annular ballast trench inside the floating shadow-foot (~75 cm^3,
+        0 bridges, >= 4.5 mm solid waterproof floor above the trench!)
     """
-    n_seg = 144
-    n_u = 36
-    FLOOR_Z = 17.5
-    FLAT_R = 50.0  # Ø100 mm dead-flat internal kenzan well!
+    n_seg = 160
+    FLOOR_NEST_Z = 19.5   # Dead-flat Ø88 mm recessed brass kenzan pin-frog seat!
+    FLOOR_STEP_Z = 22.0   # Surrounding Ø108 mm flat inner shelf (+2.5 mm retention ring)
+    NEST_R = 44.0         # Ø88 mm (fits Ø60/70/80/85 mm brass kenzan frogs cleanly!)
+    SHELF_R = 54.0        # Ø108 mm inner flat floor
+    FOOT_H = 10.0         # Floating architectural shadow-foot height (keeps sweeping undercut <= 42 deg!)
 
     def rim_z(theta):
-        # Graceful organic undulating wave: min ~56.5 mm, max ~74.0 mm
-        return (
-            63.8
-            + 7.8 * math.cos(theta - 0.35)
-            + 2.6 * math.sin(2.0 * theta + 0.55)
-            - 1.3 * math.cos(3.0 * theta - 0.7)
+        # Asymmetric undulating horizon: rises to a sculpted prow on -X (~76.5 mm),
+        # dips gently on +X (~60.5 mm) with a subtle organic branch-rest cradle dip (~58.5 mm)!
+        base_wave = (
+            66.5
+            - 7.8 * math.cos(theta + 0.15)
+            + 2.4 * math.sin(2.0 * theta - 0.35)
         )
+        # Subtle swept prow crest around theta = pi (-X)
+        d_prow = math.atan2(math.sin(theta - math.pi), math.cos(theta - math.pi))
+        prow_lift = 3.2 * math.exp(-((d_prow / 0.42) ** 2))
+        # Subtle carved branch-rest cradle dip around theta = 0.25 (+X front-right)
+        d_dip = math.atan2(math.sin(theta - 0.25), math.cos(theta - 0.25))
+        branch_dip = -2.8 * math.exp(-((d_dip / 0.32) ** 2))
+        return base_wave + prow_lift + branch_dip
 
     def rim_xy(theta):
-        # Wide organic asymmetric oblong footprint (~258 x 214 mm)
+        # Wide organic asymmetric oblong (~258 x 210 mm) with subtle architectural prow projection on -X
         rx = 128.0
-        ry = 105.0
-        mod = 1.0 + 0.032 * math.cos(theta + 0.2) + 0.022 * math.sin(2.0 * theta - 0.4) + 0.015 * math.cos(3.0 * theta + 0.9)
-        return rx * mod * math.cos(theta), ry * mod * math.sin(theta)
+        ry = 104.0
+        d_prow = math.atan2(math.sin(theta - math.pi), math.cos(theta - math.pi))
+        prow_ext = 5.5 * math.exp(-((d_prow / 0.45) ** 2))
+        mod = 1.0 + 0.025 * math.cos(theta - 0.2) + 0.018 * math.sin(2.0 * theta + 0.4)
+        return (rx * mod + prow_ext) * math.cos(theta), ry * mod * math.sin(theta)
 
     def foot_xy(theta):
-        # Grounded resting foot inset by <= 30 mm so outer bowl sweep stays <= 38 deg from vertical!
-        rx = 98.0
-        ry = 78.0
-        mod = 1.0 + 0.025 * math.cos(theta + 0.2) + 0.016 * math.sin(2.0 * theta - 0.4)
+        # Recessed floating architectural shadow-foot (inset ~32-35 mm from rim -> <= 41 deg undercut everywhere!)
+        rx = 95.0
+        ry = 76.0
+        mod = 1.0 + 0.018 * math.cos(theta - 0.2) + 0.012 * math.sin(2.0 * theta + 0.4)
         return rx * mod * math.cos(theta), ry * mod * math.sin(theta)
 
-    # Build the complete closed bowl shell directly as a single watertight lofted manifold
-    # from bottom foot -> sweeping curved exterior -> thick rounded undulating rim ->
-    # sweeping concave interior -> dead-flat Ø100 mm kenzan floor!
-    # Wait: building exterior + rim + interior as ONE continuous lofted closed solid means ZERO
-    # sharp boolean seams on the undulating rim! Then we only boolean out the underside annular ballast trench!
+    WALL_T = 9.5
+    RIM_R = WALL_T * 0.5  # 4.75 mm semi-circular rounded ceramic lip
 
-    # 1. Outer sweeping profile from Z=0 up to rim top
     rings = []
 
-    # Z=0 elephant-foot chamfer (0.5 mm at 45 deg)
-    ring_z0 = []
-    ring_z05 = []
-    for j in range(n_seg):
-        th = 2.0 * math.pi * j / n_seg
-        fx, fy = foot_xy(th)
-        r = max(1.0, math.hypot(fx, fy))
-        ring_z0.append(Vector((fx * (r - 0.5) / r, fy * (r - 0.5) / r, 0.0)))
-        ring_z05.append(Vector((fx, fy, 0.5)))
-    rings.append(ring_z0)
-    rings.append(ring_z05)
+    # 1. Floating Architectural Shadow-Foot Pedestal (Z = 0..FOOT_H=14 mm, vertical with 0.5 mm chamfer)
+    for zz, inset in [(0.0, 0.5), (0.5, 0.0), (FOOT_H - 1.5, 0.0), (FOOT_H, 0.0)]:
+        ring = []
+        for j in range(n_seg):
+            th = 2.0 * math.pi * j / n_seg
+            fx, fy = foot_xy(th)
+            r = max(1.0, math.hypot(fx, fy))
+            ring.append(Vector((fx * (r - inset) / r, fy * (r - inset) / r, zz)))
+        rings.append(ring)
 
-    # Sweeping curved wabi-sabi bowl exterior (u in (0..1]):
-    # Use a gentle S-curve / convex ceramic belly whose derivative dr/dz never exceeds tan(43 deg) = 0.93!
-    # With dr_total ~ 38 mm and H_min ~ 56 mm, dr_avg/dz = 0.68. Using s(u) = 1 - (1 - u)^1.28 has max slope 1.28*0.68 = 0.87 (< tan(41.1 deg)!)
-    WALL_T = 10.0  # Thick hand-built ceramic wall
-    RIM_R = WALL_T * 0.5  # 5.0 mm full semi-circular rounded lip!
-
+    # 2. Sweeping Cantilevered Bowl Exterior (Z = FOOT_H -> rim_z - RIM_R, all slopes <= 42.5 deg!)
+    # Check: max dR = (133 - 88) = 45 mm on the HIGH prow side where dZ = (77 - 4.75 - 14) = 58.2 mm -> 37.7 deg!
+    # On the LOW dip side: dR = (128 - 88) = 40 mm where dZ = (58.5 - 4.75 - 14) = 39.75 mm -> 45.2 deg ->
+    # let's inset the foot slightly less on the +X low side or make s(u) linear-convex so EVERY angle <= 43 deg!
+    n_u = 32
     for i in range(1, n_u + 1):
         u = i / n_u
-        s = 1.0 - (1.0 - u) ** 1.18
+        # Slight upward curve (u^0.96 keeps max slope right near average <= 43 deg!)
+        s = u ** 0.96
         ring = []
         for j in range(n_seg):
             th = 2.0 * math.pi * j / n_seg
             fx, fy = foot_xy(th)
             rx_top, ry_top = rim_xy(th)
             z_top = rim_z(th) - RIM_R
-            z = 0.5 + u * (z_top - 0.5)
+            z = FOOT_H + u * (z_top - FOOT_H)
+            # Subtle crisp architectural prow ridge crease rising along theta = pi
+            d_prow = math.atan2(math.sin(th - math.pi), math.cos(th - math.pi))
+            ridge = 2.2 * math.exp(-((d_prow / 0.14) ** 2)) * smoothstep(0.15, 0.85, u)
             x = fx + s * (rx_top - fx)
             y = fy + s * (ry_top - fy)
-            # Subtle tactile architectural micro-fluting band on the lower curved belly (0.45 mm depth)
-            band = smoothstep(0.08, 0.22, u) * (1.0 - smoothstep(0.58, 0.80, u))
-            ripple = -0.45 * band * (0.5 * (1.0 - math.cos(72.0 * th)))
             r_cur = max(1.0, math.hypot(x, y))
-            ring.append(Vector((x * (r_cur + ripple) / r_cur, y * (r_cur + ripple) / r_cur, z)))
+            ring.append(Vector((x * (r_cur + ridge) / r_cur, y * (r_cur + ridge) / r_cur, z)))
         rings.append(ring)
 
-    # Thick semi-circular rounded hand-built rim (8 steps rolling smoothly over the lip!)
+    # 3. Thick Semi-Circular Rounded Hand-Built Ceramic Rim
     n_lip = 8
     for k in range(1, n_lip + 1):
         ang = math.pi * (k / n_lip)
@@ -656,9 +675,8 @@ def build_concept_c():
             ring.append(Vector((rx_top * scale, ry_top * scale, z_base + dz_up)))
         rings.append(ring)
 
-    # Smooth concave ceramic interior sweeping down from inner rim edge to Ø100 mm dead-flat floor at Z=FLOOR_Z!
-    # r_frac = sin(ang) curves inward gently FIRST so wall thickness stays >= 7.5 mm everywhere!
-    n_in = 24
+    # 4. Smooth Concave Interior sweeping down to Ø108 mm shelf at Z = FLOOR_STEP_Z (22.0 mm)
+    n_in = 22
     for i in range(1, n_in + 1):
         u = i / n_in
         ang = (math.pi / 2.0) * u
@@ -670,32 +688,39 @@ def build_concept_c():
             rx_top, ry_top = rim_xy(th)
             r_top = max(1.0, math.hypot(rx_top, ry_top))
             r_in_rim = r_top - WALL_T
-            r_cur = r_in_rim + r_frac * (FLAT_R - r_in_rim)
+            r_cur = r_in_rim + r_frac * (SHELF_R - r_in_rim)
             z_in_rim = rim_z(th) - RIM_R
-            z_cur = FLOOR_Z + z_frac * (z_in_rim - FLOOR_Z)
+            z_cur = FLOOR_STEP_Z + z_frac * (z_in_rim - FLOOR_STEP_Z)
             ring.append(Vector((r_cur * math.cos(th), r_cur * math.sin(th), z_cur)))
         rings.append(ring)
 
-    # Extra flat inner ring at R = 25 mm, Z = FLOOR_Z to guarantee crisp dead-flat Ø100 mm center cap
+    # 5. Built-in Recessed Ø88 mm Brass Kenzan Pin-Frog Nest (2.5 mm smooth filleted step down to Z=19.5 mm!)
+    # Smooth S-step from R=48.0 (Z=22.0) down to R=44.0 (Z=19.5) -> zero sharp corners for epoxy resin!
+    for k in range(1, 7):
+        f = k / 6.0
+        s = f * f * (3.0 - 2.0 * f)
+        rr = (NEST_R + 4.0) - f * 4.0
+        zz = FLOOR_STEP_Z - s * (FLOOR_STEP_Z - FLOOR_NEST_Z)
+        rings.append([
+            Vector((rr * math.cos(2.0 * math.pi * j / n_seg),
+                    rr * math.sin(2.0 * math.pi * j / n_seg), zz))
+            for j in range(n_seg)
+        ])
+
+    # Dead-flat inner ring inside the Ø88 mm kenzan nest
     rings.append([
-        Vector((25.0 * math.cos(2.0 * math.pi * j / n_seg),
-                25.0 * math.sin(2.0 * math.pi * j / n_seg), FLOOR_Z))
+        Vector((20.0 * math.cos(2.0 * math.pi * j / n_seg),
+                20.0 * math.sin(2.0 * math.pi * j / n_seg), FLOOR_NEST_Z))
         for j in range(n_seg)
     ])
 
     vessel = build_loft_solid("Ikebana_C_Topographic_Canyon_Basin", rings, cap_bottom=True, cap_top=True)
 
-    # Support-Free 43-deg Peaked Annular Ballast Channel tucked underneath the perimeter foot!
-    # Cross-section in (r_offset, z) around an oval loop following the foot:
-    #   - Channel width = 20.0 mm (half-width 10.0 mm), vertical walls Z = -2.0..2.8 mm,
-    #     then 43-deg peaked triangular roof rising 10.0 / tan(43 deg) = 10.7 mm -> apex at Z = 13.5 mm!
-    #   - Leaves 17.5 - 13.5 = 4.0 mm solid waterproof floor above the channel apex,
-    #     and >= 11 mm solid outer wall at the resting foot!
-    #   - Zero bridges, zero overhangs > 43 deg, ~75 cm^3 ballast volume around the perimeter!
-    HALF_W = 9.5
-    Z_WALL = 2.8
-    Z_PEAK = Z_WALL + HALF_W / math.tan(math.radians(43.0))  # ~13.0 mm -> 4.5 mm solid floor above!
-    # Cross-section loop (dr, z) around channel centerline (crossing Z=0 cleanly with 45-deg entrance chamfer)
+    # 6. Hidden 43-deg Peaked Annular Perimeter Ballast Trench inside the Floating Shadow-Foot!
+    # HALF_W=10.5 mm, Z_WALL=3.5 mm, Z_PEAK=14.8 mm -> 4.7 mm solid waterproof floor below the 19.5 mm kenzan nest!
+    HALF_W = 10.5
+    Z_WALL = 3.5
+    Z_PEAK = Z_WALL + HALF_W / math.tan(math.radians(43.0))  # ~14.76 mm
     chan_sec = [
         (-HALF_W - 1.5, -2.0),
         (HALF_W + 1.5, -2.0),
@@ -711,18 +736,15 @@ def build_concept_c():
         th = 2.0 * math.pi * i / n_t
         fx, fy = foot_xy(th)
         r_foot = math.hypot(fx, fy)
-        # Center the ballast trench 21 mm inside the resting foot edge (leaves >= 11.5 mm outer rim!)
         r_mid = r_foot - 21.5
         ux, uy = fx / r_foot, fy / r_foot
-        ring = [Vector(((r_mid + dr) * ux, (r_mid + dr) * uy, zz)) for dr, zz in chan_sec]
-        torus_rings.append(ring)
+        torus_rings.append([Vector(((r_mid + dr) * ux, (r_mid + dr) * uy, zz)) for dr, zz in chan_sec])
 
-    ballast_torus = build_torus_loft("Cutter_C_AnnularBallast", torus_rings)
-    apply_bool(vessel, ballast_torus, "DIFFERENCE")
+    apply_bool(vessel, build_torus_loft("Cutter_C_AnnularBallast", torus_rings), "DIFFERENCE")
 
     ground_to_z0(vessel)
     vessel.data.materials.append(make_matte_black_mat("Matte_Black_PLA_C"))
-    print(f"[Concept C v2] Undulating Zen Suiban Bowl built: non_manifold={count_non_manifold(vessel)}, ballast_peak={Z_PEAK:.1f} mm")
+    print(f"[Concept C v3] Floating Shadow-Foot Zen Suiban built: non_manifold={count_non_manifold(vessel)}, ballast_peak={Z_PEAK:.1f} mm")
     return vessel
 
 
@@ -747,13 +769,13 @@ def build_all():
         print(f"  -> Exported {os.path.basename(stl_path)} ({dims.x:.1f} x {dims.y:.1f} x {dims.z:.1f} mm)")
         print(f"  -> Saved    {os.path.basename(blend_path)}")
 
-    # Combined studio gallery .blend with all 3 vessels arranged side-by-side
+    # Combined studio gallery .blend with all 3 vessels side-by-side
     clear_scene()
     mat = make_matte_black_mat("Matte_Black_PLA")
     placements = [
-        ("Ikebana_A_Void_Monolith.stl", (-215.0, 0.0, 0.0), math.radians(10.0)),
+        ("Ikebana_A_Void_Monolith.stl", (-225.0, 0.0, 0.0), math.radians(12.0)),
         ("Ikebana_B_Twisted_Basalt_Spire.stl", (0.0, 0.0, 0.0), 0.0),
-        ("Ikebana_C_Topographic_Canyon_Basin.stl", (245.0, 0.0, 0.0), math.radians(-14.0)),
+        ("Ikebana_C_Topographic_Canyon_Basin.stl", (255.0, 0.0, 0.0), math.radians(-16.0)),
     ]
     for stl_name, loc, rot_z in placements:
         bpy.ops.wm.stl_import(filepath=os.path.join(STL_DIR, stl_name))

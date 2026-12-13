@@ -8,9 +8,9 @@ All three vessels are engineered as **100% support-free, brimless** prints for t
 
 | Vessel | Dimensions (mm) | Overhangs `> 46°` | Water Strategy | Ballast Cavity | Ballasted Mass & Tip Stability |
 | :--- | :--- | :---: | :--- | :---: | :--- |
-| **A — Sculptural Void Arch** | `191.8 × 76.4 × 238.0` | `0.0 mm²` | `Ø51.9 × 108.0 mm` glass tube liner | Twin `43°` vaulted pockets (`42.5 cm³`) | `1.57–1.77 lbs` · `26.8°` tip angle |
-| **B — Origami Pleated Trumpet** | `195.5 × 195.5 × 236.0` | `0.0 mm²` | `Ø52.0 × 120.0 mm` glass tube liner | `43°` vaulted cone (`93.5 cm³`) | `3.04–3.49 lbs` · `45.0°` tip angle |
-| **C — Undulating Zen *Suiban* Bowl** | `254.3 × 212.0 × 73.3` | `0.0 mm²` | Direct-hold `Ø100 mm` flat *kenzan* well (`39 mm` min depth, `56.5–73.3 mm` undulating rim) | `43°`-peaked annular perimeter trench (`61.7 cm³`) | `1.76–2.06 lbs` · `76.6°` tip angle |
+| **A — Intertwined Arch Tubes** | `160.1 × 70.0 × 252.0` | `0.0 mm²` | `Ø52.0 × 90.0 mm` glass tube liner | Triple `43°` vaulted plinth pockets (`61.6 cm³`) | `1.53–1.83 lbs` · `31.1°` tip angle |
+| **B — Deep-Pleated Origami Trumpet** | `208.0 × 206.9 × 238.0` | `0.0 mm²` | `Ø51.9 × 120.0 mm` glass tube liner | `43°` vaulted cone (`94.3 cm³`) | `3.31–3.76 lbs` · `48.2°` tip angle |
+| **C — Floating Shadow-Foot *Suiban*** | `265.6 × 206.7 × 76.7` | `0.0 mm²` | Direct-hold recessed `Ø88 mm` brass *kenzan* nest (`36.7 mm` min depth, `56.2–76.7 mm` prow rim) | `43°`-peaked annular perimeter trench inside shadow-foot (`76.1 cm³`) | `1.85–2.22 lbs` · `76.4°` tip angle |
 
 ---
 
