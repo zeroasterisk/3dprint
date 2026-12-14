@@ -9,5 +9,8 @@ Each print card links a staged OctoPi G-code to its GitHub Pages 3D viewer URL, 
 * [Tray — Full Catan Player Set (33 pcs, Any Color)](/prints/tray-catan-player-33x.md) - `easy` · `4h 24m`, `34.7 g`, any standard PLA (`alan/ASX2_Tray_Catan_Player_Set_33x.gcode`)
 * [Tray — Wandering Towers Player Set (5x Wizards v3 + 6x Potion Halves)](/prints/tray-wt-player-11x.md) - `easy` · `2h 05m`, `16.0 g`, any standard PLA (`alan/ASX2_Tray_WT_Player_Set_11x.gcode`)
 * [Tray — All 9x Catan Port / Harbor Emblems](/prints/tray-harbors-9x.md) - `easy` · `1h 27m`, `11.8 g`, single-color PLA (`alan/ASX2_Tray_Harbors_9x.gcode`)
-* [Red Ketchup Bottles + Wandering Towers Red Set](/prints/red-ketchup-and-wizards.md) - `medium` · completed (`alan/ASX2_Red_2Bottles_5Wizards_6Potions.gcode`)
-* [Fidget Fabric Fried Egg (Mesh Pause Print)](/prints/fried-egg-fabric-mesh.md) - `hard` · **ask before starting!** Requires fabric/mesh pause layer
+
+## Archived / Not Currently Staged in `alan/`
+
+* [Red Ketchup Bottles + Wandering Towers Red Set](/prints/red-ketchup-and-wizards.md) - completed & moved to `alan/archive/`
+* [Fidget Fabric Fried Egg (Mesh Pause Print)](/prints/fried-egg-fabric-mesh.md) - `hard` · **not staged on OctoPi; ask Alan before ever running!**

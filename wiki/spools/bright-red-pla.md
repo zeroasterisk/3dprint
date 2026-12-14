@@ -1,10 +1,10 @@
 ---
 type: Filament Spool
 title: Bright Red PLA
-description: Currently loaded Bright Red PLA spool, calibrated at 210C nozzle and 65->60C bed.
-tags: [spool, pla, red, loaded]
+description: Bright Red PLA spool (completed Red Catan & Ketchup/WT batches), calibrated at 210C nozzle and 65->60C bed.
+tags: [spool, pla, red, available]
 status: stable
-inventory_status: loaded
+inventory_status: available
 hsv_code: bright_red
 temp_range_c: "190-220"
 calibrated_temp_c: 210
