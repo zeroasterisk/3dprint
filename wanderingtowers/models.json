@@ -1,5 +1,18 @@
 [
   {
+    "file": "Tray_WT_Player_Set_11x.stl",
+    "tris": 38096,
+    "size_kb": 1860.2,
+    "dims": [
+      154.0,
+      72.9,
+      23.3
+    ],
+    "title": "Tray: Full WT Player Set (5x Wizards v3 + 6x Potion Halves)",
+    "category": "Print Trays",
+    "color": "#7c6cf6"
+  },
+  {
     "file": "Tower_Raven_Vaulted.stl",
     "tris": 48712,
     "size_kb": 2378.6,

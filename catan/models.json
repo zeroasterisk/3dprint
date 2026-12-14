@@ -1,5 +1,77 @@
 [
   {
+    "file": "Tray_Forest_4x.stl",
+    "tris": 13896,
+    "size_kb": 678.6,
+    "dims": [
+      167.0,
+      191.6,
+      20.4
+    ],
+    "title": "Tray: All 4x Forest Hexes (Dark Green)",
+    "category": "Print Trays",
+    "qty": 4,
+    "color": "#2f6b3c",
+    "filament": "Dark Green PLA (~97.8g \u00b7 11h 50m)",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Single-color print tray with all 4 Catan Forest hexes packed center-bed (8mm gap, brimless)."
+  },
+  {
+    "file": "Tray_Pasture_4x.stl",
+    "tris": 11072,
+    "size_kb": 540.7,
+    "dims": [
+      167.0,
+      191.6,
+      13.3
+    ],
+    "title": "Tray: All 4x Sheep / Pasture Hexes (Lime Green)",
+    "category": "Print Trays",
+    "qty": 4,
+    "color": "#7cb84b",
+    "filament": "Lime Green PLA (~90.8g \u00b7 10h 44m)",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Single-color print tray with all 4 Catan Pasture/Sheep hexes packed center-bed (8mm gap, brimless)."
+  },
+  {
+    "file": "Tray_Catan_Player_Set_33x.stl",
+    "tris": 11216,
+    "size_kb": 547.7,
+    "dims": [
+      218.0,
+      60.2,
+      29.4
+    ],
+    "title": "Tray: Full Catan Player Set (33 pcs \u2014 Any Color)",
+    "category": "Print Trays",
+    "qty": 33,
+    "color": "#e06d2b",
+    "filament": "Any Player Color PLA (~34.7g \u00b7 4h 24m)",
+    "layer_height": "0.16mm",
+    "m600": null,
+    "desc": "Complete single-color Catan player tray: 15x Road, 5x Settlement, 4x City, 3x City Wall, 6x v3 Spear-Knights (2x Lv1/2/3). Brimless, --bottom-layers 12."
+  },
+  {
+    "file": "Tray_Harbors_9x.stl",
+    "tris": 11644,
+    "size_kb": 568.6,
+    "dims": [
+      151.0,
+      40.8,
+      4.0
+    ],
+    "title": "Tray: All 9x Port / Harbor Emblems",
+    "category": "Print Trays",
+    "qty": 9,
+    "color": "#e8e0cc",
+    "filament": "Cream / Single Color or M600 (~11.8g \u00b7 1h 27m)",
+    "layer_height": "0.16mm",
+    "m600": "3.40mm (L23) optional",
+    "desc": "All 9 Catan Harbor dock tokens (4x 3:1 + Brick, Ore, Wheat, Wood, Wool) packed center-bed (6mm gap, brimless)."
+  },
+  {
     "file": "CK_Barbarian_Ship.stl",
     "tris": 876,
     "size_kb": 42.9,
