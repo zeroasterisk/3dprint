@@ -3,6 +3,7 @@
 Each print card links a staged OctoPi G-code to its GitHub Pages 3D viewer URL, spool requirements, difficulty tier, and operator checklist.
 
 * [40mm First-Layer Z-Test Square](/prints/first-layer-z-test.md) - `easy` · 2-minute Z-offset squish verification square (`alan/ASX2_Test_FirstLayer_Square_40mm.gcode`)
+* [Tray — 10x Wandering Towers v2 (4x Plain + 6x Raven)](/prints/tray-wt-10x-towers-v2.md) - `medium` · `25h 12m`, `235.0 g`, Tan PLA (`alan/ASX2_Tan_10x_WT_Towers_v2_2wall.gcode`)
 * [Tray — All 4x Catan Forest Hexes](/prints/tray-forest-4x.md) - `easy` · `11h 50m`, `97.8 g`, Dark Green PLA (`alan/ASX2_Tray_Forest_4x.gcode`)
 * [Tray — All 4x Catan Sheep / Pasture Hexes](/prints/tray-pasture-4x.md) - `easy` · `10h 44m`, `90.8 g`, Lime Green PLA (`alan/ASX2_Tray_Pasture_4x.gcode`)
 * [Tray — Full Catan Player Set (33 pcs, Any Color)](/prints/tray-catan-player-33x.md) - `easy` · `4h 24m`, `34.7 g`, any standard PLA (`alan/ASX2_Tray_Catan_Player_Set_33x.gcode`)
