@@ -16,7 +16,7 @@
     .wrap { max-width: 1320px; margin: 0 auto; }
     .crumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.35rem; }
     h1 { font-size: clamp(1.45rem, 3vw, 2.1rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.35rem; }
-    .subtitle { color: var(--muted); font-size: 0.93rem; max-width: 900px; }
+    .subtitle { color: var(--muted); font-size: 0.93rem; max-width: 920px; }
     .pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; }
     .pill { font-size: 0.74rem; font-weight: 650; padding: 0.2rem 0.6rem; border-radius: 999px; background: var(--surface2); border: 1px solid var(--border); color: #cdd6e6; }
     .pill.good { color: var(--green); border-color: rgba(69,196,134,0.35); background: rgba(69,196,134,0.08); }
@@ -28,7 +28,7 @@
     @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
 
     .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
-    .list { padding: 0.55rem; max-height: 670px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.35rem; }
+    .list { padding: 0.55rem; max-height: 760px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.35rem; }
     .cat { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 0.4rem 0.55rem 0.15rem; }
     .item { padding: 0.62rem 0.75rem; border-radius: 10px; cursor: pointer; border: 1px solid transparent; transition: all 0.15s ease; }
     .item:hover { background: var(--surface2); }
@@ -37,14 +37,42 @@
     .item-sub { font-size: 0.76rem; color: var(--muted); margin-top: 0.12rem; }
 
     .bar { padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
-    .ctrl-bar { padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); background: #12151c; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); }
+    .ctrl-bar { padding: 0.58rem 1rem; border-bottom: 1px solid var(--border); background: #12151c; display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; font-size: 0.81rem; color: var(--muted); }
+    .ctrl-bar.markup { background: #151924; }
     .ctrl-bar label { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; }
-    .ctrl-bar input[type=range] { width: 140px; accent-color: var(--accent); }
-    .btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.78rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .ctrl-bar input[type=range] { width: 130px; accent-color: var(--accent); }
+    .sep { color: var(--border); margin: 0 0.15rem; user-select: none; }
+    .btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.38rem 0.72rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); font-size: 0.79rem; font-weight: 600; cursor: pointer; transition: border-color 0.12s ease, background 0.12s ease; }
     .btn:hover { border-color: var(--accent); }
     .btn.active, .btn.primary { background: var(--accent); border-color: var(--accent); color: #14120c; }
+    .btn.good { background: rgba(69,196,134,0.16); border-color: rgba(69,196,134,0.55); color: #8af0bd; }
+    .btn.good:hover { background: rgba(69,196,134,0.28); }
 
-    #viewport { width: 100%; height: 550px; background: radial-gradient(circle at 50% 38%, #2a2f3b 0%, #12151c 75%); }
+    .swatches { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .swatch { width: 20px; height: 20px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: transform 0.12s ease; }
+    .swatch:hover { transform: scale(1.12); }
+    .swatch.active { border-color: #ffffff; box-shadow: 0 0 0 2px rgba(255,255,255,0.22); }
+
+    .vp-wrap { position: relative; width: 100%; height: 550px; background: radial-gradient(circle at 50% 38%, #2a2f3b 0%, #12151c 75%); overflow: hidden; }
+    #viewport { width: 100%; height: 100%; }
+    #draw-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; touch-action: none; }
+    #draw-canvas.drawing { pointer-events: auto; cursor: crosshair; }
+    #draw-canvas.pinning { pointer-events: auto; cursor: cell; }
+    .vp-badge { position: absolute; top: 10px; left: 12px; font-size: 0.74rem; font-weight: 650; padding: 0.25rem 0.6rem; border-radius: 8px; background: rgba(14,16,20,0.78); border: 1px solid var(--border); color: #cdd6e6; pointer-events: none; backdrop-filter: blur(4px); }
+    .toast { position: absolute; bottom: 12px; right: 12px; font-size: 0.78rem; font-weight: 650; padding: 0.42rem 0.8rem; border-radius: 9px; background: rgba(20,24,33,0.92); border: 1px solid rgba(69,196,134,0.55); color: #8af0bd; opacity: 0; transform: translateY(6px); transition: all 0.2s ease; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .notes-panel { padding: 0.75rem 1rem; border-top: 1px solid var(--border); background: #131720; display: flex; flex-direction: column; gap: 0.55rem; }
+    .notes-row { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+    .note-input { flex: 1; min-width: 200px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); padding: 0.42rem 0.65rem; font-size: 0.82rem; font-family: inherit; }
+    .note-input:focus { outline: none; border-color: var(--accent); }
+    .pin-list { display: flex; flex-direction: column; gap: 0.4rem; }
+    .pin-item { display: flex; align-items: center; gap: 0.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 0.38rem 0.55rem; font-size: 0.8rem; }
+    .pin-num { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.74rem; color: #0e1014; flex-shrink: 0; }
+    .pin-coord { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+    .pin-del { background: transparent; border: none; color: var(--muted); cursor: pointer; font-size: 0.95rem; padding: 0 0.25rem; }
+    .pin-del:hover { color: #ff5252; }
+
     .spec-strip { padding: 0.9rem 1rem; border-top: 1px solid var(--border); background: #12151c; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; font-size: 0.82rem; }
     .spec-k { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
     .spec-v { color: var(--text); margin-top: 0.1rem; }
@@ -69,24 +97,24 @@
   <header>
     <div class="wrap">
       <div class="crumb"><a href="../../index.html">← All Projects</a> / <a href="../index.html">Ikebana Collection</a> / Concept A — 9 Variations</div>
-      <h1>Concept A — 9 Organic Botanical-Ceramic Arch Variations</h1>
+      <h1>Concept A — 9 Sculptural Botanical-Ceramic Variations (v4)</h1>
       <p class="subtitle">
-        "Half like a plant, half like ceramics": nine asymmetric <em>C²</em>-curved intertwined arch vessels with thicker grounded roots tapering thinner as they rise,
-        twists up to 90° (25% rotation), seamless liquid-clay joins into an intermediate neck, built-in Ø42 mm watertight glass-tube liner sockets (fits 38–40 mm flower tubes), and vaulted underside ballast pockets.
+        Continuous crossed-knee &amp; wrapping-tendril flowing solids with +45–50% wider grounded bases, seamless chalice transitions, half-fluted stone/plant contrasts,
+        standardized Ø42.0 × 95.0 mm watertight glass liner sockets (dead-flat horizontal flange ledge), and 43° pointed-cone underside ballast vaults.
       </p>
       <div class="pills">
         <span class="pill good">9/9 Watertight Manifold STLs</span>
         <span class="pill good">0.0 mm² Overhangs &gt; 48°</span>
-        <span class="pill gold">10 Native Blender 5.3 (.blend) Files</span>
-        <span class="pill">Ø42 mm Glass Tube Liner Socket</span>
-        <span class="pill">31°–49° Ballasted Tip Stability</span>
+        <span class="pill gold">✏️ Built-in 3D Draw &amp; Pin Markup Studio</span>
+        <span class="pill">Ø42.0 × 95.0 mm Glass Liner Socket</span>
+        <span class="pill">1.86–2.21 lbs · 22.6°–42.1° Loaded Tip Stability</span>
       </div>
     </div>
   </header>
 
   <main>
     <div class="wrap">
-      <h2>Interactive 3D Explorer — Compare All 9 or Inspect Individually</h2>
+      <h2>Interactive 3D Explorer &amp; Visual Feedback Studio</h2>
       <div class="layout">
         <aside class="panel"><div class="list" id="model-list"></div></aside>
         <section class="panel">
@@ -100,16 +128,54 @@
               <a class="btn primary" id="dl-stl" download>Download STL ↓</a>
             </div>
           </div>
+
           <div class="ctrl-bar">
             <span>Finish:</span>
-            <button class="btn active" id="mat-black">Matte Black PLA</button>
-            <button class="btn" id="mat-stone">Matte Stone PLA</button>
+            <button class="btn active" id="mat-black">Matte Black</button>
+            <button class="btn" id="mat-stone">Matte Stone</button>
             <button class="btn" id="btn-wire">Wireframe</button>
-            <span style="margin-left:0.4rem;">|</span>
-            <label><input type="checkbox" id="clip-on" /> Cross-Section Cutaway</label>
+            <button class="btn active" id="btn-spin" title="Toggle auto-rotation">⟳ Spin</button>
+            <span class="sep">|</span>
+            <label><input type="checkbox" id="clip-on" /> Cutaway</label>
             <label id="clip-wrap" style="opacity:0.45;">Slice Depth <input type="range" id="clip-slider" min="-70" max="70" value="0" disabled /></label>
           </div>
-          <div id="viewport"></div>
+
+          <div class="ctrl-bar markup">
+            <span>Markup:</span>
+            <button class="btn active" id="tool-orbit" title="Rotate, zoom, and pan the 3D model">🔄 Orbit</button>
+            <button class="btn" id="tool-pen" title="Draw freehand directly over the current 3D angle">✏️ Draw</button>
+            <button class="btn" id="tool-arrow" title="Drag to place a directional arrow">↗ Arrow</button>
+            <button class="btn" id="tool-pin" title="Click on the 3D mesh to drop a numbered pin with exact (X,Y,Z) mm coordinates">📍 3D Pin</button>
+            <span class="sep">|</span>
+            <div class="swatches" id="swatches">
+              <button class="swatch active" data-color="#ff5252" style="background:#ff5252;" title="Red — Cut / Remove / Fix"></button>
+              <button class="swatch" data-color="#38bdf8" style="background:#38bdf8;" title="Cyan — Add / Widen / Pull Out"></button>
+              <button class="swatch" data-color="#fbbf24" style="background:#fbbf24;" title="Gold — Note / Highlight"></button>
+              <button class="swatch" data-color="#4ade80" style="background:#4ade80;" title="Green — Keep / Love This"></button>
+            </div>
+            <span class="sep">|</span>
+            <button class="btn" id="btn-undo" title="Undo last stroke, arrow, or pin">↩ Undo</button>
+            <button class="btn" id="btn-clear" title="Clear all drawings and pins">🗑 Clear</button>
+            <span class="sep">|</span>
+            <button class="btn good" id="btn-copy-img" title="Copy annotated PNG straight to clipboard so you can Cmd+V into chat">📋 Copy Image</button>
+            <button class="btn" id="btn-copy-txt" title="Copy model ID, camera angle, and exact 3D (X,Y,Z) mm pin coordinates">📝 Copy Coords</button>
+            <button class="btn" id="btn-save-png" title="Download high-res annotated PNG">💾 Save PNG</button>
+          </div>
+
+          <div class="vp-wrap" id="vp-wrap">
+            <div id="viewport"></div>
+            <canvas id="draw-canvas"></canvas>
+            <div class="vp-badge" id="vp-badge">🔄 Orbit Mode · Rotate to any angle, then click ✏️ Draw, ↗ Arrow, or 📍 3D Pin</div>
+            <div class="toast" id="toast"></div>
+          </div>
+
+          <div class="notes-panel" id="notes-panel">
+            <div class="notes-row">
+              <input class="note-input" id="overall-note" type="text" placeholder="Optional overall feedback note for this view (included in exported PNG &amp; copied notes)…" />
+            </div>
+            <div class="pin-list" id="pin-list"></div>
+          </div>
+
           <div class="spec-strip" id="spec-strip"></div>
         </section>
       </div>
@@ -119,15 +185,15 @@
         <div class="card">
           <img src="../renders/render_concept_a_9_grid.png" alt="3x3 Gallery of 9 Concept A Variations" onclick="openLB(this.src)" />
           <div class="card-body">
-            <div class="card-title">All 9 Variations — Matte Black PLA 3×3 Showcase</div>
-            <div class="card-desc">Top row: A1 Calla Swoop · A2 Helical Embrace · A3 Noguchi Bone-Arch. Middle row: A4 Wind-Swept Reed · A5 Mother &amp; Tendril · A6 Ceramic Ribbons. Bottom row: A7 Low-Belly Amphora Loop · A8 Tri-Root Chalice · A9 Botanical Fluted Stalks.</div>
+            <div class="card-title">All 9 Variations (v4) — Matte Black PLA 3×3 Showcase</div>
+            <div class="card-desc">Top row: A1 Wide Half-Fluted Cross · A2 Slumped Mother &amp; Fluted Tendril · A3 Wrapping Tendril Twin. Middle row: A4 Wind-Swept Wrapping Reed · A5 Wind-Slumped Tri-Root · A6 Deep Slumped Half-Fluted Belly. Bottom row: A7 Wide Asymmetric Mother Knee · A8 Organic Tri-Knee Wrapping Tendrils · A9 Wide Carved Stone × Fluted Plant.</div>
           </div>
         </div>
         <div class="card">
           <img src="../renders/render_concept_a_9_cutaways.png" alt="Cutaway verification of Concept A variations" onclick="openLB(this.src)" />
           <div class="card-body">
             <div class="card-title">Internal Cutaway Verification (A1, A2, A4, A6, A8)</div>
-            <div class="card-desc">Confirms seamless liquid-clay organic joins, standardized Ø42.0 × 95.6–96.5 mm watertight glass liner sockets (6.4–7.8 mm walls) with 2.0 mm flange chamfers, and 43°-vaulted underside ballast pockets inside every swollen root base.</div>
+            <div class="card-desc">Confirms seamless chalice transitions, standardized Ø42.0 × 95.0 mm watertight glass liner sockets (5.54–6.73 mm min wall) with dead-flat horizontal glass-flange ledges, and 43° pointed-cone underside ballast vaults (48.7–73.4 cm³).</div>
           </div>
         </div>
       </div>
@@ -145,9 +211,16 @@
     import { STLLoader } from "three/addons/loaders/STLLoader.js";
 
     const vp = document.getElementById("viewport");
+    const drawCanvas = document.getElementById("draw-canvas");
+    const drawCtx = drawCanvas.getContext("2d");
+    const vpBadge = document.getElementById("vp-badge");
+    const toastEl = document.getElementById("toast");
+    const overallNoteEl = document.getElementById("overall-note");
+    const pinListEl = document.getElementById("pin-list");
+
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(40, vp.clientWidth / vp.clientHeight, 1, 6000);
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(vp.clientWidth, vp.clientHeight);
     renderer.localClippingEnabled = true;
@@ -171,13 +244,361 @@
     scene.add(new THREE.GridHelper(900, 36, 0x454f63, 0x262c38));
 
     const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+    const raycaster = new THREE.Raycaster();
     let clipEnabled = false;
     let finishMode = "black";
     let wireMode = false;
+    let spinEnabled = true;
     let activeRoot = null;
+    let activeViewId = "A1";
     let models = [];
     const geoCache = new Map();
     const loader = new STLLoader();
+
+    // --- 3D Markup & Annotation Studio state ---
+    let activeTool = "orbit"; // "orbit" | "pen" | "arrow" | "pin"
+    let activeColor = "#ff5252";
+    let annotations = []; // { type: "pen", color, pts: [{x,y}] } | { type: "arrow", color, x0,y0,x1,y1 } | { type: "pin", id, color, x,y, cad: {x,y,z} | null, meshName, note }
+    let activeDraft = null;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    function syncDrawCanvasSize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = vp.clientWidth;
+      const h = vp.clientHeight;
+      drawCanvas.width = Math.round(w * dpr);
+      drawCanvas.height = Math.round(h * dpr);
+      drawCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawAnnotations(drawCtx);
+    }
+
+    function drawArrow(ctx, x0, y0, x1, y1, color, lw = 3.5) {
+      const dx = x1 - x0;
+      const dy = y1 - y0;
+      const len = Math.hypot(dx, dy);
+      if (len < 4) return;
+      const ang = Math.atan2(dy, dx);
+      const head = Math.min(18, Math.max(11, len * 0.25));
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = lw;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.shadowColor = "rgba(0,0,0,0.65)";
+      ctx.shadowBlur = 4;
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.lineTo(x1 - Math.cos(ang) * head * 0.65, y1 - Math.sin(ang) * head * 0.65);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x1 - head * Math.cos(ang - 0.48), y1 - head * Math.sin(ang - 0.48));
+      ctx.lineTo(x1 - head * Math.cos(ang + 0.48), y1 - head * Math.sin(ang + 0.48));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawPinBadge(ctx, pin, num) {
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.75)";
+      ctx.shadowBlur = 6;
+      ctx.beginPath();
+      ctx.arc(pin.x, pin.y, 13, 0, Math.PI * 2);
+      ctx.fillStyle = pin.color;
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = "#0e1014";
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#0e1014";
+      ctx.font = "800 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(String(num), pin.x, pin.y + 0.5);
+      ctx.restore();
+    }
+
+    function redrawAnnotations(ctx, clearFirst = true) {
+      if (clearFirst) {
+        ctx.clearRect(0, 0, vp.clientWidth, vp.clientHeight);
+      }
+      const list = activeDraft ? [...annotations, activeDraft] : annotations;
+      let pinNum = 0;
+      for (const item of list) {
+        if (item.type === "pen" && item.pts.length > 1) {
+          ctx.save();
+          ctx.strokeStyle = item.color;
+          ctx.lineWidth = 3.5;
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.shadowColor = "rgba(0,0,0,0.65)";
+          ctx.shadowBlur = 4;
+          ctx.beginPath();
+          ctx.moveTo(item.pts[0].x, item.pts[0].y);
+          for (let i = 1; i < item.pts.length; i++) ctx.lineTo(item.pts[i].x, item.pts[i].y);
+          ctx.stroke();
+          ctx.restore();
+        } else if (item.type === "arrow") {
+          drawArrow(ctx, item.x0, item.y0, item.x1, item.y1, item.color);
+        } else if (item.type === "pin") {
+          pinNum += 1;
+          drawPinBadge(ctx, item, pinNum);
+        }
+      }
+    }
+
+    function renderPinList() {
+      const pins = annotations.filter((a) => a.type === "pin");
+      pinListEl.innerHTML = "";
+      pins.forEach((pin, idx) => {
+        const row = document.createElement("div");
+        row.className = "pin-item";
+        const coordText = pin.cad
+          ? `X:${pin.cad.x.toFixed(1)} Y:${pin.cad.y.toFixed(1)} Z:${pin.cad.z.toFixed(1)} mm`
+          : "2D screen pin";
+        row.innerHTML = `
+          <span class="pin-num" style="background:${pin.color};">${idx + 1}</span>
+          <span class="pin-coord">${pin.meshName ? pin.meshName + " · " : ""}${coordText}</span>
+        `;
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.className = "note-input";
+        inp.placeholder = "Describe the change at this pin…";
+        inp.value = pin.note || "";
+        inp.oninput = () => { pin.note = inp.value; };
+        const del = document.createElement("button");
+        del.className = "pin-del";
+        del.title = "Remove pin";
+        del.textContent = "×";
+        del.onclick = () => {
+          annotations = annotations.filter((a) => a !== pin);
+          renderPinList();
+          redrawAnnotations(drawCtx);
+        };
+        row.appendChild(inp);
+        row.appendChild(del);
+        pinListEl.appendChild(row);
+      });
+    }
+
+    function setTool(tool) {
+      activeTool = tool;
+      ["orbit", "pen", "arrow", "pin"].forEach((t) => {
+        document.getElementById(`tool-${t}`).classList.toggle("active", t === tool);
+      });
+      const isOrbit = tool === "orbit";
+      controls.enabled = isOrbit;
+      if (!isOrbit) {
+        controls.autoRotate = false;
+        btnSpin.classList.remove("active");
+        spinEnabled = false;
+      }
+      drawCanvas.classList.toggle("drawing", tool === "pen" || tool === "arrow");
+      drawCanvas.classList.toggle("pinning", tool === "pin");
+      const labels = {
+        orbit: "🔄 Orbit Mode · Rotate to any angle, then click ✏️ Draw, ↗ Arrow, or 📍 3D Pin",
+        pen: "✏️ Draw Mode · Sketch directly on the model (switch to 🔄 Orbit to rotate)",
+        arrow: "↗ Arrow Mode · Click & drag to point at a feature or direction",
+        pin: "📍 3D Pin Mode · Click on the 3D surface to capture exact (X, Y, Z) mm coordinates",
+      };
+      vpBadge.textContent = labels[tool];
+    }
+
+    function pointerXY(ev) {
+      const r = drawCanvas.getBoundingClientRect();
+      return { x: ev.clientX - r.left, y: ev.clientY - r.top };
+    }
+
+    function raycastSurface(x, y) {
+      if (!activeRoot) return { cad: null, meshName: "" };
+      const ndc = new THREE.Vector2(
+        (x / vp.clientWidth) * 2 - 1,
+        -(y / vp.clientHeight) * 2 + 1
+      );
+      raycaster.setFromCamera(ndc, camera);
+      const meshes = [];
+      activeRoot.traverse((o) => { if (o.isMesh) meshes.push(o); });
+      const hits = raycaster.intersectObjects(meshes, false);
+      if (!hits.length) return { cad: null, meshName: "" };
+      const hit = hits[0];
+      // Convert local mesh Three.js (x, y, z) back to Blender CAD mm:
+      // STLLoader geometry was rotatedX(-PI/2), so Blender (X, Y, Z) = (local.x, -local.z, local.y).
+      const localPt = hit.object.worldToLocal(hit.point.clone());
+      return {
+        cad: { x: localPt.x, y: -localPt.z, z: localPt.y },
+        meshName: hit.object.userData.modelId || "",
+      };
+    }
+
+    drawCanvas.addEventListener("pointerdown", (ev) => {
+      if (activeTool === "orbit") return;
+      ev.preventDefault();
+      drawCanvas.setPointerCapture(ev.pointerId);
+      const pt = pointerXY(ev);
+      if (activeTool === "pen") {
+        activeDraft = { type: "pen", color: activeColor, pts: [pt] };
+      } else if (activeTool === "arrow") {
+        activeDraft = { type: "arrow", color: activeColor, x0: pt.x, y0: pt.y, x1: pt.x, y1: pt.y };
+      } else if (activeTool === "pin") {
+        const hit = raycastSurface(pt.x, pt.y);
+        const pin = { type: "pin", color: activeColor, x: pt.x, y: pt.y, cad: hit.cad, meshName: hit.meshName, note: "" };
+        annotations.push(pin);
+        renderPinList();
+        redrawAnnotations(drawCtx);
+        // Auto-focus the newly added pin input
+        const inputs = pinListEl.querySelectorAll("input");
+        if (inputs.length) inputs[inputs.length - 1].focus();
+      }
+      redrawAnnotations(drawCtx);
+    });
+
+    drawCanvas.addEventListener("pointermove", (ev) => {
+      if (!activeDraft) return;
+      const pt = pointerXY(ev);
+      if (activeDraft.type === "pen") {
+        activeDraft.pts.push(pt);
+      } else if (activeDraft.type === "arrow") {
+        activeDraft.x1 = pt.x;
+        activeDraft.y1 = pt.y;
+      }
+      redrawAnnotations(drawCtx);
+    });
+
+    function finishDraft() {
+      if (!activeDraft) return;
+      if (activeDraft.type === "pen" && activeDraft.pts.length > 1) {
+        annotations.push(activeDraft);
+      } else if (activeDraft.type === "arrow" && Math.hypot(activeDraft.x1 - activeDraft.x0, activeDraft.y1 - activeDraft.y0) > 6) {
+        annotations.push(activeDraft);
+      }
+      activeDraft = null;
+      redrawAnnotations(drawCtx);
+    }
+
+    drawCanvas.addEventListener("pointerup", finishDraft);
+    drawCanvas.addEventListener("pointercancel", finishDraft);
+
+    function buildFeedbackText() {
+      const m = models.find((x) => x.id === activeViewId);
+      const label = m ? m.title : "All 9 Variations (3×3 Gallery)";
+      const cp = camera.position;
+      const ct = controls.target;
+      const lines = [
+        `### 3D Feedback — ${label}`,
+        `- View: ${activeViewId} | Finish: ${finishMode}${wireMode ? " (wireframe)" : ""}${clipEnabled ? ` | Cutaway Slice Depth: ${clipSlider.value} mm` : ""}`,
+        `- Camera (Three.js): pos=(${cp.x.toFixed(0)}, ${cp.y.toFixed(0)}, ${cp.z.toFixed(0)}) -> target=(${ct.x.toFixed(0)}, ${ct.y.toFixed(0)}, ${ct.z.toFixed(0)})`,
+      ];
+      if (overallNoteEl.value.trim()) {
+        lines.push(`- Overall note: ${overallNoteEl.value.trim()}`);
+      }
+      const pins = annotations.filter((a) => a.type === "pin");
+      if (pins.length) {
+        lines.push("- 3D Surface Pins (Blender CAD mm):");
+        pins.forEach((p, idx) => {
+          const where = p.cad
+            ? `(X=${p.cad.x.toFixed(1)}, Y=${p.cad.y.toFixed(1)}, Z=${p.cad.z.toFixed(1)} mm)`
+            : "(2D screen)";
+          const who = p.meshName ? `[${p.meshName}] ` : "";
+          lines.push(`  ${idx + 1}. ${who}${where}: ${p.note.trim() || "(see sketch)"}`);
+        });
+      }
+      return lines.join("\n");
+    }
+
+    function renderCompositeCanvas() {
+      // Force fresh WebGL render so preserveDrawingBuffer holds the exact current frame
+      renderer.render(scene, camera);
+      const w = vp.clientWidth;
+      const h = vp.clientHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const pins = annotations.filter((a) => a.type === "pin");
+      const overall = overallNoteEl.value.trim();
+      const extraLines = (overall ? 1 : 0) + pins.length;
+      const hudH = 44 + extraLines * 22 + (extraLines ? 10 : 0);
+
+      const out = document.createElement("canvas");
+      out.width = Math.round(w * dpr);
+      out.height = Math.round((h + hudH) * dpr);
+      const ctx = out.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      // 1. Studio radial backdrop matching #vp-wrap
+      const grad = ctx.createRadialGradient(w * 0.5, h * 0.38, 10, w * 0.5, h * 0.38, Math.max(w, h) * 0.72);
+      grad.addColorStop(0, "#2a2f3b");
+      grad.addColorStop(1, "#12151c");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // 2. WebGL 3D render
+      ctx.drawImage(renderer.domElement, 0, 0, w, h);
+
+      // 3. Drawings, arrows, and numbered 3D pin badges
+      redrawAnnotations(ctx, false);
+
+      // 4. Clean bottom HUD banner with model info + overall note + exact 3D pin legend
+      ctx.fillStyle = "#10131a";
+      ctx.fillRect(0, h, w, hudH);
+      ctx.strokeStyle = "#2a3140";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, h + 0.5);
+      ctx.lineTo(w, h + 0.5);
+      ctx.stroke();
+
+      const m = models.find((x) => x.id === activeViewId);
+      const title = m ? m.title : "All 9 Variations — 3×3 Gallery";
+      const meta = `${clipEnabled ? `Cutaway Z=${clipSlider.value} mm · ` : ""}${finishMode === "black" ? "Matte Black" : "Matte Stone"} · Red=Fix · Cyan=Add/Widen · Gold=Note · Green=Keep`;
+      ctx.fillStyle = "#eceff5";
+      ctx.font = "700 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      ctx.fillText(title, 14, h + 20);
+      ctx.fillStyle = "#98a2b5";
+      ctx.font = "500 11px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      ctx.fillText(meta, 14, h + 36);
+
+      let yCursor = h + 58;
+      if (overall) {
+        ctx.fillStyle = "#d4a84f";
+        ctx.font = "600 12px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.fillText(`Note: ${overall}`, 14, yCursor);
+        yCursor += 22;
+      }
+      pins.forEach((p, idx) => {
+        ctx.beginPath();
+        ctx.arc(22, yCursor - 4, 8, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        ctx.fillStyle = "#0e1014";
+        ctx.font = "800 10px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(String(idx + 1), 22, yCursor - 3.5);
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
+
+        const where = p.cad
+          ? `(${p.cad.x.toFixed(1)}, ${p.cad.y.toFixed(1)}, ${p.cad.z.toFixed(1)} mm)`
+          : "(2D)";
+        ctx.fillStyle = "#98a2b5";
+        ctx.font = "600 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+        const prefix = `${p.meshName ? p.meshName + " " : ""}${where}  `;
+        ctx.fillText(prefix, 36, yCursor);
+        const pw = ctx.measureText(prefix).width;
+        ctx.fillStyle = "#eceff5";
+        ctx.font = "500 12px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.fillText(p.note.trim() || "(see arrow/pin)", 36 + pw, yCursor);
+        yCursor += 22;
+      });
+      return out;
+    }
 
     function loadGeo(file) {
       if (geoCache.has(file)) return Promise.resolve(geoCache.get(file));
@@ -230,7 +651,6 @@
       controls.target.copy(center);
       camera.position.set(center.x + dist * 0.36, center.y + dist * 0.42, center.z + dist * 0.96);
       controls.update();
-      // Dynamically update cutaway slider bounds to cover the full Z-depth of single vessel or 3x3 gallery
       const halfZ = Math.ceil(Math.max(70, size.z * 0.55));
       clipSlider.min = String(-halfZ);
       clipSlider.max = String(halfZ);
@@ -238,6 +658,14 @@
     }
 
     async function selectView(id) {
+      activeViewId = id;
+      annotations = [];
+      activeDraft = null;
+      overallNoteEl.value = "";
+      renderPinList();
+      redrawAnnotations(drawCtx);
+      setTool("orbit");
+
       document.querySelectorAll(".item").forEach((el) => el.classList.toggle("active", el.dataset.id === id));
       clearRoot();
       const group = new THREE.Group();
@@ -264,14 +692,15 @@
           const row = Math.floor(idx / 3);
           const col = idx % 3;
           const mesh = new THREE.Mesh(g, mat);
-          mesh.position.set((col - 1) * 235, 0, (row - 1) * 215);
+          mesh.userData.modelId = models[idx].id;
+          mesh.position.set((col - 1) * 260, 0, (row - 1) * 240);
           group.add(mesh);
         });
         dimsEl.textContent = "9 variations · 1:1 scale comparison";
         specEl.innerHTML = `
-          <div><div class="spec-k">Design Language</div><div class="spec-v">Half plant / half ceramic — C² Bezier swoopy stems + liquid-clay join</div></div>
-          <div><div class="spec-k">Watertight Liner</div><div class="spec-v">Standardized Ø42.0 × 95.6–96.5 mm glass flower-tube socket (all 9)</div></div>
-          <div><div class="spec-k">Ballast System</div><div class="spec-v">43° vaulted underside root pockets (42–61 cm³ · 31°–49° tip stability)</div></div>
+          <div><div class="spec-k">Design Language</div><div class="spec-v">Crossed-knee &amp; wrapping-tendril flowing solids · +45–50% wider grounded bases</div></div>
+          <div><div class="spec-k">Watertight Liner</div><div class="spec-v">Standardized Ø42.0 × 95.0 mm glass liner socket + dead-flat flange ledge (all 9)</div></div>
+          <div><div class="spec-k">Ballast System</div><div class="spec-v">43° pointed-cone underside vaults (48.7–73.4 cm³ · 1.86–2.21 lbs · 22.6°–42.1° loaded)</div></div>
           <div><div class="spec-k">Printability</div><div class="spec-v">9/9 PASS · non_manifold=0 · 0.0 mm² overhangs &gt; 48°</div></div>
         `;
         frameRoot(group);
@@ -290,7 +719,9 @@
       dlBlend.textContent = "Download .blend ↓";
 
       const geo = await loadGeo(m.file);
-      group.add(new THREE.Mesh(geo, makeMaterial()));
+      const mesh = new THREE.Mesh(geo, makeMaterial());
+      mesh.userData.modelId = m.id;
+      group.add(mesh);
 
       specEl.innerHTML = `
         <div><div class="spec-k">Sculptural Theme</div><div class="spec-v">${m.subtitle}</div></div>
@@ -304,6 +735,7 @@
     const btnBlack = document.getElementById("mat-black");
     const btnStone = document.getElementById("mat-stone");
     const btnWire = document.getElementById("btn-wire");
+    const btnSpin = document.getElementById("btn-spin");
     const clipOn = document.getElementById("clip-on");
     const clipSlider = document.getElementById("clip-slider");
     const clipWrap = document.getElementById("clip-wrap");
@@ -311,6 +743,11 @@
     btnBlack.onclick = () => { finishMode = "black"; btnBlack.classList.add("active"); btnStone.classList.remove("active"); refreshMaterials(); };
     btnStone.onclick = () => { finishMode = "stone"; btnStone.classList.add("active"); btnBlack.classList.remove("active"); refreshMaterials(); };
     btnWire.onclick = () => { wireMode = !wireMode; btnWire.classList.toggle("active", wireMode); refreshMaterials(); };
+    btnSpin.onclick = () => {
+      spinEnabled = !spinEnabled;
+      controls.autoRotate = spinEnabled && activeTool === "orbit";
+      btnSpin.classList.toggle("active", controls.autoRotate);
+    };
     clipOn.onchange = () => {
       clipEnabled = clipOn.checked;
       clipSlider.disabled = !clipEnabled;
@@ -320,7 +757,76 @@
     };
     clipSlider.oninput = () => { clipPlane.constant = Number(clipSlider.value); };
 
+    // Wire up Markup Studio controls
+    document.getElementById("tool-orbit").onclick = () => setTool("orbit");
+    document.getElementById("tool-pen").onclick = () => setTool("pen");
+    document.getElementById("tool-arrow").onclick = () => setTool("arrow");
+    document.getElementById("tool-pin").onclick = () => setTool("pin");
+
+    document.querySelectorAll(".swatch").forEach((sw) => {
+      sw.onclick = () => {
+        activeColor = sw.dataset.color;
+        document.querySelectorAll(".swatch").forEach((x) => x.classList.toggle("active", x === sw));
+        if (activeTool === "orbit") setTool("pen");
+      };
+    });
+
+    document.getElementById("btn-undo").onclick = () => {
+      if (!annotations.length) return;
+      annotations.pop();
+      renderPinList();
+      redrawAnnotations(drawCtx);
+    };
+
+    document.getElementById("btn-clear").onclick = () => {
+      annotations = [];
+      activeDraft = null;
+      overallNoteEl.value = "";
+      renderPinList();
+      redrawAnnotations(drawCtx);
+      showToast("Cleared markup");
+    };
+
+    document.getElementById("btn-copy-img").onclick = async () => {
+      const out = renderCompositeCanvas();
+      try {
+        const blob = await new Promise((res) => out.toBlob(res, "image/png"));
+        if (navigator.clipboard && window.ClipboardItem) {
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          showToast("✓ Annotated PNG copied — press Cmd+V in chat!");
+          return;
+        }
+      } catch (_) {
+        // Fallback to direct download if browser blocks clipboard image write
+      }
+      const a = document.createElement("a");
+      a.download = `ikebana_${activeViewId}_markup.png`;
+      a.href = out.toDataURL("image/png");
+      a.click();
+      showToast("Downloaded PNG (clipboard blocked by browser)");
+    };
+
+    document.getElementById("btn-copy-txt").onclick = async () => {
+      const txt = buildFeedbackText();
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast("✓ Feedback & 3D (X,Y,Z) coords copied!");
+      } catch (_) {
+        window.prompt("Copy your 3D feedback notes:", txt);
+      }
+    };
+
+    document.getElementById("btn-save-png").onclick = () => {
+      const out = renderCompositeCanvas();
+      const a = document.createElement("a");
+      a.download = `ikebana_${activeViewId}_markup.png`;
+      a.href = out.toDataURL("image/png");
+      a.click();
+      showToast(`Saved ikebana_${activeViewId}_markup.png`);
+    };
+
     async function init() {
+      syncDrawCanvasSize();
       try {
         const res = await fetch("models.json");
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -347,7 +853,7 @@
         listEl.appendChild(div);
       });
       listEl.querySelectorAll(".item").forEach((el) => { el.onclick = () => selectView(el.dataset.id); });
-      await selectView("A1");
+      await selectView("A9");
     }
 
     init();
@@ -356,6 +862,7 @@
       camera.aspect = vp.clientWidth / vp.clientHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(vp.clientWidth, vp.clientHeight);
+      syncDrawCanvasSize();
     });
 
     function animate() {
