@@ -1,16 +1,19 @@
 """
 Blender 5.3 procedural CAD generator for 9 Sculptural Botanical-Ceramic Variations
-of Concept A (Tall Nageire Ikebana, Matte Black PLA) — v3 Crossed-Knee Flowing Solids.
+of Concept A (Tall Nageire Ikebana, Matte Black PLA) — v4 Wide-Base & Wrapping Tendrils.
 
-Design evolution from Alan's feedback (favorites A2 & A6):
-  - Replaces "vertical tubes + under-loop bridge" with ONE continuous C1-smooth
-    2-segment flowing solid per trunk: a grounded horizontal sweep ("shin") curving
-    smoothly through a sculptural grounded "knee" and sweeping up into the chalice.
-  - Trunks cross or nest/line up subtly along the floor in opposing front/back depth
-    (abstract seated/reclining Noguchi/Moore ceramic flow — never literal).
-  - Seamless liquid-clay transition into the chalice (ZERO collar step).
-  - Standardized Ø42.0 x 95.0 mm watertight glass liner socket + dead-flat horizontal
-    flange counterbore ledge, and 43 deg pointed-cone underside ballast vaults.
+Design evolution from Alan's voice review:
+  - Eliminated the accidental harsh knee overhang ledge by tapering every foot-tail
+    into a smooth, rounded organic root/tendril (never a flat chopped cylinder cap!).
+  - Widened the grounded base by ~45-50% in X/Y for rock-solid stability (27-44 deg
+    wet-loaded tip angle, 1.8-2.4 lbs ballasted) while curving proportionally back into
+    the exact same graceful upper lines by ~1/3 height (Z ~ 85-95 mm).
+  - Evolved A8 into an organic, wind-slumped tri-root form where each foot loops a
+    subtle tapered tendril halfway around the outside edge of the neighboring leg.
+  - Expanded the beloved half-fluted (one carved satin stone trunk + one 12-rib fluted
+    botanical trunk) and slumped low-belly aesthetics across the collection.
+  - Preserved standardized Ø42.0 x 95.0 mm watertight glass liner socket + dead-flat
+    horizontal flange counterbore ledge, and 43 deg pointed-cone underside ballast vaults.
 """
 
 import math
@@ -224,23 +227,22 @@ def build_box(name, x0, x1, y0, y1, z0, z1):
 
 
 # ---------------------------------------------------------------------------
-# Unified Flowing-Solid Trunk Builder (Grounded Shin -> Sculpted Knee -> Chalice)
+# Unified Flowing-Solid Trunk Builder (Smooth Tapered Tail -> Wide Knee -> Chalice)
 # ---------------------------------------------------------------------------
 
 def build_flowing_solid_trunk(name, cfg, neck_cx, neck_cy, z_join, n_seg=72):
     """
-    Build ONE continuous, rotation-minimizing (parallel-transport) flowing solid:
-      - Segment A (s = 0..0.38): Grounded horizontal sweep ("shin") gliding across
-        the floor (Z ~ 8..16 mm) from its tucked tail into the grounded "knee".
-        Because its lower half sits below Z = 0, trimming at Z = 0 creates a heavy,
-        support-free, sculpted organic foot with ZERO overhangs!
-      - Segment B (s = 0.38..1.0): C1-continuous swooping rise from the grounded
-        "knee" up through the twisting trunk and tangentially into the chalice.
+    Build ONE continuous, parallel-transport flowing solid:
+      - Segment A (s = 0..0.38): Grounded horizontal sweep/tendril starting from a
+        smoothly rounded, tapered root tip (ZERO flat chopped cylinder ledge!) and
+        swelling smoothly into the wide grounded knee.
+      - Segment B (s = 0.38..1.0): C1-continuous swooping rise from the wide grounded
+        knee, curving proportionally back inward by ~1/3 vase height (Z ~ 90 mm) and
+        flowing tangentially into the chalice.
     """
     p_tail = Vector(cfg["p_tail"])
     p_shin = Vector(cfg["p_shin"])
     p_knee = Vector(cfg["p_knee"])
-    # Handle into knee (end of Segment A) and mirrored/scaled handle out of knee (start of Segment B)
     h_in = Vector(cfg["h_knee_in"])
     h_out = Vector(cfg["h_knee_out"])
     p_upper = Vector(cfg["p_upper"])
@@ -255,11 +257,11 @@ def build_flowing_solid_trunk(name, cfg, neck_cx, neck_cy, z_join, n_seg=72):
     out_sign = cfg.get("outer_sign", 1.0)
     flute_amp = cfg.get("flute_amp", 0.0)
     flute_n = cfg.get("flute_n", 12)
+    tip_taper = cfg.get("tip_taper", True)
 
-    # Sample C1-smooth polyline across Segment A (44 steps) + Segment B (76 steps)
     pts = []
     s_vals = []
-    n_a, n_b = 44, 76
+    n_a, n_b = 48, 76
     for i in range(n_a):
         t = i / n_a
         pts.append(bezier_cubic(p_tail, p_shin, p_knee - h_in, p_knee, t))
@@ -269,7 +271,7 @@ def build_flowing_solid_trunk(name, cfg, neck_cx, neck_cy, z_join, n_seg=72):
         pts.append(bezier_cubic(p_knee, p_knee + h_out, p_upper, p_top, t))
         s_vals.append(0.38 + 0.62 * t)
 
-    # Parallel-transport (Bishop) frame so cross-sections NEVER pinch or flip around the knee!
+    # Parallel-transport (Bishop) frame so cross-sections NEVER pinch or flip around the knee
     tangents = []
     for i in range(len(pts)):
         pa = pts[max(0, i - 1)]
@@ -292,7 +294,6 @@ def build_flowing_solid_trunk(name, cfg, neck_cx, neck_cy, z_join, n_seg=72):
                 cos_a = max(-1.0, min(1.0, t_prev.dot(ti)))
                 ang = math.atan2(sin_a, cos_a)
                 axis.normalize()
-                # Rodrigues rotation of n_vec around axis by ang
                 n_vec = (
                     n_vec * math.cos(ang)
                     + axis.cross(n_vec) * math.sin(ang)
@@ -301,27 +302,28 @@ def build_flowing_solid_trunk(name, cfg, neck_cx, neck_cy, z_join, n_seg=72):
             b_vec = ti.cross(n_vec).normalized()
             n_vec = b_vec.cross(ti).normalized()
 
-        # Grounded knee profile: keep p_tail/p_shin/p_knee settled cleanly into Z=0 so
-        # the lower hemisphere rises from the glass bed at <= 25 deg (0.0 mm^2 overhangs!)
-        # while the sculpted knee swells organically above the table.
-        # Organic radius profile: sculpted taper at tucked tail -> lush swell at knee -> graceful taper into chalice
+        # Organic radius profile: smoothly tapered rounded tendril tip -> wide grounded knee -> graceful upper taper
         if s < 0.38:
             u = smoothstep(0.0, 0.38, s)
             cur_rx = r_tail[0] + u * (r_knee[0] - r_tail[0])
             cur_ry = r_tail[1] + u * (r_knee[1] - r_tail[1])
+            if tip_taper and s < 0.14:
+                # Smooth rounded hemispherical root tip -> ZERO harsh flat-cap cliff or ledge!
+                nose = math.sin(0.5 * math.pi * (s / 0.14)) ** 0.55
+                scale_tip = 0.22 + 0.78 * nose
+                cur_rx *= scale_tip
+                cur_ry *= scale_tip
         else:
             u = smoothstep(0.38, 0.98, s)
-            # Subtle organic knee fullness right at the bend
-            knee_bump = 1.0 + 0.06 * math.exp(-((s - 0.40) / 0.10) ** 2)
+            knee_bump = 1.0 + 0.05 * math.exp(-((s - 0.40) / 0.10) ** 2)
             cur_rx = (r_knee[0] + u * (r_top[0] - r_knee[0])) * knee_bump
             cur_ry = (r_knee[1] + u * (r_top[1] - r_knee[1])) * knee_bump
 
-        # Continuous twist along the whole flowing solid (up to 90 deg = 25% rotation)
         tw = math.radians(twist_deg) * smoothstep(0.10, 0.94, s)
         ct, st = math.cos(tw), math.sin(tw)
 
-        # Flutes wrap right around the knee & ground sweep, then melt cleanly into smooth satin ceramic at the chalice
-        f_amp = flute_amp * (1.0 - smoothstep(0.68, 0.90, s))
+        # Flutes wrap right around the knee & grounded sweep, dissolving cleanly into satin ceramic before the chalice
+        f_amp = flute_amp * (1.0 - smoothstep(0.68, 0.90, s)) * smoothstep(0.0, 0.12, s)
 
         ring = []
         for j in range(n_seg):
@@ -342,18 +344,18 @@ def build_variant(spec):
     neck_cx, neck_cy = spec["neck_xy"]
     neck_rx, neck_ry = spec.get("neck_r", (28.5, 28.0))
     rim_tilt = spec.get("rim_tilt_mm", 4.5)
-    neck_flare = spec.get("neck_flare", 0.11)
+    neck_flare = spec.get("neck_flare", 0.12)
     n_seg = 72
 
     # 1. Start directly from the FIRST continuous flowing-solid trunk
     vessel = build_flowing_solid_trunk(spec["name"], spec["trunks"][0], neck_cx, neck_cy, z_join, n_seg=n_seg)
 
-    # 2. Union remaining crossed / lined-up flowing-solid trunks
+    # 2. Union remaining crossed / wrapping-tendril flowing-solid trunks
     for idx, tr_cfg in enumerate(spec["trunks"][1:], start=1):
         tr = build_flowing_solid_trunk(f"Trunk_{idx}", tr_cfg, neck_cx, neck_cy, z_join, n_seg=n_seg)
         apply_bool(vessel, tr, "UNION")
 
-    # 3. Seamless Chalice Loft (starts tucked inside converged trunks, zero stepped collar!)
+    # 3. Seamless Chalice Loft (tucked inside converged trunks, zero stepped collar!)
     chalice_rings = []
     z_ch0 = z_join - 4.0
     z_ch_waist = z_join + 36.0
@@ -384,26 +386,26 @@ def build_variant(spec):
 
     apply_bool(vessel, build_loft_solid("Organic_Chalice", chalice_rings), "UNION")
 
-    # 4. Liquid-Clay Ceramic Fusion: Voxel Remesh (1.25 mm) + Ceramic Smooth
+    # 4. Liquid-Clay Ceramic Fusion: Voxel Remesh + Ceramic Smooth
     bpy.context.view_layer.objects.active = vessel
     rm = vessel.modifiers.new("OrganicRemesh", type="REMESH")
     rm.mode = "VOXEL"
-    rm.voxel_size = spec.get("voxel_size", 1.25)
+    rm.voxel_size = spec.get("voxel_size", 1.30)
     rm.adaptivity = 0.0
     bpy.ops.object.modifier_apply(modifier=rm.name)
 
     sm = vessel.modifiers.new("CeramicSmooth", type="SMOOTH")
     sm.factor = 0.5
-    sm.iterations = spec.get("smooth_iters", 24)
+    sm.iterations = spec.get("smooth_iters", 22)
     bpy.ops.object.modifier_apply(modifier=sm.name)
 
     dec = vessel.modifiers.new("WebOptimize", type="DECIMATE")
-    dec.ratio = spec.get("dec_ratio", 0.52)
+    dec.ratio = spec.get("dec_ratio", 0.50)
     bpy.ops.object.modifier_apply(modifier=dec.name)
     ensure_outward_normals(vessel)
 
-    # 5. Dead-flat Z = 0.000 glass-bed plane (slices the crossed grounded knees & shins cleanly flat!)
-    apply_bool(vessel, build_box("Cut_Z0", -240.0, 240.0, -240.0, 240.0, -70.0, 0.0), "DIFFERENCE")
+    # 5. Dead-flat Z = 0.000 glass-bed plane
+    apply_bool(vessel, build_box("Cut_Z0", -260.0, 260.0, -260.0, 260.0, -70.0, 0.0), "DIFFERENCE")
 
     # 6. Standardized Built-in Ikebana Watertight Glass Liner Socket (Ø42.0 x 95.0 mm + flat flange ledge)
     TARGET_LINER_DEPTH = 95.0
@@ -442,269 +444,294 @@ def build_variant(spec):
 
 
 # ---------------------------------------------------------------------------
-# 9 Sculptural v3 Crossed-Knee & Lined-Up Flowing Solid Variations (A2 & A6 Lineage)
+# 9 Sculptural v4 Wide-Base & Wrapping-Tendril Variations (A9, A8, A7, A6, A4)
 # ---------------------------------------------------------------------------
 
 VARIANTS = [
     {
         "id": "A1",
         "slug": "Ikebana_A1_Calla_Swoop",
-        "name": "A1 — Crossed Knees (Satin Stone)",
-        "subtitle": "Two Flowing Solids Bending at Opposing Knees & Sweeping Across Each Other",
-        "H": 268.0, "z_join": 136.0,
-        "neck_xy": (4.0, 0.0), "neck_r": (28.5, 28.0), "rim_tilt_mm": 5.5, "neck_flare": 0.13,
-        "trunks": [
-            {
-                "p_tail": (36.0, -14.0, -4.0), "p_shin": (-4.0, -6.0, -2.0),
-                "p_knee": (-52.0, 14.0, 10.0),
-                "h_knee_in": (-24.0, 12.0, 5.0), "h_knee_out": (-10.0, 6.0, 44.0),
-                "p_upper": (-22.0, 6.0, 126.0),
-                "r_tail": (24.0, 24.0), "r_knee": (34.5, 35.0), "r_top": (25.5, 26.0),
-                "twist_deg": 75.0, "p_outer": 2.7, "p_inner": 2.0, "outer_sign": -1.0,
-            },
-            {
-                "p_tail": (-34.0, 16.0, -4.0), "p_shin": (4.0, 6.0, -2.0),
-                "p_knee": (48.0, -14.0, 11.0),
-                "h_knee_in": (22.0, -12.0, 5.0), "h_knee_out": (10.0, -6.0, 46.0),
-                "p_upper": (20.0, -6.0, 132.0),
-                "r_tail": (22.5, 22.5), "r_knee": (31.5, 32.0), "r_top": (23.5, 24.0),
-                "twist_deg": -60.0, "p_outer": 2.6, "p_inner": 2.0, "outer_sign": 1.0,
-            },
-        ],
-        "ballast_pockets": [(-42.0, 10.0, 19.5, 19.5, 10.5), (40.0, -10.0, 18.5, 18.5, 10.0), (0.0, 0.0, 12.5, 12.5, 8.5)],
-    },
-    {
-        "id": "A2",
-        "slug": "Ikebana_A2_Twinned_Tendril",
-        "name": "A2 — Helical Crossed Embrace (v3)",
-        "subtitle": "3D Spiraling Trunks Crossing at Seated Lotus Knees (90° Twist, Opposing Depth)",
-        "H": 270.0, "z_join": 140.0,
-        "neck_xy": (0.0, 0.0), "neck_r": (28.5, 28.5), "rim_tilt_mm": 4.0, "neck_flare": 0.11,
-        "trunks": [
-            {
-                "p_tail": (34.0, -24.0, -4.0), "p_shin": (-4.0, -6.0, -2.0),
-                "p_knee": (-48.0, 22.0, 10.0),
-                "h_knee_in": (-20.0, 16.0, 5.0), "h_knee_out": (-10.0, 10.0, 46.0),
-                "p_upper": (-18.0, 10.0, 134.0),
-                "r_tail": (24.0, 24.0), "r_knee": (34.0, 34.0), "r_top": (25.0, 25.0),
-                "twist_deg": 90.0, "p_outer": 2.9, "p_inner": 2.0, "outer_sign": -1.0,
-            },
-            {
-                "p_tail": (-34.0, 24.0, -4.0), "p_shin": (4.0, 6.0, -2.0),
-                "p_knee": (46.0, -22.0, 11.0),
-                "h_knee_in": (20.0, -16.0, 5.0), "h_knee_out": (10.0, -10.0, 48.0),
-                "p_upper": (18.0, -10.0, 138.0),
-                "r_tail": (23.0, 23.0), "r_knee": (32.0, 32.0), "r_top": (24.0, 24.0),
-                "twist_deg": 90.0, "p_outer": 2.9, "p_inner": 2.0, "outer_sign": 1.0,
-            },
-        ],
-        "ballast_pockets": [(-38.0, 16.0, 19.5, 19.5, 10.5), (38.0, -16.0, 19.0, 19.0, 10.0), (0.0, 0.0, 12.5, 12.5, 8.5)],
-    },
-    {
-        "id": "A3",
-        "slug": "Ikebana_A3_Noguchi_Bridge",
-        "name": "A3 — Nested Parallel Knees",
-        "subtitle": "Two Reclining Flowing Solids Lined Up Side-by-Side · Serene Directional Sweep",
-        "H": 266.0, "z_join": 134.0, "voxel_size": 1.23,
-        "neck_xy": (14.0, 0.0), "neck_r": (28.5, 28.0), "rim_tilt_mm": 6.0, "neck_flare": 0.10,
-        "trunks": [
-            {
-                "p_tail": (44.0, 14.0, -4.0), "p_shin": (0.0, 16.0, -2.0),
-                "p_knee": (-54.0, 14.0, 10.0),
-                "h_knee_in": (-24.0, 2.0, 5.0), "h_knee_out": (-10.0, 0.0, 44.0),
-                "p_upper": (-12.0, 6.0, 126.0),
-                "r_tail": (24.0, 24.0), "r_knee": (35.5, 35.0), "r_top": (25.5, 26.0),
-                "twist_deg": 65.0, "p_outer": 3.2, "p_inner": 2.0, "outer_sign": -1.0,
-            },
-            {
-                "p_tail": (-26.0, -14.0, -4.0), "p_shin": (12.0, -14.0, -2.0),
-                "p_knee": (52.0, -14.0, 11.0),
-                "h_knee_in": (22.0, -2.0, 5.0), "h_knee_out": (8.0, -2.0, 46.0),
-                "p_upper": (30.0, -6.0, 132.0),
-                "r_tail": (23.0, 23.0), "r_knee": (32.5, 32.5), "r_top": (24.0, 24.5),
-                "twist_deg": -50.0, "p_outer": 3.0, "p_inner": 2.0, "outer_sign": 1.0,
-            },
-        ],
-        "ballast_pockets": [(-42.0, 12.0, 19.5, 19.5, 10.5), (42.0, -12.0, 19.0, 19.0, 10.0), (2.15, 0.15, 12.5, 12.5, 8.5)],
-    },
-    {
-        "id": "A4",
-        "slug": "Ikebana_A4_Leaning_Reed",
-        "name": "A4 — Wind-Swept Crossed Reed (v3)",
-        "subtitle": "Fukinagashi Lean (+24 mm Crown) Anchored by Long Sweeping Crossed Knees",
-        "H": 274.0, "z_join": 144.0,
-        "neck_xy": (24.0, 0.0), "neck_r": (28.5, 28.0), "rim_tilt_mm": 7.5, "neck_flare": 0.12,
-        "trunks": [
-            {
-                "p_tail": (36.0, -16.0, -4.0), "p_shin": (-8.0, -5.0, -2.0),
-                "p_knee": (-56.0, 18.0, 10.0),
-                "h_knee_in": (-24.0, 12.0, 5.0), "h_knee_out": (-8.0, 6.0, 46.0),
-                "p_upper": (-4.0, 6.0, 136.0),
-                "r_tail": (24.5, 24.5), "r_knee": (36.5, 36.5), "r_top": (26.0, 26.0),
-                "twist_deg": 80.0, "p_outer": 2.8, "p_inner": 2.0, "outer_sign": -1.0,
-            },
-            {
-                "p_tail": (-34.0, 18.0, -4.0), "p_shin": (10.0, 5.0, -2.0),
-                "p_knee": (52.0, -18.0, 11.0),
-                "h_knee_in": (22.0, -12.0, 5.0), "h_knee_out": (10.0, -6.0, 48.0),
-                "p_upper": (42.0, -6.0, 140.0),
-                "r_tail": (23.0, 23.0), "r_knee": (33.0, 33.0), "r_top": (23.5, 24.0),
-                "twist_deg": 45.0, "p_outer": 2.8, "p_inner": 2.0, "outer_sign": 1.0,
-            },
-        ],
-        "ballast_pockets": [(-44.0, 14.0, 20.0, 20.0, 12.5), (42.0, -14.0, 18.5, 18.5, 11.5), (0.0, 0.0, 13.0, 13.0, 9.5)],
-    },
-    {
-        "id": "A5",
-        "slug": "Ikebana_A5_Rooted_Fork",
-        "name": "A5 — Fluted Crossed Lotus (A2 × A6)",
-        "subtitle": "3D Crossed Knees in Opposing Depth Wrapped in Deep 12-Rib Bamboo Fluting",
-        "H": 270.0, "z_join": 138.0,
-        "neck_xy": (2.0, 0.0), "neck_r": (28.5, 28.0), "rim_tilt_mm": 4.5, "neck_flare": 0.12,
-        "smooth_iters": 16,
-        "trunks": [
-            {
-                "p_tail": (36.0, -24.0, -4.0), "p_shin": (-4.0, -6.0, -2.0),
-                "p_knee": (-50.0, 24.0, 10.0),
-                "h_knee_in": (-22.0, 16.0, 5.0), "h_knee_out": (-10.0, 10.0, 46.0),
-                "p_upper": (-18.0, 10.0, 130.0),
-                "r_tail": (25.0, 25.0), "r_knee": (36.5, 36.5), "r_top": (25.5, 26.0),
-                "twist_deg": 90.0, "p_outer": 2.6, "p_inner": 2.0, "outer_sign": -1.0,
-                "flute_amp": 0.14, "flute_n": 12,
-            },
-            {
-                "p_tail": (-34.0, 24.0, -4.0), "p_shin": (4.0, 6.0, -2.0),
-                "p_knee": (48.0, -24.0, 11.0),
-                "h_knee_in": (20.0, -16.0, 5.0), "h_knee_out": (10.0, -10.0, 48.0),
-                "p_upper": (18.0, -10.0, 136.0),
-                "r_tail": (23.5, 23.5), "r_knee": (33.5, 34.0), "r_top": (24.0, 24.5),
-                "twist_deg": 90.0, "p_outer": 2.6, "p_inner": 2.0, "outer_sign": 1.0,
-                "flute_amp": 0.14, "flute_n": 12,
-            },
-        ],
-        "ballast_pockets": [(-40.0, 18.0, 19.5, 19.5, 12.0), (38.0, -18.0, 18.5, 18.5, 11.5), (0.0, 0.0, 12.5, 12.5, 9.5)],
-    },
-    {
-        "id": "A6",
-        "slug": "Ikebana_A6_Ribbon_Twist",
-        "name": "A6 — Deep Belly Fluted Cross (v3)",
-        "subtitle": "Low-Slung Heavy Knees Hugging the Floor · 12-Rib Flutes & Tall Slender Chalice",
-        "H": 268.0, "z_join": 124.0,
-        "neck_xy": (4.0, 0.0), "neck_r": (28.5, 28.0), "rim_tilt_mm": 5.0, "neck_flare": 0.14,
-        "smooth_iters": 16,
-        "trunks": [
-            {
-                "p_tail": (40.0, -16.0, -4.0), "p_shin": (-6.0, -6.0, -2.0),
-                "p_knee": (-56.0, 16.0, 9.0),
-                "h_knee_in": (-24.0, 12.0, 5.0), "h_knee_out": (-10.0, 6.0, 42.0),
-                "p_upper": (-20.0, 6.0, 114.0),
-                "r_tail": (25.5, 25.5), "r_knee": (37.5, 37.5), "r_top": (26.0, 26.5),
-                "twist_deg": 90.0, "p_outer": 2.6, "p_inner": 2.0, "outer_sign": -1.0,
-                "flute_amp": 0.14, "flute_n": 12,
-            },
-            {
-                "p_tail": (-38.0, 16.0, -4.0), "p_shin": (6.0, 6.0, -2.0),
-                "p_knee": (52.0, -16.0, 10.0),
-                "h_knee_in": (22.0, -12.0, 5.0), "h_knee_out": (10.0, -6.0, 44.0),
-                "p_upper": (20.0, -6.0, 120.0),
-                "r_tail": (24.0, 24.0), "r_knee": (34.0, 34.5), "r_top": (24.0, 24.5),
-                "twist_deg": -75.0, "p_outer": 2.6, "p_inner": 2.0, "outer_sign": 1.0,
-                "flute_amp": 0.14, "flute_n": 12,
-            },
-        ],
-        "ballast_pockets": [(-44.0, 12.0, 19.5, 19.5, 11.5), (42.0, -12.0, 18.5, 18.5, 10.5), (0.0, 0.0, 12.0, 12.0, 9.0)],
-    },
-    {
-        "id": "A7",
-        "slug": "Ikebana_A7_Canyon_Loop",
-        "name": "A7 — Asymmetric Mother Knee",
-        "subtitle": "Monumental Foreground Sweeping Knee + Slender Tucked Partner Behind",
-        "H": 270.0, "z_join": 130.0,
-        "neck_xy": (-4.0, 0.0), "neck_r": (28.5, 28.0), "rim_tilt_mm": 5.5, "neck_flare": 0.13,
-        "trunks": [
-            {
-                "p_tail": (44.0, 14.0, -4.0), "p_shin": (-4.0, 18.0, -2.0),
-                "p_knee": (-52.0, 14.0, 10.0),
-                "h_knee_in": (-24.0, 0.0, 5.0), "h_knee_out": (-10.0, 2.0, 44.0),
-                "p_upper": (-22.0, 4.0, 120.0),
-                "r_tail": (26.0, 26.0), "r_knee": (40.0, 39.0), "r_top": (26.5, 26.5),
-                "twist_deg": 70.0, "p_outer": 2.7, "p_inner": 2.0, "outer_sign": -1.0,
-            },
-            {
-                "p_tail": (-30.0, -16.0, -4.0), "p_shin": (8.0, -16.0, -2.0),
-                "p_knee": (48.0, -14.0, 11.0),
-                "h_knee_in": (20.0, 0.0, 5.0), "h_knee_out": (10.0, -4.0, 46.0),
-                "p_upper": (22.0, -6.0, 126.0),
-                "r_tail": (21.5, 21.5), "r_knee": (28.0, 28.5), "r_top": (21.5, 22.0),
-                "twist_deg": -80.0, "p_outer": 2.9, "p_inner": 2.0, "outer_sign": 1.0,
-            },
-        ],
-        "ballast_pockets": [(-40.0, 12.0, 20.5, 20.5, 12.0), (40.0, -12.0, 16.0, 16.0, 9.5), (2.0, 4.0, 12.5, 12.5, 9.0)],
-    },
-    {
-        "id": "A8",
-        "slug": "Ikebana_A8_Tri_Root_Arch",
-        "name": "A8 — Tri-Knee Spiral Chalice (v3)",
-        "subtitle": "Three Flowing Solids Bending in a Grounded Pinwheel · 360° Shifting Voids",
-        "H": 270.0, "z_join": 144.0,
-        "neck_xy": (0.0, 0.0), "neck_r": (29.0, 29.0), "rim_tilt_mm": 4.0, "neck_flare": 0.13,
-        "trunks": [
-            {
-                "p_tail": (-4.0, -46.0, -4.0), "p_shin": (-36.0, -38.0, -2.0),
-                "p_knee": (-58.0, -12.0, 10.0),
-                "h_knee_in": (-14.0, 14.0, 5.0), "h_knee_out": (-12.0, 4.0, 48.0),
-                "p_upper": (-24.0, -8.0, 136.0),
-                "r_tail": (21.0, 21.0), "r_knee": (30.5, 31.0), "r_top": (23.5, 24.0),
-                "twist_deg": 70.0, "p_outer": 2.9, "p_inner": 2.0, "outer_sign": -1.0,
-            },
-            {
-                "p_tail": (46.0, 18.0, -4.0), "p_shin": (50.0, -12.0, -2.0),
-                "p_knee": (38.0, -42.0, 11.0),
-                "h_knee_in": (-6.0, -16.0, 5.0), "h_knee_out": (10.0, -10.0, 48.0),
-                "p_upper": (20.0, -18.0, 140.0),
-                "r_tail": (20.0, 20.0), "r_knee": (29.0, 29.5), "r_top": (22.0, 22.5),
-                "twist_deg": 70.0, "p_outer": 2.9, "p_inner": 2.0, "outer_sign": 1.0,
-            },
-            {
-                "p_tail": (-38.0, 28.0, -4.0), "p_shin": (-14.0, 48.0, -2.0),
-                "p_knee": (20.0, 54.0, 10.0),
-                "h_knee_in": (16.0, 4.0, 5.0), "h_knee_out": (6.0, 12.0, 48.0),
-                "p_upper": (8.0, 24.0, 138.0),
-                "r_tail": (20.5, 20.5), "r_knee": (29.5, 30.0), "r_top": (22.5, 23.0),
-                "twist_deg": 70.0, "p_outer": 2.9, "p_inner": 2.0, "outer_sign": 1.0,
-            },
-        ],
-        "ballast_pockets": [(-48.0, -12.0, 18.0, 18.0, 10.5), (34.0, -36.0, 17.0, 17.0, 10.0), (16.0, 46.0, 17.5, 17.5, 10.5)],
-    },
-    {
-        "id": "A9",
-        "slug": "Ikebana_A9_Fluted_Stalk",
-        "name": "A9 — Carved Stone × Fluted Plant Cross",
-        "subtitle": "Contrasting Crossed Pair: Softly Faceted Ceramic Solid + 12-Rib Fluted Stalk",
-        "H": 268.0, "z_join": 138.0,
+        "name": "A1 — Wide Half-Fluted Cross (A9 +50% Base)",
+        "subtitle": "Ultra-Stable +50% Wide Grounded Base Curving into A9's Upper Lines",
+        "H": 268.0, "z_join": 138.0, "smooth_iters": 18, "voxel_size": 1.28,
         "neck_xy": (4.0, 0.0), "neck_r": (28.5, 28.0), "rim_tilt_mm": 5.0, "neck_flare": 0.12,
-        "smooth_iters": 16,
         "trunks": [
             {
-                "p_tail": (36.0, -18.0, -4.0), "p_shin": (-4.0, -6.0, -2.0),
-                "p_knee": (-52.0, 18.0, 10.0),
-                "h_knee_in": (-22.0, 14.0, 5.0), "h_knee_out": (-10.0, 8.0, 46.0),
+                "p_tail": (44.0, -24.0, -4.0), "p_shin": (-6.0, -8.0, -2.0),
+                "p_knee": (-74.0, 26.0, 9.0),
+                "h_knee_in": (-26.0, 16.0, 5.0), "h_knee_out": (-8.0, 4.0, 48.0),
                 "p_upper": (-20.0, 8.0, 130.0),
-                "r_tail": (24.5, 24.5), "r_knee": (36.0, 36.0), "r_top": (25.5, 26.0),
+                "r_tail": (24.0, 24.0), "r_knee": (38.0, 38.0), "r_top": (25.5, 26.0),
                 "twist_deg": 80.0, "p_outer": 3.5, "p_inner": 2.0, "outer_sign": -1.0,
                 "flute_amp": 0.0,
             },
             {
-                "p_tail": (-34.0, 18.0, -4.0), "p_shin": (4.0, 6.0, -2.0),
-                "p_knee": (48.0, -18.0, 11.0),
-                "h_knee_in": (20.0, -14.0, 5.0), "h_knee_out": (10.0, -8.0, 48.0),
+                "p_tail": (-42.0, 24.0, -4.0), "p_shin": (6.0, 8.0, -2.0),
+                "p_knee": (70.0, -26.0, 10.0),
+                "h_knee_in": (24.0, -16.0, 5.0), "h_knee_out": (8.0, -4.0, 50.0),
                 "p_upper": (20.0, -8.0, 136.0),
-                "r_tail": (23.0, 23.0), "r_knee": (33.0, 33.5), "r_top": (24.0, 24.5),
+                "r_tail": (22.5, 22.5), "r_knee": (35.5, 36.0), "r_top": (24.0, 24.5),
                 "twist_deg": -90.0, "p_outer": 2.5, "p_inner": 2.0, "outer_sign": 1.0,
                 "flute_amp": 0.15, "flute_n": 12,
             },
         ],
-        "ballast_pockets": [(-42.0, 14.0, 19.0, 19.0, 11.0), (40.0, -14.0, 18.0, 18.0, 10.0), (0.0, 0.0, 12.0, 12.0, 8.5)],
+        "ballast_pockets": [(-60.0, 20.0, 22.0, 22.0, 12.0), (56.0, -20.0, 20.5, 20.5, 11.0), (0.0, 0.0, 15.0, 15.0, 9.0)],
+    },
+    {
+        "id": "A2",
+        "slug": "Ikebana_A2_Twinned_Tendril",
+        "name": "A2 — Slumped Mother & Fluted Tendril",
+        "subtitle": "Heavy Asymmetric Slumped Belly (A6 × A7) with Contrasting Fluted Partner",
+        "H": 270.0, "z_join": 130.0, "smooth_iters": 18,
+        "neck_xy": (-4.0, 0.0), "neck_r": (28.5, 28.0), "rim_tilt_mm": 5.5, "neck_flare": 0.13,
+        "trunks": [
+            {
+                "p_tail": (44.0, -22.0, -4.0), "p_shin": (-8.0, -6.0, -2.0),
+                "p_knee": (-72.0, 26.0, 9.0),
+                "h_knee_in": (-28.0, 16.0, 5.0), "h_knee_out": (-8.0, 4.0, 46.0),
+                "p_upper": (-22.0, 6.0, 122.0),
+                "r_tail": (26.0, 26.0), "r_knee": (42.0, 41.0), "r_top": (26.5, 26.5),
+                "twist_deg": 75.0, "p_outer": 2.8, "p_inner": 2.0, "outer_sign": -1.0,
+                "flute_amp": 0.0,
+            },
+            {
+                "p_tail": (-38.0, 22.0, -4.0), "p_shin": (8.0, 6.0, -2.0),
+                "p_knee": (66.0, -26.0, 10.0),
+                "h_knee_in": (24.0, -16.0, 5.0), "h_knee_out": (8.0, -4.0, 48.0),
+                "p_upper": (20.0, -6.0, 128.0),
+                "r_tail": (21.5, 21.5), "r_knee": (31.5, 32.0), "r_top": (22.5, 23.0),
+                "twist_deg": -85.0, "p_outer": 2.5, "p_inner": 2.0, "outer_sign": 1.0,
+                "flute_amp": 0.15, "flute_n": 12,
+            },
+        ],
+        "ballast_pockets": [(-56.0, 20.0, 23.0, 23.0, 12.5), (54.0, -20.0, 18.5, 18.5, 10.5), (0.0, 0.0, 14.5, 14.5, 9.0)],
+    },
+    {
+        "id": "A3",
+        "slug": "Ikebana_A3_Noguchi_Bridge",
+        "name": "A3 — Wrapping Tendril Twin",
+        "subtitle": "Two Asymmetric Trunks Whose Tapered Root-Tails Hug the Outside of Each Other",
+        "H": 268.0, "z_join": 136.0, "smooth_iters": 18,
+        "neck_xy": (4.0, 0.0), "neck_r": (28.5, 28.0), "rim_tilt_mm": 5.0, "neck_flare": 0.12,
+        "trunks": [
+            {
+                # Tail wraps smoothly around the BACK-RIGHT outside edge of Trunk 2 (+10 mm reveal!)
+                "p_tail": (78.0, -40.0, -4.0), "p_shin": (22.0, -24.0, -2.0),
+                "p_knee": (-68.0, 24.0, 9.0),
+                "h_knee_in": (-34.0, 22.0, 5.0), "h_knee_out": (-8.0, 4.0, 48.0),
+                "p_upper": (-20.0, 8.0, 128.0),
+                "r_tail": (18.0, 18.0), "r_knee": (37.5, 37.5), "r_top": (25.5, 26.0),
+                "twist_deg": 80.0, "p_outer": 3.0, "p_inner": 2.0, "outer_sign": -1.0,
+                "flute_amp": 0.0,
+            },
+            {
+                # Tail wraps smoothly around the FRONT-LEFT outside edge of Trunk 1 (+10 mm reveal!)
+                "p_tail": (-74.0, 40.0, -4.0), "p_shin": (-20.0, 24.0, -2.0),
+                "p_knee": (64.0, -24.0, 10.0),
+                "h_knee_in": (32.0, -22.0, 5.0), "h_knee_out": (8.0, -4.0, 50.0),
+                "p_upper": (20.0, -8.0, 134.0),
+                "r_tail": (17.5, 17.5), "r_knee": (34.0, 34.5), "r_top": (24.0, 24.5),
+                "twist_deg": -85.0, "p_outer": 2.5, "p_inner": 2.0, "outer_sign": 1.0,
+                "flute_amp": 0.14, "flute_n": 12,
+            },
+        ],
+        "ballast_pockets": [(-54.0, 20.0, 21.5, 21.5, 12.0), (52.0, -20.0, 20.0, 20.0, 11.0), (0.0, 0.0, 14.5, 14.5, 9.0)],
+    },
+    {
+        "id": "A4",
+        "slug": "Ikebana_A4_Leaning_Reed",
+        "name": "A4 — Wind-Swept Wrapping Reed (v4)",
+        "subtitle": "Fukinagashi Lean (+24 mm Crown) with Wide Expressive Wrapping Root-Tails",
+        "H": 274.0, "z_join": 144.0, "smooth_iters": 18,
+        "neck_xy": (24.0, 0.0), "neck_r": (28.5, 28.0), "rim_tilt_mm": 7.5, "neck_flare": 0.12,
+        "trunks": [
+            {
+                "p_tail": (74.0, -34.0, -4.0), "p_shin": (8.0, -14.0, -2.0),
+                "p_knee": (-74.0, 26.0, 9.0),
+                "h_knee_in": (-30.0, 18.0, 5.0), "h_knee_out": (-6.0, 4.0, 48.0),
+                "p_upper": (-4.0, 6.0, 136.0),
+                "r_tail": (19.0, 19.0), "r_knee": (38.5, 38.5), "r_top": (26.0, 26.0),
+                "twist_deg": 80.0, "p_outer": 2.8, "p_inner": 2.0, "outer_sign": -1.0,
+                "flute_amp": 0.0,
+            },
+            {
+                "p_tail": (-68.0, 38.0, -4.0), "p_shin": (-4.0, 16.0, -2.0),
+                "p_knee": (66.0, -24.0, 10.0),
+                "h_knee_in": (28.0, -18.0, 5.0), "h_knee_out": (8.0, -4.0, 50.0),
+                "p_upper": (42.0, -6.0, 140.0),
+                "r_tail": (18.0, 18.0), "r_knee": (34.5, 34.5), "r_top": (23.5, 24.0),
+                "twist_deg": 55.0, "p_outer": 2.5, "p_inner": 2.0, "outer_sign": 1.0,
+                "flute_amp": 0.14, "flute_n": 12,
+            },
+        ],
+        "ballast_pockets": [(-58.0, 20.0, 22.0, 22.0, 12.5), (54.0, -18.0, 20.0, 20.0, 11.5), (0.0, 0.0, 14.5, 14.5, 9.5)],
+    },
+    {
+        "id": "A5",
+        "slug": "Ikebana_A5_Rooted_Fork",
+        "name": "A5 — Wind-Slumped Tri-Root (Textured)",
+        "subtitle": "Organic Asymmetric 3-Trunk Slump · Wrapping Root-Tails & 2-of-3 Fluted Stalks",
+        "H": 272.0, "z_join": 140.0, "smooth_iters": 18,
+        "neck_xy": (14.0, -6.0), "neck_r": (29.0, 29.0), "rim_tilt_mm": 6.0, "neck_flare": 0.13,
+        "trunks": [
+            {
+                # Heavy smooth foreground root wrapping slightly around Trunk 2's outside
+                "p_tail": (42.0, -64.0, -4.0), "p_shin": (-24.0, -56.0, -2.0),
+                "p_knee": (-74.0, -10.0, 9.0),
+                "h_knee_in": (-18.0, 22.0, 5.0), "h_knee_out": (-8.0, 4.0, 48.0),
+                "p_upper": (-18.0, -8.0, 132.0),
+                "r_tail": (18.0, 18.0), "r_knee": (37.5, 37.5), "r_top": (24.5, 25.0),
+                "twist_deg": 75.0, "p_outer": 3.0, "p_inner": 2.0, "outer_sign": -1.0,
+                "flute_amp": 0.0,
+            },
+            {
+                # Fluted right root wrapping slightly around Trunk 3's outside
+                "p_tail": (46.0, 62.0, -4.0), "p_shin": (68.0, 8.0, -2.0),
+                "p_knee": (44.0, -54.0, 10.0),
+                "h_knee_in": (-8.0, -24.0, 5.0), "h_knee_out": (6.0, -6.0, 48.0),
+                "p_upper": (28.0, -20.0, 136.0),
+                "r_tail": (17.0, 17.0), "r_knee": (33.5, 34.0), "r_top": (22.5, 23.0),
+                "twist_deg": 80.0, "p_outer": 2.6, "p_inner": 2.0, "outer_sign": 1.0,
+                "flute_amp": 0.14, "flute_n": 10,
+            },
+            {
+                # Fluted rear root wrapping slightly around Trunk 1's outside
+                "p_tail": (-78.0, 16.0, -4.0), "p_shin": (-40.0, 58.0, -2.0),
+                "p_knee": (26.0, 66.0, 9.0),
+                "h_knee_in": (24.0, 6.0, 5.0), "h_knee_out": (4.0, 8.0, 48.0),
+                "p_upper": (16.0, 22.0, 134.0),
+                "r_tail": (17.5, 17.5), "r_knee": (34.5, 34.5), "r_top": (23.0, 23.5),
+                "twist_deg": -70.0, "p_outer": 2.6, "p_inner": 2.0, "outer_sign": 1.0,
+                "flute_amp": 0.13, "flute_n": 10,
+            },
+        ],
+        "ballast_pockets": [(-60.0, -10.0, 18.0, 18.0, 11.5), (38.0, -44.0, 16.0, 16.0, 11.0), (20.0, 54.0, 16.5, 16.5, 11.5)],
+    },
+    {
+        "id": "A6",
+        "slug": "Ikebana_A6_Ribbon_Twist",
+        "name": "A6 — Deep Slumped Half-Fluted Belly (v4)",
+        "subtitle": "Heavy Weight Slumped Low into a +45% Wider Base · Half Fluted / Half Satin",
+        "H": 268.0, "z_join": 122.0, "smooth_iters": 18,
+        "neck_xy": (4.0, 0.0), "neck_r": (28.5, 28.0), "rim_tilt_mm": 5.0, "neck_flare": 0.14,
+        "trunks": [
+            {
+                "p_tail": (46.0, -22.0, -4.0), "p_shin": (-8.0, -8.0, -2.0),
+                "p_knee": (-74.0, 24.0, 8.0),
+                "h_knee_in": (-26.0, 14.0, 4.0), "h_knee_out": (-8.0, 4.0, 42.0),
+                "p_upper": (-20.0, 6.0, 112.0),
+                "r_tail": (24.0, 24.0), "r_knee": (41.0, 41.0), "r_top": (26.0, 26.5),
+                "twist_deg": 85.0, "p_outer": 2.8, "p_inner": 2.0, "outer_sign": -1.0,
+                "flute_amp": 0.0,
+            },
+            {
+                "p_tail": (-44.0, 22.0, -4.0), "p_shin": (8.0, 8.0, -2.0),
+                "p_knee": (70.0, -24.0, 9.0),
+                "h_knee_in": (24.0, -14.0, 4.0), "h_knee_out": (8.0, -4.0, 44.0),
+                "p_upper": (20.0, -6.0, 118.0),
+                "r_tail": (23.0, 23.0), "r_knee": (37.5, 38.0), "r_top": (24.0, 24.5),
+                "twist_deg": -80.0, "p_outer": 2.5, "p_inner": 2.0, "outer_sign": 1.0,
+                "flute_amp": 0.15, "flute_n": 12,
+            },
+        ],
+        "ballast_pockets": [(-60.0, 18.0, 23.0, 23.0, 12.5), (56.0, -18.0, 21.5, 21.5, 11.5), (0.0, 0.0, 15.0, 15.0, 9.5)],
+    },
+    {
+        "id": "A7",
+        "slug": "Ikebana_A7_Canyon_Loop",
+        "name": "A7 — Wide Asymmetric Mother Knee (v4)",
+        "subtitle": "Monumental Smooth Trunk + Slender Partner · +45% Wider Base · Zero Knee Ledge",
+        "H": 270.0, "z_join": 130.0, "smooth_iters": 24,
+        "neck_xy": (-4.0, 0.0), "neck_r": (28.5, 28.0), "rim_tilt_mm": 5.5, "neck_flare": 0.13,
+        "trunks": [
+            {
+                "p_tail": (46.0, -20.0, -4.0), "p_shin": (-6.0, -6.0, -2.0),
+                "p_knee": (-72.0, 24.0, 9.0),
+                "h_knee_in": (-28.0, 14.0, 5.0), "h_knee_out": (-8.0, 4.0, 46.0),
+                "p_upper": (-22.0, 5.0, 120.0),
+                "r_tail": (24.0, 24.0), "r_knee": (43.0, 42.0), "r_top": (26.5, 26.5),
+                "twist_deg": 70.0, "p_outer": 2.7, "p_inner": 2.0, "outer_sign": -1.0,
+            },
+            {
+                "p_tail": (-38.0, 20.0, -4.0), "p_shin": (8.0, 6.0, -2.0),
+                "p_knee": (64.0, -22.0, 10.0),
+                "h_knee_in": (24.0, -14.0, 5.0), "h_knee_out": (8.0, -4.0, 48.0),
+                "p_upper": (22.0, -5.0, 126.0),
+                "r_tail": (19.5, 19.5), "r_knee": (31.0, 31.5), "r_top": (21.5, 22.0),
+                "twist_deg": -80.0, "p_outer": 2.9, "p_inner": 2.0, "outer_sign": 1.0,
+            },
+        ],
+        "ballast_pockets": [(-56.0, 18.0, 23.5, 23.5, 12.5), (52.0, -16.0, 18.0, 18.0, 10.5), (0.0, 2.0, 14.0, 14.0, 9.0)],
+    },
+    {
+        "id": "A8",
+        "slug": "Ikebana_A8_Tri_Root_Arch",
+        "name": "A8 — Organic Tri-Knee Wrapping Tendrils (v4)",
+        "subtitle": "Slumped Organic 3-Trunk Flow · Subtle Foot-Tendrils Wrapping Around Each Leg",
+        "H": 270.0, "z_join": 146.0, "smooth_iters": 20, "voxel_size": 1.28,
+        "neck_xy": (10.0, 4.0), "neck_r": (29.0, 29.0), "rim_tilt_mm": 5.5, "neck_flare": 0.13,
+        "trunks": [
+            {
+                # Trunk 1: grounded foot tendril wraps subtly halfway around the OUTSIDE of Trunk 2 (+10 mm reveal)
+                "p_tail": (54.0, -56.0, -4.0), "p_shin": (-18.0, -52.0, -2.0),
+                "p_knee": (-68.0, -14.0, 9.0),
+                "h_knee_in": (-18.0, 20.0, 5.0), "h_knee_out": (-6.0, 4.0, 50.0),
+                "p_upper": (-14.0, -4.0, 136.0),
+                "r_tail": (16.5, 16.5), "r_knee": (36.5, 36.5), "r_top": (24.0, 24.5),
+                "twist_deg": 75.0, "p_outer": 2.8, "p_inner": 2.0, "outer_sign": -1.0,
+                "flute_amp": 0.0,
+            },
+            {
+                # Trunk 2: grounded foot tendril wraps subtly halfway around the OUTSIDE of Trunk 3 (+10 mm reveal)
+                "p_tail": (42.0, 68.0, -4.0), "p_shin": (64.0, 14.0, -2.0),
+                "p_knee": (42.0, -48.0, 10.0),
+                "h_knee_in": (-6.0, -22.0, 5.0), "h_knee_out": (6.0, -6.0, 50.0),
+                "p_upper": (22.0, -10.0, 140.0),
+                "r_tail": (15.5, 15.5), "r_knee": (32.5, 33.0), "r_top": (22.5, 23.0),
+                "twist_deg": 80.0, "p_outer": 2.9, "p_inner": 2.0, "outer_sign": 1.0,
+                "flute_amp": 0.0,
+            },
+            {
+                # Trunk 3: subtly fluted rear trunk whose foot tendril wraps around the OUTSIDE of Trunk 1
+                "p_tail": (-78.0, 6.0, -4.0), "p_shin": (-42.0, 54.0, -2.0),
+                "p_knee": (20.0, 64.0, 9.0),
+                "h_knee_in": (22.0, 8.0, 5.0), "h_knee_out": (4.0, 8.0, 50.0),
+                "p_upper": (12.0, 20.0, 138.0),
+                "r_tail": (16.0, 16.0), "r_knee": (34.0, 34.0), "r_top": (23.0, 23.5),
+                "twist_deg": -70.0, "p_outer": 2.6, "p_inner": 2.0, "outer_sign": 1.0,
+                "flute_amp": 0.13, "flute_n": 10,
+            },
+        ],
+        "ballast_pockets": [(-56.0, -14.0, 19.5, 19.5, 11.5), (36.0, -40.0, 17.5, 17.5, 11.0), (16.0, 54.0, 18.5, 18.5, 11.5)],
+    },
+    {
+        "id": "A9",
+        "slug": "Ikebana_A9_Fluted_Stalk",
+        "name": "A9 — Wide Carved Stone × Fluted Plant (v4)",
+        "subtitle": "Your Favorite A9 Style · +50% Wider Base Curving Back In by 1/3 Height · Zero Ledge",
+        "H": 268.0, "z_join": 138.0, "smooth_iters": 18, "voxel_size": 1.28, "dec_ratio": 0.55,
+        "neck_xy": (4.0, 0.0), "neck_r": (28.5, 28.0), "rim_tilt_mm": 5.0, "neck_flare": 0.12,
+        "trunks": [
+            {
+                "p_tail": (46.0, -26.0, -4.0), "p_shin": (-8.0, -8.0, -2.0),
+                "p_knee": (-76.0, 28.0, 9.0),
+                "h_knee_in": (-26.0, 16.0, 5.0), "h_knee_out": (-6.0, 4.0, 50.0),
+                "p_upper": (-20.0, 8.0, 130.0),
+                "r_tail": (23.0, 23.0), "r_knee": (39.0, 39.0), "r_top": (25.5, 26.0),
+                "twist_deg": 80.0, "p_outer": 3.5, "p_inner": 2.0, "outer_sign": -1.0,
+                "flute_amp": 0.0,
+            },
+            {
+                "p_tail": (-44.0, 26.0, -4.0), "p_shin": (8.0, 8.0, -2.0),
+                "p_knee": (72.0, -28.0, 10.0),
+                "h_knee_in": (24.0, -16.0, 5.0), "h_knee_out": (6.0, -4.0, 52.0),
+                "p_upper": (20.0, -8.0, 136.0),
+                "r_tail": (22.0, 22.0), "r_knee": (36.5, 37.0), "r_top": (24.0, 24.5),
+                "twist_deg": -90.0, "p_outer": 2.5, "p_inner": 2.0, "outer_sign": 1.0,
+                "flute_amp": 0.15, "flute_n": 12,
+            },
+        ],
+        "ballast_pockets": [(-60.0, 22.0, 22.5, 22.5, 12.0), (58.0, -22.0, 21.0, 21.0, 11.0), (0.0, 0.0, 15.0, 15.0, 9.0)],
     },
 ]
 
@@ -731,7 +758,7 @@ def build_all():
         bpy.ops.wm.stl_import(filepath=os.path.join(STL_DIR, f"{spec['slug']}.stl"))
         obj = bpy.context.selected_objects[0]
         obj.name = spec["slug"]
-        obj.location = Vector(((col - 1) * 240.0, (1 - row) * 220.0, 0.0))
+        obj.location = Vector(((col - 1) * 260.0, (1 - row) * 240.0, 0.0))
         obj.data.materials.append(mat)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(BLEND_DIR, "Ikebana_A_9_Gallery.blend"))
     print("Saved Ikebana_A_9_Gallery.blend")
