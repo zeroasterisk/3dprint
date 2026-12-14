@@ -1,11 +1,15 @@
 """
-Blender 5.3 procedural CAD generator for 9 Organic Botanical-Ceramic Variations
-of Concept A (Intertwined Architectural Arch Tubes, Tall Nageire, Matte Black PLA).
+Blender 5.3 procedural CAD generator for 9 Sculptural Botanical-Ceramic Variations
+of Concept A (Tall Nageire Ikebana, Matte Black PLA) — v2 Trunk-First Edition.
 
-Upgraded with true C2 Cubic Bezier stem splines (zero kinked elbows!), seamless
-organic liquid-clay joins (Voxel Remesh + Smooth, zero hard neck-collar step),
-bold asymmetric silhouette diversity across all 9 variants, built-in Ø42.0 mm
-watertight glass-tube liner sockets, and 43-deg vaulted underside ballast pockets.
+Design evolution from Alan's feedback (favorites A7, A8, A9, A4):
+  - Trunks ARE the entire structure save for the chalice (ZERO flat base bar/plinth).
+  - Seamless liquid-clay transition from converging trunks into the chalice (ZERO stepped collar).
+  - Thicker, heavier sculptural trunks forming the grounded foot — including continuous
+    under-looping root cradles with smaller, intimate negative-space voids.
+  - Up to 90 deg (25%) twists, squircle/fluted botanical-ceramic cross-sections,
+    standardized Ø42.0 x 95.0 mm watertight glass liner sockets with dead-flat horizontal
+    flange counterbore ledge, and 43 deg pointed-cone underside ballast vaults.
 """
 
 import math
@@ -160,7 +164,7 @@ def build_loft_solid(name, rings, cap_bottom=True, cap_top=True):
     return link_obj(name, mesh)
 
 
-def build_vaulted_ballast_cutter(name, cx, cy, rx, ry, z_wall, vault_deg=43.0, cap_r=4.5, n_seg=64):
+def build_vaulted_ballast_cutter(name, cx, cy, rx, ry, z_wall, vault_deg=43.0, cap_r=0.5, n_seg=64):
     tan_a = math.tan(math.radians(vault_deg))
     r_narrow = min(rx, ry)
     z_vault_h = max(4.0, (r_narrow - cap_r) / tan_a)
@@ -219,50 +223,46 @@ def build_box(name, x0, x1, y0, y1, z0, z1):
 
 
 # ---------------------------------------------------------------------------
-# Smooth C2 Cubic Bezier Botanical-Ceramic Stem Builder
+# Smooth C2 Cubic Bezier Trunk & Under-Looping Root Builders
 # ---------------------------------------------------------------------------
 
-def build_bezier_stem(name, cfg, neck_cx, neck_cy, z_join, n_seg=72):
+def build_bezier_trunk(name, cfg, neck_cx, neck_cy, z_join, n_seg=72):
     """
-    Build a fluid, swoopy, C2-smooth cubic Bezier botanical stem (ZERO kinked elbows!):
-      - P0 = rooted base at Z = -6 mm
-      - P1 = wide swooping lower belly control point
-      - P2 = graceful inward curving upper shoulder control point
-      - P3 = organic tangent entry into the merged neck at Z = z_join + 28 mm
-    Thicker at the bottom, gracefully thinning as it rises, twisting up to 90 deg (25%).
+    Build a heavy, sculptural C2 cubic Bezier botanical trunk that sweeps
+    tangentially all the way into the chalice throat (ZERO shoulder step!).
     """
-    p0 = Vector((cfg["p0"][0], cfg["p0"][1], -6.0))
+    p0 = Vector((cfg["p0"][0], cfg["p0"][1], cfg["p0"][2] if len(cfg["p0"]) > 2 else -8.0))
     p1 = Vector((cfg["p1"][0], cfg["p1"][1], cfg["p1"][2]))
     p2 = Vector((cfg["p2"][0], cfg["p2"][1], cfg["p2"][2]))
-    # Blend smoothly right into the neck centerline with vertical arrival
-    p3 = Vector((neck_cx, neck_cy, z_join + 32.0))
+    p3 = Vector((neck_cx, neck_cy, z_join + cfg.get("p3_dz", 46.0)))
 
     rx0, ry0 = cfg["r_bot"]
     rx1, ry1 = cfg["r_top"]
     twist_deg = cfg["twist_deg"]
-    p_out = cfg.get("p_outer", 3.2)
+    p_out = cfg.get("p_outer", 2.9)
     p_in = cfg.get("p_inner", 2.0)
     out_sign = cfg.get("outer_sign", 1.0)
     flute_amp = cfg.get("flute_amp", 0.0)
-    flute_n = cfg.get("flute_n", 10)
+    flute_n = cfg.get("flute_n", 12)
+    root_flare_amp = cfg.get("root_flare", 0.16)
 
-    n_z = 92
+    n_z = 96
     rings = []
     for i in range(n_z + 1):
         t = i / n_z
         pt = bezier_cubic(p0, p1, p2, p3, t)
 
-        # Thicker grounded botanical root tapering smoothly thinner as it rises
-        root_flare = 1.0 + 0.14 * math.exp(-((max(0.0, pt.z)) / 26.0) ** 2)
-        taper = smoothstep(0.0, 0.92, t)
+        # Organic grounded root swell tapering continuously upward into the chalice
+        root_flare = 1.0 + root_flare_amp * math.exp(-((max(0.0, pt.z)) / 30.0) ** 2)
+        taper = smoothstep(0.0, 0.96, t)
         cur_rx = (rx0 + taper * (rx1 - rx0)) * root_flare
         cur_ry = (ry0 + taper * (ry1 - ry0)) * root_flare
 
-        # Continuous twist up to 90 deg (25% rotation)
-        tw = math.radians(twist_deg) * smoothstep(0.0, 0.95, t)
+        tw = math.radians(twist_deg) * smoothstep(0.0, 0.92, t)
         ct, st = math.cos(tw), math.sin(tw)
 
-        f_amp = flute_amp * (1.0 - smoothstep(0.55, 0.88, t))
+        # Flutes dissolve seamlessly into smooth satin ceramic before the chalice
+        f_amp = flute_amp * (1.0 - smoothstep(0.55, 0.86, t))
 
         ring = []
         for j in range(n_seg):
@@ -277,68 +277,115 @@ def build_bezier_stem(name, cfg, neck_cx, neck_cy, z_join, n_seg=72):
     return build_loft_solid(name, rings)
 
 
+def build_under_loop_root(name, cfg, n_seg=64):
+    """
+    Build a thick, curved organic root-trunk that LOOPS UNDERNEATH along the floor
+    (connecting the two rising trunks as one continuous sweeping sculptural body).
+    When trimmed at Z = 0, this sweeping under-loop IS the grounded ceramic foot —
+    zero flat mechanical bar or plinth!
+    """
+    p0 = Vector(cfg["p0"])
+    p1 = Vector(cfg["p1"])
+    p2 = Vector(cfg["p2"])
+    p3 = Vector(cfg["p3"])
+    r_mid_x, r_mid_y = cfg["r_mid"]
+    r_end_x, r_end_y = cfg["r_end"]
+    flute_amp = cfg.get("flute_amp", 0.0)
+    flute_n = cfg.get("flute_n", 10)
+    p_val = cfg.get("p_val", 2.4)
+
+    n_s = 56
+    rings = []
+    for i in range(n_s + 1):
+        t = i / n_s
+        pt = bezier_cubic(p0, p1, p2, p3, t)
+        # Tangent along the under-loop curve
+        dt = 0.005
+        pt_a = bezier_cubic(p0, p1, p2, p3, max(0.0, t - dt))
+        pt_b = bezier_cubic(p0, p1, p2, p3, min(1.0, t + dt))
+        tang = (pt_b - pt_a).normalized()
+        # Orthonormal frame (keep up-ish normal stable)
+        ref = Vector((0.0, 1.0, 0.0)) if abs(tang.y) < 0.85 else Vector((1.0, 0.0, 0.0))
+        binorm = tang.cross(ref).normalized()
+        norm = binorm.cross(tang).normalized()
+
+        # Swell thickest through the bottom belly of the loop
+        belly = math.sin(math.pi * t)
+        rx = r_end_x + (r_mid_x - r_end_x) * (belly ** 0.7)
+        ry = r_end_y + (r_mid_y - r_end_y) * (belly ** 0.7)
+
+        ring = []
+        for j in range(n_seg):
+            th = 2.0 * math.pi * j / n_seg
+            lx, ly = squircle_xy(th, rx, ry, p_outer=p_val, p_inner=2.0,
+                                 flute_amp=flute_amp, flute_n=flute_n)
+            ring.append(pt + binorm * lx + norm * ly)
+        rings.append(ring)
+
+    return build_loft_solid(name, rings)
+
+
 def build_variant(spec):
     H = spec["H"]
     z_join = spec["z_join"]
     neck_cx, neck_cy = spec["neck_xy"]
-    neck_rx, neck_ry = spec.get("neck_r", (29.0, 28.5))
-    rim_tilt = spec.get("rim_tilt_mm", 4.0)
-    neck_flare = spec.get("neck_flare", 0.06)
+    neck_rx, neck_ry = spec.get("neck_r", (28.5, 28.0))
+    rim_tilt = spec.get("rim_tilt_mm", 4.5)
+    neck_flare = spec.get("neck_flare", 0.08)
     n_seg = 72
 
-    # 1. Soft organic swollen root-foot (Z = -6..28 mm) — blends seamlessly into stem roots
-    foot_cx, foot_cy = spec["foot_xy"]
-    foot_rx, foot_ry = spec["foot_r"]
-    foot_rings = []
-    for zz, scale in [(-6.0, 1.0), (0.0, 1.0), (12.0, 0.95), (22.0, 0.80), (28.0, 0.58)]:
-        ring = []
-        for j in range(n_seg):
-            th = 2.0 * math.pi * j / n_seg
-            px, py = squircle_xy(th, foot_rx * scale, foot_ry * scale, p_outer=2.3, p_inner=2.3)
-            ring.append(Vector((foot_cx + px, foot_cy + py, zz)))
-        foot_rings.append(ring)
-    vessel = build_loft_solid(spec["name"], foot_rings)
+    # 1. Start directly from the FIRST primary trunk (NO mechanical flat base bar!)
+    vessel = build_bezier_trunk(spec["name"], spec["stems"][0], neck_cx, neck_cy, z_join, n_seg=n_seg)
 
-    # 2. Union all fluid C2 Cubic Bezier botanical stems
-    for idx, st_cfg in enumerate(spec["stems"]):
-        stem = build_bezier_stem(f"Stem_{idx}", st_cfg, neck_cx, neck_cy, z_join, n_seg=n_seg)
+    # 2. Union remaining sculptural trunks
+    for idx, st_cfg in enumerate(spec["stems"][1:], start=1):
+        stem = build_bezier_trunk(f"Stem_{idx}", st_cfg, neck_cx, neck_cy, z_join, n_seg=n_seg)
         apply_bool(vessel, stem, "UNION")
 
-    # 3. Seamless organic ceramic neck emerging smoothly out of the joined stems (ZERO hard step!)
-    # Starts as a slender 36-deg pointed botanical node cone tucked inside the merging stems,
-    # then swells smoothly into an organic tapered/flared ceramic mouth!
-    neck_rings = []
-    cone_z0 = z_join - 16.0
-    cone_z1 = z_join + 16.0
-    for k in range(16):
-        f = k / 15.0
-        zz = cone_z0 + f * (cone_z1 - cone_z0)
-        rx = 2.0 + (f ** 0.90) * (neck_rx - 2.0)
-        ry = 2.0 + (f ** 0.90) * (neck_ry - 2.0)
+    # 3. Optional continuous under-looping root cradle (trunk looping right under along the ground!)
+    for l_idx, loop_cfg in enumerate(spec.get("under_loops", [])):
+        loop_obj = build_under_loop_root(f"UnderLoop_{l_idx}", loop_cfg, n_seg=64)
+        apply_bool(vessel, loop_obj, "UNION")
+
+    # 4. Seamless Chalice Loft:
+    # Starts tucked cleanly inside the converged trunks (z_join + 8 mm) at a radius that
+    # matches the merged trunk waist, then flows continuously upward into the flared chalice lip!
+    # Zero stepped collar or overhang lip!
+    chalice_rings = []
+    z_ch0 = z_join - 4.0
+    z_ch_waist = z_join + 36.0
+    for k in range(18):
+        f = k / 17.0
+        zz = z_ch0 + f * (z_ch_waist - z_ch0)
+        # Gentle organic taper tucked inside the merging trunks -> seamless tangent match
+        blend = smoothstep(0.0, 1.0, f)
+        rx = 16.0 + blend * (neck_rx * 0.96 - 16.0)
+        ry = 16.0 + blend * (neck_ry * 0.96 - 16.0)
         ring = []
         for j in range(n_seg):
             th = 2.0 * math.pi * j / n_seg
-            px, py = squircle_xy(th, rx, ry, p_outer=2.4, p_inner=2.1)
+            px, py = squircle_xy(th, rx, ry, p_outer=2.2, p_inner=2.0)
             ring.append(Vector((neck_cx + px, neck_cy + py, zz)))
-        neck_rings.append(ring)
+        chalice_rings.append(ring)
 
-    # Organic ceramic throat rising from cone_z1 to H with subtle botanical waist & graceful lip flare
-    for k in range(1, 28):
-        f = k / 27.0
-        # Gentle organic ceramic waist then graceful calla/ceramic lip flare
-        waist = 1.0 - 0.035 * math.sin(math.pi * f) + neck_flare * (f ** 2.2)
+    # Continuous chalice throat rising from z_ch_waist to H with graceful botanical flare
+    for k in range(1, 30):
+        f = k / 29.0
+        # Smooth continuous curve from 0.96 -> graceful lip flare (1.0 + neck_flare)
+        profile_scale = 0.96 + 0.04 * smoothstep(0.0, 0.55, f) + neck_flare * (f ** 2.0)
         ring = []
         for j in range(n_seg):
             th = 2.0 * math.pi * j / n_seg
-            z_top = H + rim_tilt * math.cos(th - 0.4)
-            zz = cone_z1 + f * (z_top - cone_z1)
-            px, py = squircle_xy(th, neck_rx * waist, neck_ry * waist, p_outer=2.3, p_inner=2.0)
+            z_top = H + rim_tilt * math.cos(th - 0.45)
+            zz = z_ch_waist + f * (z_top - z_ch_waist)
+            px, py = squircle_xy(th, neck_rx * profile_scale, neck_ry * profile_scale, p_outer=2.15, p_inner=2.0)
             ring.append(Vector((neck_cx + px, neck_cy + py, zz)))
-        neck_rings.append(ring)
+        chalice_rings.append(ring)
 
-    apply_bool(vessel, build_loft_solid("Organic_Neck", neck_rings), "UNION")
+    apply_bool(vessel, build_loft_solid("Organic_Chalice", chalice_rings), "UNION")
 
-    # 4. Liquid-Clay Organic Join: Voxel Remesh (1.25 mm) + Smooth (12 iters -> silky ceramic blend!)
+    # 5. Liquid-Clay Ceramic Fusion: Voxel Remesh (1.25 mm) + Deep Smooth (24 iters)
+    # Melts the converging trunks, under-loop, and chalice into one continuous hand-thrown stoneware form!
     bpy.context.view_layer.objects.active = vessel
     rm = vessel.modifiers.new("OrganicRemesh", type="REMESH")
     rm.mode = "VOXEL"
@@ -348,20 +395,20 @@ def build_variant(spec):
 
     sm = vessel.modifiers.new("CeramicSmooth", type="SMOOTH")
     sm.factor = 0.5
-    sm.iterations = 12
+    sm.iterations = spec.get("smooth_iters", 24)
     bpy.ops.object.modifier_apply(modifier=sm.name)
 
     dec = vessel.modifiers.new("WebOptimize", type="DECIMATE")
-    dec.ratio = 0.55
+    dec.ratio = 0.52
     bpy.ops.object.modifier_apply(modifier=dec.name)
     ensure_outward_normals(vessel)
 
-    # 5. Dead-flat Z = 0.000 glass-bed plane
-    apply_bool(vessel, build_box("Cut_Z0", -220.0, 220.0, -220.0, 220.0, -40.0, 0.0), "DIFFERENCE")
+    # 6. Dead-flat Z = 0.000 glass-bed plane (slices the heavy root trunks & under-loops cleanly flat)
+    apply_bool(vessel, build_box("Cut_Z0", -220.0, 220.0, -220.0, 220.0, -60.0, 0.0), "DIFFERENCE")
 
-    # 6. Standardized Built-in Ikebana Watertight Glass Liner Socket:
+    # 7. Standardized Built-in Ikebana Watertight Glass Liner Socket:
     # Ø42.0 mm ID (R=21.0, fits standard Ø38-40 mm x 100 mm borosilicate glass flower tubes)
-    # Standardized to EXACT 95.0 mm depth below the FLAT horizontal flange ledge (Z_ledge = H - rim_tilt)!
+    # Exact 95.0 mm depth below the dead-flat horizontal flange ledge (Z_ledge = H - rim_tilt)!
     TARGET_LINER_DEPTH = 95.0
     z_ledge = H - rim_tilt
     z_liner_floor = max(z_join + 8.0, z_ledge - TARGET_LINER_DEPTH)
@@ -371,9 +418,7 @@ def build_variant(spec):
         "DIFFERENCE",
     )
 
-    # TRUE DEAD-FLAT horizontal glass-flange counterbore seat at Z_ledge = H - rim_tilt:
-    # Vertical cylinder R=23.2 mm starting flat at Z = z_ledge up past the cosmetic tilted rim,
-    # creating a 2.2 mm wide horizontal annular shelf (R=21.0..23.2) so flat borosilicate glass flanges sit 100% level!
+    # Dead-flat horizontal glass-flange counterbore seat at Z_ledge = H - rim_tilt (R=21.0..23.2 mm)
     cham_rings = [
         [Vector((neck_cx + rr * math.cos(2.0 * math.pi * j / 72),
                  neck_cy + rr * math.sin(2.0 * math.pi * j / 72), zz))
@@ -382,7 +427,7 @@ def build_variant(spec):
     ]
     apply_bool(vessel, build_loft_solid("Cutter_RimCham", cham_rings), "DIFFERENCE")
 
-    # 7. Support-free 43-deg Pointed-Cone Vaulted Underside Ballast Chambers (cap_r=0.5 mm -> ZERO flat circular bridge!)
+    # 8. Support-free 43-deg Pointed-Cone Vaulted Underside Ballast Chambers (cap_r=0.5 mm)
     for b_idx, (bx, by, brx, bry, bz_wall) in enumerate(spec["ballast_pockets"]):
         bal_cut, _ = build_vaulted_ballast_cutter(
             f"Cutter_Ballast_{b_idx}", cx=bx, cy=by, rx=brx, ry=bry, z_wall=bz_wall, vault_deg=43.0, cap_r=0.5
@@ -401,136 +446,153 @@ def build_variant(spec):
 
 
 # ---------------------------------------------------------------------------
-# 9 Truly Distinct Organic Botanical-Ceramic Concept A Variations (C2 Bezier!)
+# 9 Sculptural Trunk-First Botanical-Ceramic Variations (Evolved from A7, A8, A9, A4)
 # ---------------------------------------------------------------------------
 
 VARIANTS = [
     {
         "id": "A1",
         "slug": "Ikebana_A1_Calla_Swoop",
-        "name": "A1 — Calla Swoop",
-        "subtitle": "Lush S-Curved Botanical Arch & Flared Calla Lip (+75° / -45° Twist)",
-        "H": 266.0, "z_join": 152.0,
-        "neck_xy": (6.0, 0.0), "neck_r": (29.0, 28.5), "rim_tilt_mm": 6.0, "neck_flare": 0.14,
-        "foot_xy": (-2.0, 0.0), "foot_r": (72.0, 36.0),
+        "name": "A1 — Under-Looping River Root",
+        "subtitle": "Massive Trunk Looping Underneath as the Foot · Tight Eye Void",
+        "H": 266.0, "z_join": 134.0,
+        "neck_xy": (6.0, 0.0), "neck_r": (28.5, 28.0), "rim_tilt_mm": 6.0, "neck_flare": 0.14,
         "stems": [
-            {"p0": (-42.0, 2.0), "p1": (-74.0, 8.0, 56.0), "p2": (-48.0, 4.0, 128.0), "r_bot": (26.0, 27.0), "r_top": (17.0, 18.5), "twist_deg": 75.0, "p_outer": 3.0, "p_inner": 2.0, "outer_sign": -1.0},
-            {"p0": (38.0, -2.0), "p1": (56.0, -8.0, 72.0), "p2": (36.0, -4.0, 138.0), "r_bot": (21.0, 22.0), "r_top": (14.5, 16.0), "twist_deg": -45.0, "p_outer": 2.6, "p_inner": 2.0, "outer_sign": 1.0},
+            {"p0": (-42.0, 2.0, -8.0), "p1": (-74.0, 6.0, 56.0), "p2": (-22.0, 2.0, 126.0), "r_bot": (34.0, 35.0), "r_top": (25.5, 26.0), "twist_deg": 75.0, "p_outer": 2.9, "p_inner": 2.0, "outer_sign": -1.0, "root_flare": 0.14},
+            {"p0": (38.0, -2.0, -8.0), "p1": (54.0, -6.0, 66.0), "p2": (22.0, -2.0, 132.0), "r_bot": (28.5, 30.0), "r_top": (23.0, 24.0), "twist_deg": -55.0, "p_outer": 2.6, "p_inner": 2.0, "outer_sign": 1.0, "root_flare": 0.14},
         ],
-        "ballast_pockets": [(-38.0, 0.0, 19.5, 19.5, 9.0), (35.0, 0.0, 18.0, 18.0, 8.0), (-1.0, 0.0, 11.5, 11.5, 6.0)],
+        "under_loops": [
+            {"p0": (-44.0, 2.0, 26.0), "p1": (-20.0, 4.0, 4.0), "p2": (20.0, -4.0, 4.0), "p3": (40.0, -2.0, 26.0), "r_mid": (31.0, 32.0), "r_end": (27.0, 28.0), "p_val": 2.3},
+        ],
+        "ballast_pockets": [(-38.0, 0.0, 20.0, 20.0, 11.0), (35.0, 0.0, 18.5, 18.5, 10.0), (-2.0, 0.0, 11.0, 11.0, 8.0)],
     },
     {
         "id": "A2",
         "slug": "Ikebana_A2_Twinned_Tendril",
-        "name": "A2 — Helical Embrace",
-        "subtitle": "3D Spiraling Vines (90° Twist, Opposing Front/Back Depth)",
-        "H": 270.0, "z_join": 158.0,
-        "neck_xy": (0.0, 0.0), "neck_r": (29.0, 29.0), "rim_tilt_mm": 3.5, "neck_flare": 0.06,
-        "foot_xy": (0.0, 0.0), "foot_r": (68.0, 44.0),
+        "name": "A2 — Coiled Under-Loop Helix",
+        "subtitle": "3D Spiraling Trunks Looping Underneath in Opposing Depth (90° Twist)",
+        "H": 270.0, "z_join": 140.0,
+        "neck_xy": (0.0, 0.0), "neck_r": (28.5, 28.5), "rim_tilt_mm": 4.0, "neck_flare": 0.10,
         "stems": [
-            {"p0": (-38.0, 14.0), "p1": (-62.0, 32.0, 62.0), "p2": (-30.0, 18.0, 138.0), "r_bot": (24.5, 24.5), "r_top": (16.0, 17.0), "twist_deg": 90.0, "p_outer": 3.2, "p_inner": 2.0, "outer_sign": -1.0},
-            {"p0": (38.0, -14.0), "p1": (60.0, -32.0, 74.0), "p2": (30.0, -18.0, 144.0), "r_bot": (21.5, 22.0), "r_top": (14.5, 15.5), "twist_deg": 90.0, "p_outer": 3.2, "p_inner": 2.0, "outer_sign": 1.0},
+            {"p0": (-38.0, 14.0, -8.0), "p1": (-58.0, 26.0, 62.0), "p2": (-16.0, 10.0, 134.0), "r_bot": (32.0, 32.0), "r_top": (25.0, 25.0), "twist_deg": 90.0, "p_outer": 3.0, "p_inner": 2.0, "outer_sign": -1.0, "root_flare": 0.14},
+            {"p0": (38.0, -14.0, -8.0), "p1": (54.0, -26.0, 72.0), "p2": (16.0, -10.0, 140.0), "r_bot": (29.0, 29.5), "r_top": (23.5, 24.0), "twist_deg": 90.0, "p_outer": 3.0, "p_inner": 2.0, "outer_sign": 1.0, "root_flare": 0.14},
         ],
-        "ballast_pockets": [(-32.0, 10.0, 21.0, 21.0, 9.0), (32.0, -10.0, 20.0, 20.0, 8.5)],
+        "under_loops": [
+            {"p0": (-40.0, 14.0, 26.0), "p1": (-16.0, 16.0, 4.0), "p2": (16.0, -16.0, 4.0), "p3": (40.0, -14.0, 26.0), "r_mid": (30.0, 30.0), "r_end": (26.0, 26.0), "p_val": 2.2},
+        ],
+        "ballast_pockets": [(-36.0, 12.0, 20.5, 20.5, 10.5), (36.0, -12.0, 19.5, 19.5, 10.0)],
     },
     {
         "id": "A3",
         "slug": "Ikebana_A3_Noguchi_Bridge",
-        "name": "A3 — Noguchi Bone-Arch",
-        "subtitle": "Planar Squircle Outer Facets / Soft Liquid Inner Void",
-        "H": 262.0, "z_join": 148.0,
-        "neck_xy": (10.0, 0.0), "neck_r": (29.0, 28.5), "rim_tilt_mm": 5.5, "neck_flare": 0.02,
-        "foot_xy": (-4.0, 0.0), "foot_r": (74.0, 36.0),
+        "name": "A3 — Heavy Stone Eye",
+        "subtitle": "Ultra-Chunky Pebble-Faceted Trunks Hugging an Intimate Oval Void",
+        "H": 262.0, "z_join": 130.0,
+        "neck_xy": (8.0, 0.0), "neck_r": (28.5, 28.0), "rim_tilt_mm": 5.5, "neck_flare": 0.06,
         "stems": [
-            {"p0": (-46.0, 0.0), "p1": (-76.0, 0.0, 52.0), "p2": (-38.0, 0.0, 126.0), "r_bot": (27.5, 28.0), "r_top": (18.0, 19.0), "twist_deg": 55.0, "p_outer": 4.2, "p_inner": 2.0, "outer_sign": -1.0},
-            {"p0": (36.0, 0.0), "p1": (44.0, 0.0, 68.0), "p2": (28.0, 0.0, 134.0), "r_bot": (20.5, 22.0), "r_top": (14.5, 16.0), "twist_deg": -35.0, "p_outer": 4.0, "p_inner": 2.0, "outer_sign": 1.0},
+            {"p0": (-40.0, 0.0, -8.0), "p1": (-68.0, 0.0, 52.0), "p2": (-22.0, 0.0, 124.0), "r_bot": (37.5, 37.5), "r_top": (26.5, 26.5), "twist_deg": 55.0, "p_outer": 3.8, "p_inner": 2.0, "outer_sign": -1.0, "root_flare": 0.12},
+            {"p0": (34.0, 0.0, -8.0), "p1": (48.0, 0.0, 64.0), "p2": (20.0, 0.0, 130.0), "r_bot": (31.0, 32.0), "r_top": (24.0, 24.5), "twist_deg": -35.0, "p_outer": 3.6, "p_inner": 2.0, "outer_sign": 1.0, "root_flare": 0.12},
         ],
-        "ballast_pockets": [(-40.0, 0.0, 20.0, 20.0, 9.5), (34.0, 0.0, 17.5, 17.5, 8.5), (-1.0, 0.0, 11.5, 11.5, 6.0)],
+        "under_loops": [
+            {"p0": (-44.0, 0.0, 28.0), "p1": (-20.0, 0.0, 6.0), "p2": (18.0, 0.0, 6.0), "p3": (38.0, 0.0, 28.0), "r_mid": (34.0, 35.0), "r_end": (29.0, 30.0), "p_val": 2.6},
+        ],
+        "ballast_pockets": [(-38.0, 0.0, 20.5, 20.5, 11.5), (33.0, 0.0, 18.0, 18.0, 10.5), (-3.0, 0.0, 10.0, 10.0, 8.5)],
     },
     {
         "id": "A4",
         "slug": "Ikebana_A4_Leaning_Reed",
-        "name": "A4 — Wind-Swept Reed",
-        "subtitle": "Fukinagashi Asymmetric Lean (+24 mm Swept Crown)",
-        "H": 274.0, "z_join": 158.0,
-        "neck_xy": (24.0, 0.0), "neck_r": (29.0, 28.5), "rim_tilt_mm": 7.5, "neck_flare": 0.08,
-        "foot_xy": (-4.0, 0.0), "foot_r": (78.0, 36.0),
+        "name": "A4 — Wind-Swept Reed (v2)",
+        "subtitle": "Fukinagashi Asymmetric Lean (+26 mm Crown) · Sweeping Under-Heel",
+        "H": 274.0, "z_join": 144.0,
+        "neck_xy": (26.0, 0.0), "neck_r": (28.5, 28.0), "rim_tilt_mm": 7.5, "neck_flare": 0.12,
         "stems": [
-            {"p0": (-48.0, 0.0), "p1": (-54.0, 6.0, 56.0), "p2": (-16.0, 3.0, 134.0), "r_bot": (27.5, 27.5), "r_top": (17.5, 18.5), "twist_deg": 80.0, "p_outer": 2.9, "p_inner": 2.0, "outer_sign": -1.0},
-            {"p0": (34.0, 0.0), "p1": (68.0, -6.0, 70.0), "p2": (52.0, -3.0, 140.0), "r_bot": (22.0, 23.0), "r_top": (14.5, 16.0), "twist_deg": 45.0, "p_outer": 2.9, "p_inner": 2.0, "outer_sign": 1.0},
+            {"p0": (-46.0, 0.0, -8.0), "p1": (-56.0, 6.0, 56.0), "p2": (-4.0, 3.0, 136.0), "r_bot": (35.5, 35.5), "r_top": (26.0, 26.5), "twist_deg": 80.0, "p_outer": 2.8, "p_inner": 2.0, "outer_sign": -1.0, "root_flare": 0.14},
+            {"p0": (34.0, 0.0, -8.0), "p1": (66.0, -6.0, 68.0), "p2": (44.0, -3.0, 142.0), "r_bot": (29.5, 30.5), "r_top": (23.5, 24.5), "twist_deg": 45.0, "p_outer": 2.8, "p_inner": 2.0, "outer_sign": 1.0, "root_flare": 0.14},
         ],
-        "ballast_pockets": [(-42.0, 0.0, 20.5, 20.5, 10.0), (30.0, 0.0, 17.5, 17.5, 8.0), (-4.0, 0.0, 11.5, 11.5, 6.5)],
+        "under_loops": [
+            {"p0": (-48.0, 0.0, 26.0), "p1": (-22.0, 4.0, 4.0), "p2": (18.0, -4.0, 4.0), "p3": (38.0, 0.0, 26.0), "r_mid": (31.5, 32.0), "r_end": (27.5, 28.0), "p_val": 2.3},
+        ],
+        "ballast_pockets": [(-42.0, 0.0, 21.0, 21.0, 11.5), (32.0, 0.0, 18.5, 18.5, 10.0), (-5.0, 0.0, 12.0, 12.0, 8.0)],
     },
     {
         "id": "A5",
         "slug": "Ikebana_A5_Rooted_Fork",
-        "name": "A5 — Mother & Tendril",
-        "subtitle": "Massive Sculpted Primary Trunk + Delicate Looping Tendril",
-        "H": 270.0, "z_join": 156.0,
-        "neck_xy": (-8.0, 0.0), "neck_r": (29.0, 28.5), "rim_tilt_mm": 5.0, "neck_flare": 0.10,
-        "foot_xy": (0.0, 0.0), "foot_r": (74.0, 38.0),
+        "name": "A5 — Banyan Mother & Under-Loop",
+        "subtitle": "Monumental Sculpted Trunk + Secondary Root Looping Under the Belly",
+        "H": 270.0, "z_join": 138.0,
+        "neck_xy": (-8.0, 0.0), "neck_r": (28.5, 28.0), "rim_tilt_mm": 5.5, "neck_flare": 0.12,
         "stems": [
-            {"p0": (-34.0, 0.0), "p1": (-56.0, 4.0, 60.0), "p2": (-34.0, 2.0, 134.0), "r_bot": (31.0, 30.0), "r_top": (21.5, 21.5), "twist_deg": 65.0, "p_outer": 2.8, "p_inner": 2.0, "outer_sign": -1.0},
-            {"p0": (44.0, 0.0), "p1": (72.0, -8.0, 68.0), "p2": (36.0, -4.0, 138.0), "r_bot": (16.0, 17.5), "r_top": (11.0, 12.5), "twist_deg": -85.0, "p_outer": 3.2, "p_inner": 2.0, "outer_sign": 1.0},
+            {"p0": (-34.0, 0.0, -8.0), "p1": (-56.0, 4.0, 58.0), "p2": (-24.0, 2.0, 130.0), "r_bot": (39.0, 38.0), "r_top": (27.0, 27.0), "twist_deg": 65.0, "p_outer": 2.7, "p_inner": 2.0, "outer_sign": -1.0, "root_flare": 0.14},
+            {"p0": (42.0, 0.0, -8.0), "p1": (64.0, -8.0, 64.0), "p2": (22.0, -4.0, 136.0), "r_bot": (23.5, 24.5), "r_top": (19.5, 20.5), "twist_deg": -85.0, "p_outer": 3.0, "p_inner": 2.0, "outer_sign": 1.0, "root_flare": 0.14},
         ],
-        "ballast_pockets": [(-34.0, 0.0, 20.0, 20.0, 10.0), (36.0, 0.0, 16.5, 16.5, 7.5), (3.0, 0.0, 11.0, 11.0, 6.0)],
+        "under_loops": [
+            {"p0": (-38.0, 0.0, 28.0), "p1": (-14.0, 4.0, 6.0), "p2": (22.0, -4.0, 4.0), "p3": (44.0, -2.0, 26.0), "r_mid": (31.0, 32.0), "r_end": (24.0, 25.0), "p_val": 2.2},
+        ],
+        "ballast_pockets": [(-34.0, 0.0, 21.5, 21.5, 12.0), (39.0, 0.0, 16.5, 16.5, 9.0), (4.0, 0.0, 12.0, 12.0, 8.0)],
     },
     {
         "id": "A6",
         "slug": "Ikebana_A6_Ribbon_Twist",
-        "name": "A6 — Ceramic Ribbons",
-        "subtitle": "Wide 2:1 Architectural Ribbons with Full 90° (25%) Twist",
-        "H": 266.0, "z_join": 152.0,
-        "neck_xy": (2.0, 0.0), "neck_r": (29.0, 28.5), "rim_tilt_mm": 3.5, "neck_flare": 0.04,
-        "foot_xy": (0.0, 0.0), "foot_r": (74.0, 38.0),
+        "name": "A6 — Fluted Under-Loop (7 × 9 Hybrid)",
+        "subtitle": "Low-Slung Looping Trunk + Deep 12-Rib Bamboo Fluting (90° Twist)",
+        "H": 266.0, "z_join": 130.0,
+        "neck_xy": (4.0, 0.0), "neck_r": (28.5, 28.0), "rim_tilt_mm": 5.0, "neck_flare": 0.12,
+        "smooth_iters": 16,
         "stems": [
-            {"p0": (-42.0, 0.0), "p1": (-68.0, 6.0, 58.0), "p2": (-38.0, 3.0, 132.0), "r_bot": (17.0, 33.0), "r_top": (12.5, 23.0), "twist_deg": 90.0, "p_outer": 3.6, "p_inner": 2.4, "outer_sign": -1.0},
-            {"p0": (42.0, 0.0), "p1": (64.0, -6.0, 68.0), "p2": (36.0, -3.0, 138.0), "r_bot": (15.5, 29.5), "r_top": (11.5, 20.5), "twist_deg": -90.0, "p_outer": 3.6, "p_inner": 2.4, "outer_sign": 1.0},
+            {"p0": (-44.0, 0.0, -8.0), "p1": (-74.0, 6.0, 48.0), "p2": (-24.0, 2.0, 122.0), "r_bot": (35.5, 36.5), "r_top": (26.0, 26.5), "twist_deg": 90.0, "p_outer": 2.6, "p_inner": 2.0, "outer_sign": -1.0, "flute_amp": 0.14, "flute_n": 12, "root_flare": 0.14},
+            {"p0": (38.0, 0.0, -8.0), "p1": (58.0, -6.0, 56.0), "p2": (22.0, -2.0, 128.0), "r_bot": (30.5, 31.5), "r_top": (23.5, 24.5), "twist_deg": -75.0, "p_outer": 2.6, "p_inner": 2.0, "outer_sign": 1.0, "flute_amp": 0.14, "flute_n": 12, "root_flare": 0.14},
         ],
-        "ballast_pockets": [(-38.0, 0.0, 19.5, 19.5, 9.0), (38.0, 0.0, 19.0, 19.0, 8.5), (0.0, 0.0, 11.5, 11.5, 6.0)],
+        "under_loops": [
+            {"p0": (-48.0, 0.0, 26.0), "p1": (-22.0, 4.0, 4.0), "p2": (20.0, -4.0, 4.0), "p3": (42.0, 0.0, 26.0), "r_mid": (32.5, 33.5), "r_end": (28.0, 29.0), "flute_amp": 0.10, "flute_n": 12, "p_val": 2.3},
+        ],
+        "ballast_pockets": [(-40.0, 0.0, 20.5, 20.5, 11.0), (35.0, 0.0, 19.0, 19.0, 10.0), (-2.0, 0.0, 12.0, 12.0, 8.0)],
     },
     {
         "id": "A7",
         "slug": "Ikebana_A7_Canyon_Loop",
-        "name": "A7 — Low-Belly Amphora Loop",
-        "subtitle": "Grounded Low-Slung Loop Sweeping into Tall Slender Throat",
-        "H": 268.0, "z_join": 132.0,
-        "neck_xy": (4.0, 0.0), "neck_r": (28.5, 28.0), "rim_tilt_mm": 5.0, "neck_flare": 0.12,
-        "foot_xy": (-2.0, 0.0), "foot_r": (78.0, 40.0),
+        "name": "A7 — Deep Belly Under-Loop (v2)",
+        "subtitle": "Massive Low-Slung Loop Forming the Entire Foot · Seamless Tall Chalice",
+        "H": 270.0, "z_join": 122.0,
+        "neck_xy": (4.0, 0.0), "neck_r": (28.5, 28.0), "rim_tilt_mm": 5.0, "neck_flare": 0.14,
         "stems": [
-            {"p0": (-46.0, 0.0), "p1": (-74.0, 5.0, 42.0), "p2": (-42.0, 2.0, 108.0), "r_bot": (29.0, 30.5), "r_top": (17.0, 18.5), "twist_deg": 70.0, "p_outer": 2.9, "p_inner": 2.0, "outer_sign": -1.0},
-            {"p0": (40.0, 0.0), "p1": (60.0, -5.0, 52.0), "p2": (34.0, -2.0, 114.0), "r_bot": (24.5, 26.0), "r_top": (15.0, 16.5), "twist_deg": -55.0, "p_outer": 2.9, "p_inner": 2.0, "outer_sign": 1.0},
+            {"p0": (-46.0, 0.0, -8.0), "p1": (-78.0, 5.0, 42.0), "p2": (-24.0, 2.0, 114.0), "r_bot": (38.0, 38.5), "r_top": (26.5, 26.5), "twist_deg": 70.0, "p_outer": 2.8, "p_inner": 2.0, "outer_sign": -1.0, "root_flare": 0.14},
+            {"p0": (40.0, 0.0, -8.0), "p1": (62.0, -5.0, 50.0), "p2": (22.0, -2.0, 118.0), "r_bot": (32.5, 33.5), "r_top": (24.0, 24.5), "twist_deg": -55.0, "p_outer": 2.8, "p_inner": 2.0, "outer_sign": 1.0, "root_flare": 0.14},
         ],
-        "ballast_pockets": [(-40.0, 0.0, 20.5, 20.5, 10.0), (36.0, 0.0, 19.0, 19.0, 9.0), (-1.0, 0.0, 11.5, 11.5, 6.5)],
+        "under_loops": [
+            {"p0": (-50.0, 0.0, 26.0), "p1": (-24.0, 4.0, 4.0), "p2": (22.0, -4.0, 4.0), "p3": (44.0, 0.0, 26.0), "r_mid": (35.0, 36.0), "r_end": (30.0, 31.0), "p_val": 2.3},
+        ],
+        "ballast_pockets": [(-42.0, 0.0, 21.5, 21.5, 12.0), (37.0, 0.0, 20.0, 20.0, 11.0), (-2.0, 0.0, 12.5, 12.5, 9.0)],
     },
     {
         "id": "A8",
         "slug": "Ikebana_A8_Tri_Root_Arch",
-        "name": "A8 — Tri-Root Chalice",
-        "subtitle": "Three Asymmetric Tapering Stems (360° Shifting Windows)",
-        "H": 270.0, "z_join": 156.0,
-        "neck_xy": (0.0, 0.0), "neck_r": (29.5, 29.5), "rim_tilt_mm": 3.5, "neck_flare": 0.10,
-        "foot_xy": (0.0, 0.0), "foot_r": (68.0, 66.0),
+        "name": "A8 — Tri-Root Banyan Chalice (v2)",
+        "subtitle": "Three Massive Independent Grounded Trunks · Zero Base Bar · 360° Voids",
+        "H": 270.0, "z_join": 144.0,
+        "neck_xy": (0.0, 0.0), "neck_r": (29.0, 29.0), "rim_tilt_mm": 4.0, "neck_flare": 0.13,
         "stems": [
-            {"p0": (-42.0, -14.0), "p1": (-68.0, -22.0, 56.0), "p2": (-38.0, -12.0, 134.0), "r_bot": (23.5, 24.5), "r_top": (15.5, 16.5), "twist_deg": 65.0, "p_outer": 3.1, "p_inner": 2.0, "outer_sign": -1.0},
-            {"p0": (40.0, -18.0), "p1": (60.0, -26.0, 70.0), "p2": (34.0, -14.0, 140.0), "r_bot": (20.0, 21.0), "r_top": (13.5, 14.5), "twist_deg": -60.0, "p_outer": 3.1, "p_inner": 2.0, "outer_sign": 1.0},
-            {"p0": (4.0, 42.0), "p1": (8.0, 66.0, 62.0), "p2": (4.0, 36.0, 136.0), "r_bot": (21.5, 22.0), "r_top": (14.5, 15.5), "twist_deg": 75.0, "p_outer": 3.0, "p_inner": 2.0, "outer_sign": 1.0},
+            {"p0": (-42.0, -16.0, -8.0), "p1": (-66.0, -24.0, 56.0), "p2": (-22.0, -8.0, 136.0), "r_bot": (31.5, 32.5), "r_top": (24.0, 24.5), "twist_deg": 65.0, "p_outer": 3.0, "p_inner": 2.0, "outer_sign": -1.0, "root_flare": 0.22},
+            {"p0": (40.0, -18.0, -8.0), "p1": (58.0, -26.0, 68.0), "p2": (20.0, -10.0, 142.0), "r_bot": (28.0, 29.0), "r_top": (22.0, 22.5), "twist_deg": -60.0, "p_outer": 3.0, "p_inner": 2.0, "outer_sign": 1.0, "root_flare": 0.22},
+            {"p0": (4.0, 44.0, -8.0), "p1": (8.0, 66.0, 62.0), "p2": (2.0, 22.0, 138.0), "r_bot": (29.5, 30.0), "r_top": (23.0, 23.5), "twist_deg": 75.0, "p_outer": 2.9, "p_inner": 2.0, "outer_sign": 1.0, "root_flare": 0.22},
         ],
-        "ballast_pockets": [(-30.0, -10.0, 18.0, 18.0, 8.5), (28.0, -12.0, 17.5, 17.5, 8.5), (2.0, 30.0, 18.0, 18.0, 8.5)],
+        "ballast_pockets": [(-40.0, -15.0, 21.0, 21.0, 11.0), (38.0, -17.0, 19.0, 19.0, 10.5), (4.0, 42.0, 20.0, 20.0, 11.0)],
     },
     {
         "id": "A9",
         "slug": "Ikebana_A9_Fluted_Stalk",
-        "name": "A9 — Botanical Fluted Stalks",
-        "subtitle": "Ribbed Bamboo-Like Stems Melting into Satin Ceramic Join",
-        "H": 266.0, "z_join": 152.0,
-        "neck_xy": (4.0, 0.0), "neck_r": (29.0, 28.5), "rim_tilt_mm": 4.5, "neck_flare": 0.08,
-        "foot_xy": (-2.0, 0.0), "foot_r": (74.0, 38.0),
+        "name": "A9 — Botanical Fluted Trunks (v2)",
+        "subtitle": "Thick 12-Rib Bamboo Stalks Melting Continuously into Satin Ceramic Chalice",
+        "H": 268.0, "z_join": 140.0,
+        "neck_xy": (4.0, 0.0), "neck_r": (28.5, 28.0), "rim_tilt_mm": 4.5, "neck_flare": 0.11,
+        "smooth_iters": 16,
         "stems": [
-            {"p0": (-42.0, 0.0), "p1": (-70.0, 6.0, 58.0), "p2": (-40.0, 3.0, 130.0), "r_bot": (27.5, 28.5), "r_top": (17.5, 19.0), "twist_deg": 75.0, "p_outer": 2.6, "p_inner": 2.0, "outer_sign": -1.0, "flute_amp": 0.13, "flute_n": 10},
-            {"p0": (38.0, 0.0), "p1": (58.0, -6.0, 72.0), "p2": (34.0, -3.0, 138.0), "r_bot": (22.5, 23.5), "r_top": (14.5, 16.0), "twist_deg": -65.0, "p_outer": 2.6, "p_inner": 2.0, "outer_sign": 1.0, "flute_amp": 0.13, "flute_n": 10},
+            {"p0": (-42.0, 0.0, -8.0), "p1": (-68.0, 6.0, 56.0), "p2": (-24.0, 2.0, 132.0), "r_bot": (34.5, 35.5), "r_top": (25.5, 26.0), "twist_deg": 75.0, "p_outer": 2.5, "p_inner": 2.0, "outer_sign": -1.0, "flute_amp": 0.14, "flute_n": 12, "root_flare": 0.18},
+            {"p0": (38.0, 0.0, -8.0), "p1": (56.0, -6.0, 68.0), "p2": (22.0, -2.0, 138.0), "r_bot": (29.5, 30.5), "r_top": (23.0, 24.0), "twist_deg": -65.0, "p_outer": 2.5, "p_inner": 2.0, "outer_sign": 1.0, "flute_amp": 0.14, "flute_n": 12, "root_flare": 0.18},
         ],
-        "ballast_pockets": [(-38.0, 0.0, 19.5, 19.5, 9.5), (36.0, 0.0, 18.0, 18.0, 8.5), (-1.0, 0.0, 11.5, 11.5, 6.0)],
+        "under_loops": [
+            {"p0": (-44.0, 0.0, 26.0), "p1": (-18.0, 3.0, 4.0), "p2": (18.0, -3.0, 4.0), "p3": (40.0, 0.0, 26.0), "r_mid": (28.0, 29.0), "r_end": (25.0, 26.0), "flute_amp": 0.10, "flute_n": 12, "p_val": 2.2},
+        ],
+        "ballast_pockets": [(-40.0, 0.0, 21.0, 21.0, 11.0), (36.0, 0.0, 19.0, 19.0, 10.0), (-2.0, 0.0, 11.5, 11.5, 7.5)],
     },
 ]
 
