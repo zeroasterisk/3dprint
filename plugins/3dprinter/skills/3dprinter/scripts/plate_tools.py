@@ -5,6 +5,7 @@ import argparse
 import math
 import struct
 import sys
+from collections import deque
 from pathlib import Path
 
 
@@ -55,6 +56,52 @@ def count_non_manifold(tris) -> int:
     return sum(1 for (a, b), cnt in edges.items() if cnt != 1 or edges.get((b, a), 0) != 1)
 
 
+def find_floating_islands(tris, z_thresh: float = 0.5, quant: float = 0.01):
+    """Quantize vertices to `quant` mm and BFS connected components over triangle edges.
+
+    Returns (total_islands, floating_zmins) where floating_zmins lists the min-Z
+    of every disconnected island whose lowest vertex is > z_thresh mm above Z=0.
+    """
+    inv_q = 1.0 / quant
+    adj = {}
+    vert_z = {}
+    for t in tris:
+        v1 = (round(t[3] * inv_q), round(t[4] * inv_q), round(t[5] * inv_q))
+        v2 = (round(t[6] * inv_q), round(t[7] * inv_q), round(t[8] * inv_q))
+        v3 = (round(t[9] * inv_q), round(t[10] * inv_q), round(t[11] * inv_q))
+        for v, z in ((v1, t[5]), (v2, t[8]), (v3, t[11])):
+            if v not in adj:
+                adj[v] = set()
+                vert_z[v] = z
+            elif z < vert_z[v]:
+                vert_z[v] = z
+        adj[v1].add(v2); adj[v1].add(v3)
+        adj[v2].add(v1); adj[v2].add(v3)
+        adj[v3].add(v1); adj[v3].add(v2)
+
+    visited = set()
+    island_zmins = []
+    for start in adj:
+        if start in visited:
+            continue
+        q = deque([start])
+        visited.add(start)
+        min_z = vert_z[start]
+        while q:
+            cur = q.popleft()
+            cz = vert_z[cur]
+            if cz < min_z:
+                min_z = cz
+            for nb in adj[cur]:
+                if nb not in visited:
+                    visited.add(nb)
+                    q.append(nb)
+        island_zmins.append(min_z)
+
+    floating = sorted(z for z in island_zmins if z > z_thresh)
+    return len(island_zmins), floating
+
+
 def cmd_inspect(args):
     exit_code = 0
     for item in args.files:
@@ -74,6 +121,11 @@ def cmd_inspect(args):
             flags.append("TALL_NARROW->USE_BRIM(--preset tall)")
         if max(dx, dy) > 270.0:
             flags.append("NEAR_BED_LIMIT(>270mm)")
+        total_isl, floating = find_floating_islands(tris)
+        float_str = f" | float={len(floating)}"
+        if floating and not args.allow_floating:
+            flags.append(f"FLOATING_ISLANDS({len(floating)},minZ={floating[0]:.1f}mm)")
+            exit_code = 1
         nm_str = ""
         if args.watertight:
             nm = count_non_manifold(tris)
@@ -82,7 +134,7 @@ def cmd_inspect(args):
                 flags.append("NON_MANIFOLD")
                 exit_code = 1
         flag_str = " | " + ", ".join(flags) if flags else " | OK"
-        print(f"{p.name:36s} | tris={len(tris):6d} | {dx:5.1f}x{dy:5.1f}x{dz:5.1f}mm | Z0={z0:.2f}{nm_str}{flag_str}")
+        print(f"{p.name:36s} | tris={len(tris):6d} | {dx:5.1f}x{dy:5.1f}x{dz:5.1f}mm | Z0={z0:.2f}{float_str}{nm_str}{flag_str}")
     return exit_code
 
 
@@ -161,9 +213,10 @@ def main():
     p = argparse.ArgumentParser(description="STL inspect & safe Sidewinder X2 plate packer")
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    pi = sub.add_parser("inspect", help="Inspect STL dimensions, Z=0 flush, and brim warnings")
+    pi = sub.add_parser("inspect", help="Inspect STL dimensions, Z=0 flush, floating islands, and brim warnings")
     pi.add_argument("files", nargs="+", help="Binary STL file(s)")
     pi.add_argument("--watertight", action="store_true", help="Also verify non_manifold == 0 edges")
+    pi.add_argument("--allow-floating", action="store_true", help="Do not fail on floating islands (zmin > 0.5mm)")
 
     pp = sub.add_parser("pack", help="Pack STLs onto a centered 300x300 plate (supports N*file.stl syntax)")
     pp.add_argument("parts", nargs="+", help="STL paths, optionally prefixed with N* (e.g. 5*Piece_Settlement.stl)")

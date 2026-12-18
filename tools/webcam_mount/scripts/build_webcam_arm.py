@@ -280,11 +280,11 @@ def build_universal_perch():
         (-PERCH_W / 2, 10.5),
         (-13.8, 10.5),
     ]
-    perch = extrude_poly("Universal_Webcam_Perch", deck_pts, 0.0, 18.0)
+    perch = extrude_poly("Universal_Webcam_Perch", deck_pts, 0.0, 18.25)
 
     # Bottom stop cap under dovetail collar? No, let arm pass flush or stop on top lip:
-    # Add a 2.5 mm top ceiling cap at Z = 18.25..20.8 over the dovetail socket (+0.25 mm Z clearance!)
-    cap = make_box("DT_TopCap", -13.8, 13.8, 0.0, 11.5, 18.25, 20.8)
+    # Add a 2.55 mm top ceiling cap at Z = 18.20..20.8 fused into the 18.25 mm collar (+0.20 mm Z clearance!)
+    cap = make_box("DT_TopCap", -13.8, 13.8, 0.0, 11.5, 18.20, 20.8)
     apply_bool(perch, cap, "UNION")
 
     # Trim horizontal tripod shelf down to Z = 6.0 mm (Y = 11.5 .. 26.0)

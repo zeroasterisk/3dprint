@@ -20,6 +20,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+_SCRIPT_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPT_DIR)
+from plate_tools import find_floating_islands, read_stl
+
 CURA_APP = Path("/Applications/UltiMaker Cura.app")
 _ENV_ENGINE = os.environ.get("CURA_ENGINE")
 _ENV_RES = os.environ.get("CURA_RES")
@@ -198,6 +203,7 @@ def main():
     p.add_argument("--support-type", choices=["buildplate", "everywhere"], default="buildplate", help="Support placement when --supports is set (default: buildplate)")
     p.add_argument("--support-structure", choices=["tree", "normal"], default="tree", help="Support structure when --supports is set (default: tree)")
     p.add_argument("--support-angle", type=int, default=55, help="Support overhang angle in degrees (default: 55)")
+    p.add_argument("--allow-floating", action="store_true", help="Override pre-slice floating-island gate (zmin > 0.5mm)")
     args = p.parse_args()
 
     if not CURA_ENGINE.is_file():
@@ -208,6 +214,19 @@ def main():
     if not stl_path.is_file():
         print(f"STL not found: {stl_path}", file=sys.stderr)
         sys.exit(1)
+
+    if not args.allow_floating:
+        tris = read_stl(stl_path)
+        _total_isl, floating = find_floating_islands(tris)
+        if floating:
+            z_preview = ", ".join(f"{z:.2f}mm" for z in floating[:5])
+            print(
+                f"ERROR: Floating disconnected island(s) in {stl_path}: "
+                f"count={len(floating)} (minZ=[{z_preview}]). "
+                f"Fix the CAD/STL or pass --allow-floating to override.",
+                file=sys.stderr,
+            )
+            sys.exit(2)
 
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)

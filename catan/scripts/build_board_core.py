@@ -470,6 +470,31 @@ def build_hex_blank(name, has_dish=True):
     return obj
 
 
+def _make_conifer_tier_obj(name, cx, cy, z0, z_mid, z1, r0, r_mid, r1, segs=7, rot_z=0.0):
+    """Single seamless 3-ring manifold double-cone (45-deg underside flare + upper cone) rotated around (cx, cy)."""
+    bm = bmesh.new()
+    rings = []
+    for rz, rr in ((z0, r0), (z_mid, r_mid), (z1, r1)):
+        ring = []
+        for k in range(segs):
+            a = rot_z + 2.0 * math.pi * k / segs
+            ring.append(bm.verts.new((cx + rr * math.cos(a), cy + rr * math.sin(a), rz)))
+        rings.append(ring)
+    for r_idx in range(2):
+        ra, rb = rings[r_idx], rings[r_idx + 1]
+        for k in range(segs):
+            kn = (k + 1) % segs
+            bm.faces.new((ra[k], ra[kn], rb[kn], rb[k]))
+    bm.faces.new(list(reversed(rings[0])))
+    bm.faces.new(rings[2])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    return link_obj(name, mesh)
+
+
 def build_hex_forest():
     obj = build_hex_blank("Hex_Forest", has_dish=True)
     parts = []
@@ -490,37 +515,33 @@ def build_hex_forest():
         # Tier 1 & Tier 2 use 45-deg inverted-cone underside flares from the lower cone!
         t0_z0 = Z_DECK - 0.4
         t0_z1 = Z_DECK + h * 0.56
-        t0 = make_cylinder_obj(f"Tier_{idx}_0", tx, ty, t0_z0, t0_z1, br, br * 0.22, segs=7)
-        t0.rotation_euler = (0.0, 0.0, math.radians(idx * 17))
-        bpy.context.view_layer.objects.active = t0
-        bpy.ops.object.transform_apply(rotation=True)
+        t0 = make_cylinder_obj(
+            f"Tier_{idx}_0", tx, ty, t0_z0, t0_z1, br, br * 0.22,
+            segs=7, rot_z=math.radians(idx * 17),
+        )
         parts.append(t0)
 
-        # Tier 1 with 45-deg underside flare
+        # Tier 1 with seamless 45-deg underside flare (rotated around local trunk (tx, ty))
         t1_r = br * 0.78
         t1_z_mid = Z_DECK + h * 0.44
         t1_z0 = max(Z_DECK, t1_z_mid - (t1_r - br * 0.34))  # 45-deg flare from inner core!
         t1_z1 = Z_DECK + h * 0.80
-        t1_fl = make_cylinder_obj(f"TierFl_{idx}_1", tx, ty, t1_z0, t1_z_mid, br * 0.34, t1_r, segs=7)
-        t1_up = make_cylinder_obj(f"TierUp_{idx}_1", tx, ty, t1_z_mid - 0.05, t1_z1, t1_r, br * 0.16, segs=7)
-        for ob in (t1_fl, t1_up):
-            ob.rotation_euler = (0.0, 0.0, math.radians(idx * 17 + 26))
-            bpy.context.view_layer.objects.active = ob
-            bpy.ops.object.transform_apply(rotation=True)
-            parts.append(ob)
+        t1_rot = math.radians(idx * 17 + 26)
+        parts.append(_make_conifer_tier_obj(
+            f"Tier_{idx}_1", tx, ty, t1_z0, t1_z_mid, t1_z1, br * 0.34, t1_r, br * 0.16,
+            segs=7, rot_z=t1_rot,
+        ))
 
-        # Tier 2 with 45-deg underside flare
+        # Tier 2 with seamless 45-deg underside flare (rotated around local trunk (tx, ty))
         t2_r = br * 0.54
         t2_z_mid = Z_DECK + h * 0.70
         t2_z0 = max(Z_DECK, t2_z_mid - (t2_r - br * 0.24))
         t2_z1 = Z_DECK + h * 1.05
-        t2_fl = make_cylinder_obj(f"TierFl_{idx}_2", tx, ty, t2_z0, t2_z_mid, br * 0.24, t2_r, segs=7)
-        t2_up = make_cylinder_obj(f"TierUp_{idx}_2", tx, ty, t2_z_mid - 0.05, t2_z1, t2_r, 0.35, segs=7)
-        for ob in (t2_fl, t2_up):
-            ob.rotation_euler = (0.0, 0.0, math.radians(idx * 17 + 52))
-            bpy.context.view_layer.objects.active = ob
-            bpy.ops.object.transform_apply(rotation=True)
-            parts.append(ob)
+        t2_rot = math.radians(idx * 17 + 52)
+        parts.append(_make_conifer_tier_obj(
+            f"Tier_{idx}_2", tx, ty, t2_z0, t2_z_mid, t2_z1, br * 0.24, t2_r, 0.35,
+            segs=7, rot_z=t2_rot,
+        ))
 
     # Faceted mossy boulders & woodcutter stump
     parts.append(make_cylinder_obj("Stump", 17.5, -10.5, Z_DECK - 0.4, Z_DECK + 2.6, 2.5, 2.1, segs=8))

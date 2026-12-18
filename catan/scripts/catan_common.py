@@ -197,11 +197,12 @@ def make_prism_mesh(name, pts_2d, z0, z1, bevel_bottom=0.0, bevel_top=0.0):
     return mesh
 
 
-def make_cylinder_obj(name, cx, cy, z0, z1, r_bot, r_top=None, segs=32):
+def make_cylinder_obj(name, cx, cy, z0, z1, r_bot, r_top=None, segs=32, rot_z=0.0):
     if r_top is None:
         r_top = r_bot
     bm = bmesh.new()
     h = z1 - z0
+    mat = Matrix.Translation(Vector((cx, cy, z0 + 0.5 * h))) @ Matrix.Rotation(rot_z, 4, "Z")
     bmesh.ops.create_cone(
         bm,
         cap_ends=True,
@@ -210,7 +211,7 @@ def make_cylinder_obj(name, cx, cy, z0, z1, r_bot, r_top=None, segs=32):
         radius1=r_bot,
         radius2=r_top,
         depth=h,
-        matrix=Matrix.Translation(Vector((cx, cy, z0 + 0.5 * h))),
+        matrix=mat,
     )
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     mesh = bpy.data.meshes.new(name)
