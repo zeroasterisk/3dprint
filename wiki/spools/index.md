@@ -2,7 +2,8 @@
 
 Track every PLA spool's printed temperature range, Silk/Matte settings, and current status before Alan's trip.
 
-* [Tan / Sand PLA](/spools/tan-sand-pla.md) - **Currently loaded** (`210 °C`, bed `65 → 60 °C`, `hsv_code: tan_sand`)
+* [Mint Green / Super Light Green PLA](/spools/mint-green-pla.md) - **Currently loaded** (`190–240 °C`, print `210 °C` — appears white/pale mint on webcam!)
+* [Tan / Sand PLA](/spools/tan-sand-pla.md) - calibrated (`210 °C`, bed `65 → 60 °C`, `hsv_code: tan_sand`)
 * [Bright Red PLA](/spools/bright-red-pla.md) - calibrated (`210 °C`, bed `65 → 60 °C`, all Red batches done)
 * [Matte Blue PLA](/spools/matte-blue-pla.md) - calibrated (`190–230 °C`, print `210 °C`)
 * [Silver / Grey PLA](/spools/silver-grey-pla.md) - calibrated (`200–220 °C`, print `210 °C`)
