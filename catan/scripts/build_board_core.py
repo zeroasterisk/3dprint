@@ -849,22 +849,23 @@ PIPS_MAP = {2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 8: 5, 9: 4, 10: 3, 11: 2, 12: 1}
 
 def build_number_token(num):
     name = f"Token_Num_{num}"
-    obj = make_cylinder_obj(name, 0.0, 0.0, 0.0, 2.2, 12.6, 13.0, segs=48)
+    # 3.40 mm base + 0.60 mm raised relief (4.00 mm total) — matches Harbor_*.stl exact swap height!
+    obj = make_cylinder_obj(name, 0.0, 0.0, 0.0, 3.4, 12.6, 13.0, segs=48)
 
-    rim = make_cylinder_obj("RimOut", 0.0, 0.0, 2.0, 2.8, 12.8, 12.6, segs=48)
-    rim_in = make_cylinder_obj("RimIn", 0.0, 0.0, 1.8, 3.2, 11.0, 11.0, segs=48)
+    rim = make_cylinder_obj("RimOut", 0.0, 0.0, 3.2, 4.0, 12.8, 12.6, segs=48)
+    rim_in = make_cylinder_obj("RimIn", 0.0, 0.0, 3.0, 4.4, 11.0, 11.0, segs=48)
     apply_bool(rim, rim_in, "DIFFERENCE")
     delete_obj(rim_in)
 
     txt_size = 11.5 if num < 10 else 10.2
-    txt = make_text_extrusion_obj(f"NumTxt_{num}", str(num), txt_size, 2.0, 2.8, cx=0.0, cy=1.6)
+    txt = make_text_extrusion_obj(f"NumTxt_{num}", str(num), txt_size, 3.2, 4.0, cx=0.0, cy=1.6)
 
     n_pips = PIPS_MAP[num]
     pip_objs = []
     pip_spacing = 3.0
     x0 = -0.5 * (n_pips - 1) * pip_spacing
     for i in range(n_pips):
-        pip_objs.append(make_cylinder_obj(f"Pip_{i}", x0 + i * pip_spacing, -6.2, 2.0, 2.8, 1.05, 0.95, segs=16))
+        pip_objs.append(make_cylinder_obj(f"Pip_{i}", x0 + i * pip_spacing, -6.2, 3.2, 4.0, 1.05, 0.95, segs=16))
 
     join_objects(obj, [rim, txt] + pip_objs)
     return obj

@@ -1,5 +1,23 @@
 [
   {
+    "file": "Tray_Numbers_And_Harbors_27x.stl",
+    "tris": 33984,
+    "size_kb": 1659.5,
+    "dims": [
+      218.0,
+      113.4,
+      4.0
+    ],
+    "title": "Tray: All 27x Numbers (18x) & Harbors (9x) [White \u2192 Black]",
+    "category": "Print Trays",
+    "qty": 27,
+    "color": "#e8e0cc",
+    "filament": "White PLA \u2192 Black PLA @ L21 (~40.5g \u00b7 4h 58m)",
+    "layer_height": "0.16mm",
+    "m600": "3.40mm (L21 @pause)",
+    "desc": "All 18 Number Tokens (with 1-5 probability pips) + all 9 Harbor Emblems unified to 3.40mm base / 4.00mm total for one single White->Black filament swap."
+  },
+  {
     "file": "Tray_Forest_4x.stl",
     "tris": 13896,
     "size_kb": 678.6,
@@ -892,7 +910,7 @@
     "dims": [
       26.0,
       26.0,
-      2.8
+      4.0
     ],
     "title": "Number Token 10",
     "category": "Board Tokens",
@@ -900,7 +918,7 @@
     "color": "#e8e0cc",
     "filament": "Cream + Black",
     "layer_height": "0.16mm",
-    "m600": "2.20mm (L15)",
+    "m600": "3.40mm (L21)",
     "desc": "\u00d826 mm coplanar-rim number token (10) with probability pips \u2014 Robber/Merchant stand 100% flat."
   },
   {
@@ -910,7 +928,7 @@
     "dims": [
       26.0,
       26.0,
-      2.8
+      4.0
     ],
     "title": "Number Token 11",
     "category": "Board Tokens",
@@ -918,7 +936,7 @@
     "color": "#e8e0cc",
     "filament": "Cream + Black",
     "layer_height": "0.16mm",
-    "m600": "2.20mm (L15)",
+    "m600": "3.40mm (L21)",
     "desc": "\u00d826 mm coplanar-rim number token (11) with probability pips \u2014 Robber/Merchant stand 100% flat."
   },
   {
@@ -928,7 +946,7 @@
     "dims": [
       26.0,
       26.0,
-      2.8
+      4.0
     ],
     "title": "Number Token 12",
     "category": "Board Tokens",
@@ -936,7 +954,7 @@
     "color": "#e8e0cc",
     "filament": "Cream + Black",
     "layer_height": "0.16mm",
-    "m600": "2.20mm (L15)",
+    "m600": "3.40mm (L21)",
     "desc": "\u00d826 mm coplanar-rim number token (12) with probability pips \u2014 Robber/Merchant stand 100% flat."
   },
   {
@@ -946,7 +964,7 @@
     "dims": [
       26.0,
       26.0,
-      2.8
+      4.0
     ],
     "title": "Number Token 2",
     "category": "Board Tokens",
@@ -954,7 +972,7 @@
     "color": "#e8e0cc",
     "filament": "Cream + Black",
     "layer_height": "0.16mm",
-    "m600": "2.20mm (L15)",
+    "m600": "3.40mm (L21)",
     "desc": "\u00d826 mm coplanar-rim number token (2) with probability pips \u2014 Robber/Merchant stand 100% flat."
   },
   {
@@ -964,7 +982,7 @@
     "dims": [
       26.0,
       26.0,
-      2.8
+      4.0
     ],
     "title": "Number Token 3",
     "category": "Board Tokens",
@@ -972,7 +990,7 @@
     "color": "#e8e0cc",
     "filament": "Cream + Black",
     "layer_height": "0.16mm",
-    "m600": "2.20mm (L15)",
+    "m600": "3.40mm (L21)",
     "desc": "\u00d826 mm coplanar-rim number token (3) with probability pips \u2014 Robber/Merchant stand 100% flat."
   },
   {
@@ -982,7 +1000,7 @@
     "dims": [
       26.0,
       26.0,
-      2.8
+      4.0
     ],
     "title": "Number Token 4",
     "category": "Board Tokens",
@@ -990,7 +1008,7 @@
     "color": "#e8e0cc",
     "filament": "Cream + Black",
     "layer_height": "0.16mm",
-    "m600": "2.20mm (L15)",
+    "m600": "3.40mm (L21)",
     "desc": "\u00d826 mm coplanar-rim number token (4) with probability pips \u2014 Robber/Merchant stand 100% flat."
   },
   {
@@ -1000,7 +1018,7 @@
     "dims": [
       26.0,
       26.0,
-      2.8
+      4.0
     ],
     "title": "Number Token 5",
     "category": "Board Tokens",
@@ -1008,7 +1026,7 @@
     "color": "#e8e0cc",
     "filament": "Cream + Black",
     "layer_height": "0.16mm",
-    "m600": "2.20mm (L15)",
+    "m600": "3.40mm (L21)",
     "desc": "\u00d826 mm coplanar-rim number token (5) with probability pips \u2014 Robber/Merchant stand 100% flat."
   },
   {
@@ -1018,7 +1036,7 @@
     "dims": [
       26.0,
       26.0,
-      2.8
+      4.0
     ],
     "title": "Number Token 6",
     "category": "Board Tokens",
@@ -1026,7 +1044,7 @@
     "color": "#c82620",
     "filament": "Cream + Red",
     "layer_height": "0.16mm",
-    "m600": "2.20mm (L15)",
+    "m600": "3.40mm (L21)",
     "desc": "\u00d826 mm coplanar-rim number token (6) with probability pips \u2014 Robber/Merchant stand 100% flat."
   },
   {
@@ -1036,7 +1054,7 @@
     "dims": [
       26.0,
       26.0,
-      2.8
+      4.0
     ],
     "title": "Number Token 8",
     "category": "Board Tokens",
@@ -1044,7 +1062,7 @@
     "color": "#c82620",
     "filament": "Cream + Red",
     "layer_height": "0.16mm",
-    "m600": "2.20mm (L15)",
+    "m600": "3.40mm (L21)",
     "desc": "\u00d826 mm coplanar-rim number token (8) with probability pips \u2014 Robber/Merchant stand 100% flat."
   },
   {
@@ -1054,7 +1072,7 @@
     "dims": [
       26.0,
       26.0,
-      2.8
+      4.0
     ],
     "title": "Number Token 9",
     "category": "Board Tokens",
@@ -1062,7 +1080,7 @@
     "color": "#e8e0cc",
     "filament": "Cream + Black",
     "layer_height": "0.16mm",
-    "m600": "2.20mm (L15)",
+    "m600": "3.40mm (L21)",
     "desc": "\u00d826 mm coplanar-rim number token (9) with probability pips \u2014 Robber/Merchant stand 100% flat."
   }
 ]
