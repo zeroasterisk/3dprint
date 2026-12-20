@@ -140,7 +140,7 @@ def audit_one(spec):
         fails.append("pass-through arch void blocked at Z=75")
 
     # Underside ballast & ballasted tipping stability (both dry AND loaded with 145 g glass+water in-use payload!)
-    bal_vol, bal_cog, _ = measure_underside_ballast(bm, bvh, (-115.0, 115.0), (-95.0, 95.0), max_z_probe=38.0, step=2.5)
+    bal_vol, bal_cog, _ = measure_underside_ballast(bm, bvh, (-115.0, 115.0), (-95.0, 95.0), max_z_probe=62.0, step=2.5)
     min_bal_wall = float("inf")
     for (bx, by, brx, bry, bz_wall) in spec["ballast_pockets"]:
         bw, _ = measure_radial_wall_thickness(bvh, bx, by, min(brx, bry), 2.0, max(3.0, bz_wall - 1.0), n_z=3, n_ang=36)
