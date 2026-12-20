@@ -86,7 +86,15 @@
 - [x] **Done (`2h 37m`, `~20.3 g`, `--preset tall --silk --temp 225 --brim 4`):** Wandering Towers **1 Equal Player Set**: `5×` Silk-safe Wizards v3 (`Spellbook`, `Alchemist`, `StaffMage`, `Apprentice`, `LanternKeeper`) + `6×` Option 1 Clamshell Potion Full Halves (`Potion_Opt1_Full_Half.stl`).
 - [ ] **Optional on Same Spool:** `1× CK_Merchant.stl` (after quick manifold fix) or `food/` Birthday Cake.
 
-### 3. Black / Charcoal PLA
+### 3. Black / Charcoal PLA *(Next Up After Noodles Finish!)*
+- [ ] **NEXT UP — Ikebana `A5 — Wind-Slumped Tri-Root (All-Smooth)` (`28h 19m`, `~410 g`, Matte Black PLA, confirm spool temp first!):**
+  - STL: `ikebana/stl/concept_a/Ikebana_A5_Rooted_Fork.stl` (`198.5 × 192.6 × 277.3 mm`, `150.0 cm³` deep `Ø33 × 42 mm` quarter-turn bayonet weight chambers, `Ø42.0 × 95.0 mm` glass liner socket, `0.0 mm²` overhangs `> 48°`).
+  - Locked stoneware fuzzy-skin slice command:
+    ```bash
+    plugins/3dprinter/skills/3dprinter/scripts/slice_x2.py ikebana/stl/concept_a/Ikebana_A5_Rooted_Fork.stl -o /tmp/ASX2_MatteBlack_Ikebana_A5.gcode --temp <SPOOL_TEMP> --preset flat --layer-height 0.20 --walls 5 --infill 15 --infill-pattern lightning --speed 55 --outer-wall-speed 25 --brim 0 --fuzzy-skin
+    ```
+- [ ] **Ikebana `3×` Quarter-Turn Bayonet Twist-Lock Weight Plugs (`~1h 10m`, `~12.3 g`, Matte Black PLA):**
+  - STL: `ikebana/stl/concept_a/Ikebana_A5_Ballast_Plug.stl` (pack `3×` with `plate_tools.py pack`, slice with `--preset interlock --brim 0`, NO fuzzy skin).
 - [ ] **Daytime (`~2 h`, `--preset interlock --layer-height 0.20`):** Catan `1–2× CK_Spear_Armory_Stand.stl` (12-slot upright spear rack).
 - [ ] **M600 Swap (`~45 min`, `0.16 mm`):** `6× CK_Defender_VP.stl` (Black → Silk Gold at `Z = 2.90 mm` / Layer 20).
 - [ ] **M600 Swap (`2× 3.5 h`, `0.20 mm`):** `4× CK_Improvement_Board.stl` (2 per plate; Black → White at `Z = 8.00 mm` / Layer 41).
