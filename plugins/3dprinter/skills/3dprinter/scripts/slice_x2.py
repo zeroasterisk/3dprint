@@ -192,6 +192,8 @@ def main():
     p.add_argument("--layer-height", type=float, help="Override layer height (mm)")
     p.add_argument("--walls", type=int, help="Override wall_line_count")
     p.add_argument("--infill", type=int, help="Override infill_sparse_density (%%)")
+    p.add_argument("--infill-pattern", choices=["gyroid", "cubic", "lightning"], default="gyroid", help="Infill pattern (default: gyroid; lightning saves ~55%% time & filament on large hollow sculptures)")
+    p.add_argument("--outer-wall-speed", type=int, help="Override outer wall speed_wall_0 in mm/s (keep 25 for crisp fuzzy skin)")
     p.add_argument("--xy-offset", type=float, help="Override body xy_offset (mm)")
     p.add_argument("--brim", type=float, help="Enable brim with width in mm (forces xy_offset_layer_0=0)")
     p.add_argument("--fan", type=int, help="Override part-cooling fan speed %% (default: 90; use 35 for Silk PLA)")
@@ -204,8 +206,8 @@ def main():
     p.add_argument("--support-structure", choices=["tree", "normal"], default="tree", help="Support structure when --supports is set (default: tree)")
     p.add_argument("--support-angle", type=int, default=55, help="Support overhang angle in degrees (default: 55)")
     p.add_argument("--fuzzy-skin", action="store_true", help="Enable ceramic stoneware exterior fuzzy skin (outside only; keeps inner sockets smooth)")
-    p.add_argument("--fuzzy-thickness", type=float, default=0.14, help="Fuzzy skin thickness in mm (default: 0.14 for fine unglazed stoneware)")
-    p.add_argument("--fuzzy-point-dist", type=float, default=0.30, help="Fuzzy skin point distance in mm (default: 0.30)")
+    p.add_argument("--fuzzy-thickness", type=float, default=0.12, help="Fuzzy skin thickness in mm (default: 0.12 for minimal unglazed stoneware)")
+    p.add_argument("--fuzzy-point-dist", type=float, default=0.45, help="Fuzzy skin point distance in mm (default: 0.45 for OctoPi-safe fine micro-grain)")
     p.add_argument("--allow-floating", action="store_true", help="Override pre-slice floating-island gate (zmin > 0.5mm)")
     args = p.parse_args()
 
@@ -265,9 +267,11 @@ def main():
         cfg["material_flow"] = args.flow
     if args.speed is not None:
         cfg["speed_print"] = args.speed
-        cfg["speed_wall_0"] = min(20, args.speed)
+        cfg["speed_wall_0"] = min(25, args.speed)
         cfg["speed_wall_x"] = args.speed
-        cfg["speed_infill"] = args.speed
+        cfg["speed_infill"] = max(args.speed, 60)
+    if args.outer_wall_speed is not None:
+        cfg["speed_wall_0"] = args.outer_wall_speed
     if args.brim is not None:
         if args.brim > 0:
             cfg["adhesion_type"] = "brim"
@@ -299,7 +303,7 @@ def main():
         "-s", f"top_layers={cfg['top_layers']}",
         "-s", f"bottom_layers={cfg['bottom_layers']}",
         "-s", f"infill_sparse_density={cfg['infill_sparse_density']}",
-        "-s", "infill_pattern=gyroid",
+        "-s", f"infill_pattern={args.infill_pattern}",
         "-s", f"infill_sparse_thickness={cfg['layer_height']}",
         "-s", "material_diameter=1.75",
         "-s", f"default_material_print_temperature={args.temp}",

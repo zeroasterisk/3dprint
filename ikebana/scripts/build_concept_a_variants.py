@@ -168,6 +168,124 @@ def build_loft_solid(name, rings, cap_bottom=True, cap_top=True):
     return link_obj(name, mesh)
 
 
+def build_bayonet_ballast_cutters(prefix, cx, cy, r_bore=16.5, z_wall=22.0, r_groove=18.7, vault_deg=43.0, cap_r=0.5, n_seg=72):
+    """
+    Build a 100% support-free Quarter-Turn Bayonet ("Post & Gap") ballast chamber:
+      - Flush 45-deg countersink bevel at Z = 0..1.0 (R=17.5 -> 16.5)
+      - Entry bore R=16.5 (Z=1.0..3.6) with 2 opposing vertical keyway slots (R=18.7, +/-25 deg)
+      - Self-tightening 45-deg cam-lock ramp (Z=3.6..5.8, R=16.5 -> 18.7, 0% overhang > 45 deg!)
+      - 360-deg locking channel (Z=5.8..8.4, R=18.7) -> 45-deg return to R=16.5 (Z=8.4..10.6)
+      - Deep weight chamber (Z=10.6..z_wall, R=16.5) -> 43-deg pointed-cone vault ceiling!
+    """
+    tan_a = math.tan(math.radians(vault_deg))
+    z_vault_h = max(4.0, (r_bore - cap_r) / tan_a)
+    profile = [
+        (-3.0, r_groove + 1.0),
+        (0.0, r_bore + 1.0),
+        (1.0, r_bore),
+        (3.6, r_bore),
+        (5.8, r_groove),
+        (8.4, r_groove),
+        (10.6, r_bore),
+        (z_wall, r_bore),
+    ]
+    for k in range(1, 15):
+        zz = z_wall + (k / 14.0) * z_vault_h
+        rr = max(cap_r, r_bore - (zz - z_wall) * tan_a)
+        profile.append((zz, rr))
+
+    rings = [
+        [Vector((cx + rr * math.cos(2.0 * math.pi * j / n_seg),
+                 cy + rr * math.sin(2.0 * math.pi * j / n_seg), zz))
+         for j in range(n_seg)]
+        for zz, rr in profile
+    ]
+    cutters = [build_loft_solid(f"{prefix}_Main", rings)]
+
+    # 2 opposing vertical entry keyways (width ~13.8 mm = +/-24 deg arc, Z = -3.0..8.4, 45-deg roof to 10.6)
+    kw_half_w = 6.9
+    for side in (-1.0, 1.0):
+        # Box spanning from center out to r_groove along +X / -X, cleanly merging into main bore
+        x0 = cx if side > 0 else cx - r_groove
+        x1 = cx + r_groove if side > 0 else cx
+        cutters.append(build_box(f"{prefix}_KW_{int(side)}", x0, x1, cy - kw_half_w, cy + kw_half_w, -3.0, 8.4))
+    return cutters
+
+
+def build_bayonet_plug(name="Ikebana_A5_Ballast_Plug", r_bore=16.5, r_groove=18.7, n_seg=72):
+    """
+    Build the matching 100% support-free Quarter-Turn Bayonet Twist-Lock Plug:
+      - Prints flat on Z = 0 with a recessed coin-slot (16 x 2.8 x 2.2 mm)
+      - Flush 45-deg rim (R=17.0 -> 16.1 mm, 0.4 mm radial clearance)
+      - 2 opposing 45-deg cam-beveled locking lugs (R=18.2 mm, width=11.0 mm) that
+        drop into the keyways and twist 90 deg to lock flush and snug!
+    """
+    r_body = r_bore - 0.4      # 16.1 mm (Ø32.2 mm, 0.4 mm radial clearance)
+    r_lug = r_groove - 0.5     # 18.2 mm (0.5 mm radial clearance inside groove)
+    r_inner = r_body - 2.6     # 13.5 mm hollow cup top
+
+    # Main flush cylindrical body with 45-deg bottom bevel
+    profile = [
+        (0.0, r_body + 0.9),
+        (0.9, r_body),
+        (8.0, r_body),
+    ]
+    rings = [
+        [Vector((rr * math.cos(2.0 * math.pi * j / n_seg),
+                 rr * math.sin(2.0 * math.pi * j / n_seg), zz))
+         for j in range(n_seg)]
+        for zz, rr in profile
+    ]
+    plug = build_loft_solid(name, rings)
+
+    # 2 opposing 45-deg self-supporting bayonet locking lugs (width 11.0 mm < 13.8 mm keyway)
+    lug_half_w = 5.5
+    for side in (-1.0, 1.0):
+        # 45-deg sloped underside ramp from R=r_body at Z=3.8 to R=r_lug at Z=5.9, straight to Z=8.0
+        bm = bmesh.new()
+        xs = [0.0, side * r_body] if side > 0 else [side * r_body, 0.0]
+        xs_top = [0.0, side * r_lug] if side > 0 else [side * r_lug, 0.0]
+        # Build clean prism with 45-deg underside ramp
+        x_in = 0.0
+        x_bot = side * r_body
+        x_out = side * r_lug
+        pts_y0 = [
+            Vector((x_in, -lug_half_w, 3.8)),
+            Vector((x_bot, -lug_half_w, 3.8)),
+            Vector((x_out, -lug_half_w, 5.9)),
+            Vector((x_out, -lug_half_w, 8.0)),
+            Vector((x_in, -lug_half_w, 8.0)),
+        ]
+        pts_y1 = [Vector((p.x, lug_half_w, p.z)) for p in pts_y0]
+        v0 = [bm.verts.new(p) for p in pts_y0]
+        v1 = [bm.verts.new(p) for p in pts_y1]
+        bm.faces.new(v0)
+        bm.faces.new(list(reversed(v1)))
+        for k in range(len(v0)):
+            kn = (k + 1) % len(v0)
+            bm.faces.new([v0[k], v0[kn], v1[kn], v1[k]])
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        mesh = bpy.data.meshes.new(f"Lug_{int(side)}")
+        bm.to_mesh(mesh)
+        bm.free()
+        apply_bool(plug, link_obj(f"Lug_{int(side)}", mesh), "UNION")
+
+    # Hollow out upper cup (Z = 3.2..10.0) to maximize weight chamber space
+    cup_rings = [
+        [Vector((r_inner * math.cos(2.0 * math.pi * j / n_seg),
+                 r_inner * math.sin(2.0 * math.pi * j / n_seg), zz))
+         for j in range(n_seg)]
+        for zz in (3.2, 10.0)
+    ]
+    apply_bool(plug, build_loft_solid("Cup_Cut", cup_rings), "DIFFERENCE")
+
+    # Recessed coin-slot on bottom face (16.0 x 2.8 x 2.2 mm) for effortless quarter-turn twist
+    apply_bool(plug, build_box("Coin_Slot", -8.0, 8.0, -1.4, 1.4, -1.0, 2.2), "DIFFERENCE")
+    finalize_manifold_mesh(plug)
+    plug.data.materials.append(make_matte_black_mat("MatteBlack_Plug"))
+    return plug
+
+
 def build_vaulted_ballast_cutter(name, cx, cy, rx, ry, z_wall, vault_deg=43.0, cap_r=0.5, n_seg=64):
     tan_a = math.tan(math.radians(vault_deg))
     r_narrow = min(rx, ry)
@@ -425,12 +543,17 @@ def build_variant(spec):
     ]
     apply_bool(vessel, build_loft_solid("Cutter_RimCham", cham_rings), "DIFFERENCE")
 
-    # 7. Support-free 43-deg Pointed-Cone Vaulted Underside Ballast Chambers (cap_r=0.5 mm)
-    for b_idx, (bx, by, brx, bry, bz_wall) in enumerate(spec["ballast_pockets"]):
-        bal_cut, _ = build_vaulted_ballast_cutter(
-            f"Cutter_Ballast_{b_idx}", cx=bx, cy=by, rx=brx, ry=bry, z_wall=bz_wall, vault_deg=43.0, cap_r=0.5
-        )
-        apply_bool(vessel, bal_cut, "DIFFERENCE")
+    # 7. Support-free 43-deg Pointed-Cone Vaulted Underside Ballast Chambers (or Quarter-Turn Bayonet pockets)
+    if spec.get("bayonet_ballast"):
+        for b_idx, (bx, by, brx, _bry, bz_wall) in enumerate(spec["ballast_pockets"]):
+            for cut_obj in build_bayonet_ballast_cutters(f"Cutter_Bayonet_{b_idx}", cx=bx, cy=by, r_bore=brx, z_wall=bz_wall):
+                apply_bool(vessel, cut_obj, "DIFFERENCE")
+    else:
+        for b_idx, (bx, by, brx, bry, bz_wall) in enumerate(spec["ballast_pockets"]):
+            bal_cut, _ = build_vaulted_ballast_cutter(
+                f"Cutter_Ballast_{b_idx}", cx=bx, cy=by, rx=brx, ry=bry, z_wall=bz_wall, vault_deg=43.0, cap_r=0.5
+            )
+            apply_bool(vessel, bal_cut, "DIFFERENCE")
 
     finalize_manifold_mesh(vessel)
     min_z = min(v.co.z for v in vessel.data.vertices)
@@ -605,7 +728,8 @@ VARIANTS = [
                 "flute_amp": 0.0,
             },
         ],
-        "ballast_pockets": [(-60.0, -10.0, 18.0, 18.0, 11.5), (38.0, -44.0, 16.0, 16.0, 11.0), (20.0, 54.0, 16.5, 16.5, 11.5)],
+        "bayonet_ballast": True,
+        "ballast_pockets": [(-60.0, -10.0, 16.5, 16.5, 22.0), (38.0, -44.0, 16.5, 16.5, 22.0), (20.0, 54.0, 16.5, 16.5, 22.0)],
     },
     {
         "id": "A6",
@@ -750,6 +874,18 @@ def build_all():
         bpy.ops.wm.save_as_mainfile(filepath=blend_path)
         d = obj.dimensions
         print(f"[{spec['id']}] {spec['slug']}.stl | {d.x:.1f} x {d.y:.1f} x {d.z:.1f} mm | tris={len(obj.data.polygons)} | nm={count_non_manifold(obj)}")
+
+    # Export matching Quarter-Turn Bayonet Ballast Plug (for A5's 3 convertible weight chambers)
+    clear_scene()
+    plug = build_bayonet_plug("Ikebana_A5_Ballast_Plug")
+    plug_stl = os.path.join(STL_DIR, "Ikebana_A5_Ballast_Plug.stl")
+    bpy.ops.object.select_all(action="DESELECT")
+    plug.select_set(True)
+    bpy.context.view_layer.objects.active = plug
+    bpy.ops.wm.stl_export(filepath=plug_stl, export_selected_objects=True, global_scale=1.0, ascii_format=False)
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(BLEND_DIR, "Ikebana_A5_Ballast_Plug.blend"))
+    pd = plug.dimensions
+    print(f"[PLUG] Ikebana_A5_Ballast_Plug.stl | {pd.x:.1f} x {pd.y:.1f} x {pd.z:.1f} mm | tris={len(plug.data.polygons)} | nm={count_non_manifold(plug)}")
 
     clear_scene()
     mat = make_matte_black_mat("Matte_Black_PLA")

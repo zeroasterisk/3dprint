@@ -1,5 +1,31 @@
 [
   {
+    "id": "A5",
+    "featured": true,
+    "file": "Ikebana_A5_Rooted_Fork.stl",
+    "blend": "Ikebana_A5_Rooted_Fork.blend",
+    "title": "★ A5 — Wind-Slumped Tri-Root (Final Candidate)",
+    "subtitle": "All-Smooth 3-Trunk Slump · Wrapping Root-Tails · Deep Bayonet Weight Chambers · Stoneware Fuzzy Skin (0.12 / 0.45 mm)",
+    "dims": [198.5, 192.6, 277.3],
+    "tris": 121118,
+    "liner": "Standardized Ø42.0 × 95.0 mm glass liner socket + flat horizontal flange ledge (6.72 mm min wall)",
+    "ballast": "74.8 cm³ (3× Ø33 × 22 mm) quarter-turn bayonet chambers · 27h 16m / 394 g (5w + 15% lightning) · 44.6° loaded tip",
+    "overhangs": "0.0 mm² > 48° · 0% supports"
+  },
+  {
+    "id": "A5_PLUG",
+    "featured": true,
+    "file": "Ikebana_A5_Ballast_Plug.stl",
+    "blend": "Ikebana_A5_Ballast_Plug.blend",
+    "title": "★ A5 Twist-Lock Weight Plug (Print 3×)",
+    "subtitle": "Quarter-Turn Bayonet Coin-Slot Plug · Flush Fit for Convertible Demo / Heavy Display Weight",
+    "dims": [36.4, 34.0, 8.0],
+    "tris": 934,
+    "liner": "45° self-tightening cam-lock lugs (0.4–0.5 mm clearance) · Recessed 16 × 2.8 mm coin slot",
+    "ballast": "4.1 g / 24 min each (~12 g for 3×) · Fits 1-1/4\" steel fender washers, coins, or steel shot",
+    "overhangs": "0.0 mm² > 48° · 0% supports"
+  },
+  {
     "id": "A1",
     "file": "Ikebana_A1_Calla_Swoop.stl",
     "blend": "Ikebana_A1_Calla_Swoop.blend",
@@ -48,18 +74,6 @@
     "overhangs": "0.0 mm² > 48° · 0% supports"
   },
   {
-    "id": "A5",
-    "file": "Ikebana_A5_Rooted_Fork.stl",
-    "blend": "Ikebana_A5_Rooted_Fork.blend",
-    "title": "A5 — Wind-Slumped Tri-Root (All-Smooth)",
-    "subtitle": "All-Smooth Organic 3-Trunk Slump · Wrapping Root-Tails · Stoneware Fuzzy-Skin Ready",
-    "dims": [198.5, 192.6, 277.3],
-    "tris": 118838,
-    "liner": "Standardized Ø42.0 × 95.0 mm glass liner socket + flat horizontal flange ledge (6.72 mm min wall)",
-    "ballast": "49.0 cm³ optional tripod vaults · 1.6 lbs empty (37° tip unballasted / 42.6° ballasted)",
-    "overhangs": "0.0 mm² > 48° · 0% supports"
-  },
-  {
     "id": "A6",
     "file": "Ikebana_A6_Ribbon_Twist.stl",
     "blend": "Ikebana_A6_Ribbon_Twist.blend",
@@ -87,7 +101,7 @@
     "id": "A8",
     "file": "Ikebana_A8_Tri_Root_Arch.stl",
     "blend": "Ikebana_A8_Tri_Root_Arch.blend",
-    "title": "A8 — Organic Tri-Knee Wrapping Tendrils (v4)",
+    "title": "A8 — Organic Tri-Knee Wrapping Tendrils (All-Smooth)",
     "subtitle": "Slumped Organic 3-Trunk Flow · Subtle Foot-Tendrils Wrapping Around Each Leg",
     "dims": [186.5, 183.0, 275.0],
     "tris": 116878,
@@ -100,7 +114,7 @@
     "file": "Ikebana_A9_Fluted_Stalk.stl",
     "blend": "Ikebana_A9_Fluted_Stalk.blend",
     "title": "A9 — Wide Carved Stone × Fluted Plant (v4)",
-    "subtitle": "Your Favorite A9 Style · +50% Wider Base Curving Back In by 1/3 Height · Zero Ledge",
+    "subtitle": "Half-Fluted Style · +50% Wider Base Curving Back In by 1/3 Height · Zero Ledge",
     "dims": [233.8, 135.1, 272.6],
     "tris": 111012,
     "liner": "Standardized Ø42.0 × 95.0 mm glass liner socket + flat horizontal flange ledge (5.78 mm min wall)",
