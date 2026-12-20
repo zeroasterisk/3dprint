@@ -569,8 +569,8 @@ VARIANTS = [
     {
         "id": "A5",
         "slug": "Ikebana_A5_Rooted_Fork",
-        "name": "A5 — Wind-Slumped Tri-Root (Textured)",
-        "subtitle": "Organic Asymmetric 3-Trunk Slump · Wrapping Root-Tails & 2-of-3 Fluted Stalks",
+        "name": "A5 — Wind-Slumped Tri-Root (All-Smooth)",
+        "subtitle": "All-Smooth Organic 3-Trunk Slump · Wrapping Root-Tails · Stoneware Fuzzy-Skin Ready",
         "H": 272.0, "z_join": 140.0, "smooth_iters": 18,
         "neck_xy": (14.0, -6.0), "neck_r": (29.0, 29.0), "rim_tilt_mm": 6.0, "neck_flare": 0.13,
         "trunks": [
@@ -579,30 +579,30 @@ VARIANTS = [
                 "p_tail": (42.0, -64.0, -4.0), "p_shin": (-24.0, -56.0, -2.0),
                 "p_knee": (-74.0, -10.0, 9.0),
                 "h_knee_in": (-18.0, 22.0, 5.0), "h_knee_out": (-8.0, 4.0, 48.0),
-                "p_upper": (-18.0, -8.0, 132.0),
+                "p_upper": (-10.0, -8.0, 134.0),
                 "r_tail": (18.0, 18.0), "r_knee": (37.5, 37.5), "r_top": (24.5, 25.0),
-                "twist_deg": 75.0, "p_outer": 3.0, "p_inner": 2.0, "outer_sign": -1.0,
+                "twist_deg": 75.0, "p_outer": 2.9, "p_inner": 2.0, "outer_sign": -1.0,
                 "flute_amp": 0.0,
             },
             {
-                # Fluted right root wrapping slightly around Trunk 3's outside
+                # Smooth right root wrapping slightly around Trunk 3's outside
                 "p_tail": (46.0, 62.0, -4.0), "p_shin": (68.0, 8.0, -2.0),
                 "p_knee": (44.0, -54.0, 10.0),
                 "h_knee_in": (-8.0, -24.0, 5.0), "h_knee_out": (6.0, -6.0, 48.0),
-                "p_upper": (28.0, -20.0, 136.0),
+                "p_upper": (26.0, -18.0, 138.0),
                 "r_tail": (17.0, 17.0), "r_knee": (33.5, 34.0), "r_top": (22.5, 23.0),
                 "twist_deg": 80.0, "p_outer": 2.6, "p_inner": 2.0, "outer_sign": 1.0,
-                "flute_amp": 0.14, "flute_n": 10,
+                "flute_amp": 0.0,
             },
             {
-                # Fluted rear root wrapping slightly around Trunk 1's outside
+                # Smooth rear root wrapping slightly around Trunk 1's outside
                 "p_tail": (-78.0, 16.0, -4.0), "p_shin": (-40.0, 58.0, -2.0),
                 "p_knee": (26.0, 66.0, 9.0),
                 "h_knee_in": (24.0, 6.0, 5.0), "h_knee_out": (4.0, 8.0, 48.0),
-                "p_upper": (16.0, 22.0, 134.0),
+                "p_upper": (16.0, 18.0, 136.0),
                 "r_tail": (17.5, 17.5), "r_knee": (34.5, 34.5), "r_top": (23.0, 23.5),
                 "twist_deg": -70.0, "p_outer": 2.6, "p_inner": 2.0, "outer_sign": 1.0,
-                "flute_amp": 0.13, "flute_n": 10,
+                "flute_amp": 0.0,
             },
         ],
         "ballast_pockets": [(-60.0, -10.0, 18.0, 18.0, 11.5), (38.0, -44.0, 16.0, 16.0, 11.0), (20.0, 54.0, 16.5, 16.5, 11.5)],
@@ -692,14 +692,14 @@ VARIANTS = [
                 "flute_amp": 0.0,
             },
             {
-                # Trunk 3: subtly fluted rear trunk whose foot tendril wraps around the OUTSIDE of Trunk 1
+                # Trunk 3: smooth rear trunk whose foot tendril wraps around the OUTSIDE of Trunk 1
                 "p_tail": (-78.0, 6.0, -4.0), "p_shin": (-42.0, 54.0, -2.0),
                 "p_knee": (20.0, 64.0, 9.0),
                 "h_knee_in": (22.0, 8.0, 5.0), "h_knee_out": (4.0, 8.0, 50.0),
                 "p_upper": (12.0, 20.0, 138.0),
                 "r_tail": (16.0, 16.0), "r_knee": (34.0, 34.0), "r_top": (23.0, 23.5),
-                "twist_deg": -70.0, "p_outer": 2.6, "p_inner": 2.0, "outer_sign": 1.0,
-                "flute_amp": 0.13, "flute_n": 10,
+                "twist_deg": -70.0, "p_outer": 2.8, "p_inner": 2.0, "outer_sign": 1.0,
+                "flute_amp": 0.0,
             },
         ],
         "ballast_pockets": [(-56.0, -14.0, 19.5, 19.5, 11.5), (36.0, -40.0, 17.5, 17.5, 11.0), (16.0, 54.0, 18.5, 18.5, 11.5)],

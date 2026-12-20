@@ -203,6 +203,9 @@ def main():
     p.add_argument("--support-type", choices=["buildplate", "everywhere"], default="buildplate", help="Support placement when --supports is set (default: buildplate)")
     p.add_argument("--support-structure", choices=["tree", "normal"], default="tree", help="Support structure when --supports is set (default: tree)")
     p.add_argument("--support-angle", type=int, default=55, help="Support overhang angle in degrees (default: 55)")
+    p.add_argument("--fuzzy-skin", action="store_true", help="Enable ceramic stoneware exterior fuzzy skin (outside only; keeps inner sockets smooth)")
+    p.add_argument("--fuzzy-thickness", type=float, default=0.14, help="Fuzzy skin thickness in mm (default: 0.14 for fine unglazed stoneware)")
+    p.add_argument("--fuzzy-point-dist", type=float, default=0.30, help="Fuzzy skin point distance in mm (default: 0.30)")
     p.add_argument("--allow-floating", action="store_true", help="Override pre-slice floating-island gate (zmin > 0.5mm)")
     args = p.parse_args()
 
@@ -353,6 +356,11 @@ def main():
         "-s", "skirt_gap=4",
         "-s", f"brim_width={cfg['brim_width']}",
         "-s", "center_object=true",
+        "-s", "line_width=0.4",
+        "-s", f"magic_fuzzy_skin_enabled={'true' if args.fuzzy_skin else 'false'}",
+        "-s", "magic_fuzzy_skin_outside_only=true",
+        "-s", f"magic_fuzzy_skin_thickness={args.fuzzy_thickness}",
+        "-s", f"magic_fuzzy_skin_point_dist={args.fuzzy_point_dist}",
         "-e0",
         "-s", "material_diameter=1.75",
         "-s", "machine_nozzle_size=0.4",

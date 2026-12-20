@@ -51,12 +51,12 @@
     "id": "A5",
     "file": "Ikebana_A5_Rooted_Fork.stl",
     "blend": "Ikebana_A5_Rooted_Fork.blend",
-    "title": "A5 — Wind-Slumped Tri-Root (Textured)",
-    "subtitle": "Organic Asymmetric 3-Trunk Slump · Wrapping Root-Tails & 2-of-3 Fluted Stalks",
-    "dims": [198.2, 190.6, 277.3],
-    "tris": 121730,
-    "liner": "Standardized Ø42.0 × 95.0 mm glass liner socket + flat horizontal flange ledge (6.73 mm min wall)",
-    "ballast": "48.7 cm³ tripod 43° vaulted root pockets · 2.14 lbs (50.0° dry / 41.9° loaded tip stability)",
+    "title": "A5 — Wind-Slumped Tri-Root (All-Smooth)",
+    "subtitle": "All-Smooth Organic 3-Trunk Slump · Wrapping Root-Tails · Stoneware Fuzzy-Skin Ready",
+    "dims": [198.5, 192.6, 277.3],
+    "tris": 118838,
+    "liner": "Standardized Ø42.0 × 95.0 mm glass liner socket + flat horizontal flange ledge (6.72 mm min wall)",
+    "ballast": "49.0 cm³ optional tripod vaults · 1.6 lbs empty (37° tip unballasted / 42.6° ballasted)",
     "overhangs": "0.0 mm² > 48° · 0% supports"
   },
   {
@@ -89,10 +89,10 @@
     "blend": "Ikebana_A8_Tri_Root_Arch.blend",
     "title": "A8 — Organic Tri-Knee Wrapping Tendrils (v4)",
     "subtitle": "Slumped Organic 3-Trunk Flow · Subtle Foot-Tendrils Wrapping Around Each Leg",
-    "dims": [186.5, 181.9, 275.0],
-    "tris": 117644,
+    "dims": [186.5, 183.0, 275.0],
+    "tris": 116878,
     "liner": "Standardized Ø42.0 × 95.0 mm glass liner socket + flat horizontal flange ledge (6.04 mm min wall)",
-    "ballast": "59.8 cm³ tripod 43° vaulted root pockets · 2.21 lbs (50.1° dry / 42.1° loaded tip stability)",
+    "ballast": "60.2 cm³ optional tripod vaults · 2.25 lbs ballasted (50.7° dry / 42.8° loaded tip stability)",
     "overhangs": "0.0 mm² > 48° · 0% supports"
   },
   {
