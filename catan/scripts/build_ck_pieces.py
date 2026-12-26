@@ -423,17 +423,57 @@ def build_barbarian_ship():
 
 
 def build_merchant():
+    """
+    Compact, cool, unmistakable traveling Merchant (~13.0 x 13.0 x 20.0 mm, non_manifold=0, 0 overhangs):
+      - Beveled round plinth (Ø13.0 mm) stands flat & stable on Ø26 mm number discs
+      - Flared belted merchant cloak/robe (wider rounder silhouette than Knights & Robber)
+      - Wide-brimmed Renaissance/traveler merchant cap (<= 40 deg flare brim + plump beret crown)
+      - Bulging coin pouch slung on the right (+X) + rolled travel pack on the left (-X)
+    """
     name = "CK_Merchant"
     prof = [
-        (6.1, 0.0), (6.5, 0.4), (6.5, 3.0), (5.0, 4.8), (4.6, 10.5),
-        (5.4, 12.2), (4.2, 13.8), (3.2, 14.8), (3.8, 16.0), (3.6, 18.8),
-        (4.5, 20.0), (2.8, 21.4), (0.6, 22.0),
+        (6.05, 0.0), (6.50, 0.45), (6.50, 2.3), (5.55, 3.3),
+        (5.10, 6.2), (5.35, 7.2),  # Belted merchant robe waist ring
+        (4.65, 8.2), (4.20, 11.4), (3.40, 12.6), (2.75, 13.3),
+        (3.15, 14.3), (3.00, 15.4),
+        # Wide-brimmed traveler merchant hat (every step <= 40 deg from vertical!)
+        (3.60, 16.2), (4.40, 17.2), (5.10, 18.1),
+        (4.00, 19.0), (2.40, 19.7), (0.80, 20.1),
     ]
-    obj = make_revolved_profile(name, prof, segs=20)
-    # Coin-pouch satchel with 45-deg underside support cone (zero 90-deg overhang!)
-    p_fl = make_cylinder_obj("MPouchFl", 4.4, 0.0, 2.2, 4.1, 0.5, 2.2, segs=10)
-    p_up = make_cylinder_obj("MPouchUp", 4.4, 0.0, 4.05, 10.2, 2.2, 1.3, segs=10)
-    join_objects(obj, [p_fl, p_up])
+    obj = make_revolved_profile(name, prof, segs=24)
+
+    def _ell(cx, cy, rx, ry, n=12):
+        return [(cx + rx * math.cos(2 * math.pi * k / n), cy + ry * math.sin(2 * math.pi * k / n)) for k in range(n)]
+
+    # Bulging coin pouch on right (+X) — base strictly inside robe, every outward flare <= 40 deg!
+    pouch = make_loft_mesh("MPouch", [
+        (2.0, _ell(2.1, 0.0, 1.00, 0.95)),
+        (4.2, _ell(3.2, 0.0, 1.85, 1.75)),
+        (6.4, _ell(3.8, 0.0, 2.15, 2.00)),
+        (8.4, _ell(3.5, 0.0, 1.65, 1.55)),
+        (9.8, _ell(2.6, 0.0, 0.85, 0.85)),
+    ])
+    # Rounded travel pack / merchant bale on left-back (-X, +Y) — base strictly inside robe, <= 40 deg!
+    pack = make_loft_mesh("MPack", [
+        (2.2, _ell(-1.6, 0.8, 1.00, 1.00)),
+        (4.8, _ell(-2.5, 1.2, 1.95, 2.05)),
+        (7.4, _ell(-3.0, 1.4, 2.15, 2.25)),
+        (10.0, _ell(-2.8, 1.3, 1.95, 2.05)),
+        (12.4, _ell(-2.0, 0.9, 1.15, 1.25)),
+    ])
+    # Jaunty tilted beret bump rooted inside the hat brim (<= 40 deg!)
+    beret = make_loft_mesh("MBeret", [
+        (17.9, _ell(-0.3, 0.1, 3.3, 3.1)),
+        (18.9, _ell(-0.7, 0.25, 3.0, 2.8)),
+        (20.0, _ell(-0.9, 0.3, 1.5, 1.4)),
+    ])
+    join_objects(obj, [pouch, pack, beret], solver="MANIFOLD")
+
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    nm = sum(1 for e in bm.edges if not e.is_manifold)
+    bm.free()
+    assert nm == 0, f"CK_Merchant non-manifold edges: {nm}"
     return obj
 
 

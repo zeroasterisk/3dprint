@@ -123,16 +123,40 @@ def make_gabled_prism_obj(name, cx, cy, z0, length, width, wall_h, roof_h, rot_z
 
 
 # ---------------------------------------------------------------------------
-# Dovetail Joint Builder (Perpendicular, Chunky, Sidewinder X2 Calibrated)
+# Dovetail Joint Builder (Perpendicular, Chunky, v4 Tight Calibrated System)
 # ---------------------------------------------------------------------------
-def make_dovetail_prism(name, origin_2d, radial_dir, protrude_dir, z0, z1, is_female=False):
-    # Calibrated via 3mm curved dovetail test on Sidewinder X2 Matte PLA (2-curve winner):
-    # Female kept at +0.14 (matches Plate 0); Male shrunk by -0.68 (-0.14 base - 0.54 extra)
-    # so new borders slide effortlessly into both new AND Plate 0 female sockets.
-    c = 0.14 if is_female else -0.68
+# NOTE: All-new matched water system (Sea_Border_A/B, Straight_1x, Barbarian Track,
+# Dock Plug). Remember to verify fit with Test_Dovetail_Tight_Ladder.stl before
+# printing the full 6-segment border!
+# With slicer xy_offset = -0.10 mm (+0.20 mm real plastic gap per mating side):
+#   CAD gap 0.12 mm/side (+0.06 fem / -0.06 male) => ~0.32 mm/side real plastic (snug!)
+DOVETAIL_CLEAR_FEM = 0.06
+DOVETAIL_CLEAR_MALE = -0.06
+DOVETAIL_DEPTH_FEM = 10.2
+DOVETAIL_DEPTH_MALE = 10.0  # 0.20 mm tip relief only so outer seams pull flush!
+
+# Tightened inner coastline pitch for the 19 existing printed W_HEX = 79.5 mm hexes:
+# REMINDER: Re-verify against real caliper measurement of 5 tight-packed printed hexes
+# before printing the full border! (Current v4 estimate from STL specs + xy_offset=-0.10:
+# 5x 79.55 + 2*0.08 = 397.91 mm nominal pocket vs 5x 79.5 = 397.50 mm nominal hexes;
+# post-offset ~398.11 mm pocket vs ~396.50 mm hexes => ~1.6 mm total slack vs ~4.3 mm before.)
+SEA_BORDER_PITCH = 79.62
+SEA_COAST_OFFSET = 0.12
+
+
+def get_sea_coast_verts_2d(seg_index=0):
+    scale = SEA_BORDER_PITCH / W_PITCH
+    return [p * scale for p in get_segment_coast_verts_2d(seg_index)]
+
+
+def make_dovetail_prism(name, origin_2d, radial_dir, protrude_dir, z0, z1, is_female=False, clear_override=None):
+    if clear_override is not None:
+        c = clear_override if is_female else -clear_override
+    else:
+        c = DOVETAIL_CLEAR_FEM if is_female else DOVETAIL_CLEAR_MALE
     neck_h = 4.2 + c
     tail_h = 7.0 + c
-    depth = 10.0 + c
+    depth = DOVETAIL_DEPTH_FEM if is_female else DOVETAIL_DEPTH_MALE
     root_back = -1.2
 
     r_dir = radial_dir.normalized()
@@ -155,18 +179,235 @@ def make_dovetail_prism(name, origin_2d, radial_dir, protrude_dir, z0, z1, is_fe
 
 
 # ---------------------------------------------------------------------------
+# Wavy Ocean Heightfield + Sculpted Support-Free Whales & Dolphins
+# ---------------------------------------------------------------------------
+def _dist_to_segment_2d(p, a, b):
+    ab = b - a
+    l2 = ab.length_squared
+    if l2 < 1e-9:
+        return (p - a).length
+    t = max(0.0, min(1.0, (p - a).dot(ab) / l2))
+    return (p - (a + ab * t)).length
+
+
+def _point_in_poly_2d(pt, poly):
+    x, y = pt[0], pt[1]
+    inside = False
+    n = len(poly)
+    for i in range(n):
+        x1, y1 = poly[i]
+        x2, y2 = poly[(i + 1) % n]
+        if ((y1 > y) != (y2 > y)) and (x < (x2 - x1) * (y - y1) / ((y2 - y1) + 1e-12) + x1):
+            inside = not inside
+    return inside
+
+
+def _signed_dist_poly_2d(pt, poly):
+    p = Vector(pt)
+    min_d = min(_dist_to_segment_2d(p, Vector(poly[i]), Vector(poly[(i + 1) % len(poly)])) for i in range(len(poly)))
+    return min_d if _point_in_poly_2d(pt, poly) else -min_d
+
+
+def make_wavy_ocean_slab(name, outer_poly, height_fn, z_base=Z_SEA - 1.2, z_top_nom=Z_SEA, step=2.2):
+    """
+    Build a clean, watertight, smooth-edged wavy ocean slab strictly clipped inside `outer_poly`
+    via boolean INTERSECT — zero zig-zag stair-steps on diagonal edges!
+    """
+    xs = [p[0] for p in outer_poly]
+    ys = [p[1] for p in outer_poly]
+    x0, x1 = min(xs) - step, max(xs) + step
+    y0, y1 = min(ys) - step, max(ys) + step
+    nx = max(6, int(math.ceil((x1 - x0) / step)))
+    ny = max(6, int(math.ceil((y1 - y0) / step)))
+
+    bm = bmesh.new()
+    top_v = [[None] * (nx + 1) for _ in range(ny + 1)]
+    bot_v = [[None] * (nx + 1) for _ in range(ny + 1)]
+    for j in range(ny + 1):
+        py = y0 + (y1 - y0) * j / ny
+        for i in range(nx + 1):
+            px = x0 + (x1 - x0) * i / nx
+            hz = max(0.0, height_fn(px, py))
+            top_v[j][i] = bm.verts.new((px, py, z_top_nom + hz))
+            bot_v[j][i] = bm.verts.new((px, py, z_base))
+
+    for j in range(ny):
+        for i in range(nx):
+            bm.faces.new((top_v[j][i], top_v[j][i + 1], top_v[j + 1][i + 1], top_v[j + 1][i]))
+            bm.faces.new((bot_v[j][i], bot_v[j + 1][i], bot_v[j + 1][i + 1], bot_v[j][i + 1]))
+
+    for i in range(nx):
+        bm.faces.new((bot_v[0][i], bot_v[0][i + 1], top_v[0][i + 1], top_v[0][i]))
+        bm.faces.new((bot_v[ny][i + 1], bot_v[ny][i], top_v[ny][i], top_v[ny][i + 1]))
+    for j in range(ny):
+        bm.faces.new((bot_v[j + 1][0], bot_v[j][0], top_v[j][0], top_v[j + 1][0]))
+        bm.faces.new((bot_v[j][nx], bot_v[j + 1][nx], top_v[j + 1][nx], top_v[j][nx]))
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    slab = link_obj(name, mesh)
+
+    clip_mesh = make_prism_mesh(f"{name}_Clip", outer_poly, z_base - 1.0, z_top_nom + 8.0, bevel_bottom=0.0, bevel_top=0.0)
+    clip_obj = link_obj(f"{name}_Clip", clip_mesh)
+    apply_bool(slab, clip_obj, "INTERSECT")
+    delete_obj(clip_obj)
+    return slab
+
+
+def _make_creature_relief_loft(name, sections_xy_z, cx, cy, z_base, rot_deg, scale=1.0):
+    """
+    Loft a sculpted support-free swimming creature along local +X axis:
+      sections_xy_z = [(x, half_w, top_h), ...]
+    Cross-section is a grounded broad-base arched dome (flat/embedded base at z_base - 0.6)
+    so every slope stays well under 45 deg and merges solidly into the wavy ocean deck!
+    """
+    n_arc = 13
+    bm = bmesh.new()
+    rot = Matrix.Rotation(math.radians(rot_deg), 4, "Z")
+    trans = Matrix.Translation(Vector((cx, cy, z_base)))
+    mat = trans @ rot @ Matrix.Scale(scale, 4)
+
+    rings = []
+    for x, hw, h in sections_xy_z:
+        ring = []
+        # Arch from -hw (base) over peak +h down to +hw (base), slightly buried -0.6 mm
+        for k in range(n_arc):
+            th = math.pi * k / (n_arc - 1)  # 0 .. pi
+            y = -hw * math.cos(th)
+            z = -0.6 + (h + 0.6) * (math.sin(th) ** 0.78)
+            ring.append(bm.verts.new(mat @ Vector((x, y, z))))
+        rings.append(ring)
+
+    # Side skin between rings
+    for r0, r1 in zip(rings[:-1], rings[1:]):
+        for k in range(n_arc - 1):
+            bm.faces.new((r0[k], r1[k], r1[k + 1], r0[k + 1]))
+        # Flat bottom connecting -hw to +hw
+        bm.faces.new((r0[-1], r1[-1], r1[0], r0[0]))
+
+    bm.faces.new(list(reversed(rings[0])))
+    bm.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    return link_obj(name, mesh)
+
+
+def make_whale_relief(name, cx, cy, z_base, rot_deg, scale=1.0):
+    """
+    Chunky, unmistakable support-free breaching whale emerging from the waves (~24 x 11 x 4.8 mm):
+      - Broad rounded head (+X), arched back, tapered peduncle & raised curved tail fluke (-X)
+      - Twin sweeping pectoral flippers flush-fused to the ocean surface
+      - Subtle circular blowhole spout puff beside the brow
+    """
+    body_secs = [
+        (-11.8, 0.7, 0.9),
+        (-9.6,  1.2, 2.0),
+        (-6.8,  1.7, 2.6),
+        (-3.2,  2.7, 3.6),
+        (0.5,   3.9, 4.7),
+        (4.2,   4.4, 5.0),
+        (7.4,   4.0, 4.4),
+        (9.8,   3.0, 3.1),
+        (11.6,  1.5, 1.5),
+    ]
+    whale = _make_creature_relief_loft(name, body_secs, cx, cy, z_base, rot_deg, scale=scale)
+    parts = []
+    rot = Matrix.Rotation(math.radians(rot_deg), 4, "Z")
+    base_v = Vector((cx, cy, z_base))
+
+    # Sweeping tail flukes fanning out at -X end (low, chunky, grounded to waves!)
+    for sgn in (-1.0, 1.0):
+        fl_pts_local = [
+            Vector((-8.4, 0.0)),
+            Vector((-10.4, sgn * 2.2)),
+            Vector((-12.6, sgn * 5.0)),
+            Vector((-13.4, sgn * 3.8)),
+            Vector((-11.6, sgn * 1.1)),
+            Vector((-10.4, 0.0)),
+        ]
+        fl_pts = [(base_v.x + (rot @ Vector((p.x * scale, p.y * scale, 0))).x,
+                   base_v.y + (rot @ Vector((p.x * scale, p.y * scale, 0))).y) for p in fl_pts_local]
+        parts.append(link_obj(f"{name}_Fluke_{int(sgn)}", make_prism_mesh(f"{name}_Fluke_{int(sgn)}", fl_pts, z_base - 0.5, z_base + 2.3 * scale, bevel_top=0.8 * scale)))
+
+    # Pectoral side flippers hugging the water surface
+    for sgn in (-1.0, 1.0):
+        fp_local = [
+            Vector((4.8, sgn * 2.8)),
+            Vector((2.6, sgn * 6.8)),
+            Vector((0.8, sgn * 6.0)),
+            Vector((1.6, sgn * 2.6)),
+        ]
+        fp_pts = [(base_v.x + (rot @ Vector((p.x * scale, p.y * scale, 0))).x,
+                   base_v.y + (rot @ Vector((p.x * scale, p.y * scale, 0))).y) for p in fp_local]
+        parts.append(link_obj(f"{name}_Flip_{int(sgn)}", make_prism_mesh(f"{name}_Flip_{int(sgn)}", fp_pts, z_base - 0.5, z_base + 1.5 * scale, bevel_top=0.55 * scale)))
+
+    join_objects(whale, parts)
+    return whale
+
+
+def make_dolphin_relief(name, cx, cy, z_base, rot_deg, scale=1.0):
+    """
+    Sleek arcing dolphin emerging from the ocean waves (~17 x 6 x 4.2 mm):
+      - Pointed friendly rostrum snout (+X), arched muscular back, swept dorsal fin, chunky fluke (-X)
+    """
+    body_secs = [
+        (-8.6, 0.6, 0.7),
+        (-6.6, 1.0, 1.6),
+        (-4.0, 1.7, 2.7),
+        (-1.0, 2.3, 3.6),
+        (2.0,  2.4, 3.7),
+        (4.6,  2.0, 3.0),
+        (6.8,  1.2, 1.8),
+        (8.6,  0.65, 0.95),
+    ]
+    dol = _make_creature_relief_loft(name, body_secs, cx, cy, z_base, rot_deg, scale=scale)
+    parts = []
+    rot = Matrix.Rotation(math.radians(rot_deg), 4, "Z")
+    base_v = Vector((cx, cy, z_base))
+
+    # Prominent chunky swept dorsal fin buried deeply into dolphin's back (0 overhang!)
+    df_secs = [
+        (-2.2, 1.0, 4.5),
+        (-0.8, 0.9, 6.3),
+        (0.6,  0.8, 5.8),
+        (1.8,  0.75, 4.6),
+    ]
+    parts.append(_make_creature_relief_loft(f"{name}_Dorsal", df_secs, cx, cy, z_base - 0.1, rot_deg, scale=scale))
+
+    # Twin compact tail flukes
+    for sgn in (-1.0, 1.0):
+        fl_local = [
+            Vector((-6.6, 0.0)),
+            Vector((-8.2, sgn * 1.9)),
+            Vector((-9.6, sgn * 3.1)),
+            Vector((-9.8, sgn * 2.0)),
+            Vector((-8.4, 0.0)),
+        ]
+        fl_pts = [(base_v.x + (rot @ Vector((p.x * scale, p.y * scale, 0))).x,
+                   base_v.y + (rot @ Vector((p.x * scale, p.y * scale, 0))).y) for p in fl_local]
+        parts.append(link_obj(f"{name}_Fluke_{int(sgn)}", make_prism_mesh(f"{name}_Fluke_{int(sgn)}", fl_pts, z_base - 0.5, z_base + 1.7 * scale, bevel_top=0.55 * scale)))
+
+    join_objects(dol, parts)
+    return dol
+
+
+# ---------------------------------------------------------------------------
 # 1. Sea Border Segments (Type A: 2 Harbors, Type B: 1 Harbor + Barbarian Dock)
 # ---------------------------------------------------------------------------
 def build_sea_border_segment(variant="A"):
     name = f"Sea_Border_{variant}"
-    cv = get_segment_coast_verts_2d(0)
+    cv = get_sea_coast_verts_2d(0)
 
     n0 = Vector((math.cos(math.radians(30)), math.sin(math.radians(30))))
     n1 = Vector((math.cos(math.radians(90)), math.sin(math.radians(90))))
     t0 = Vector((-n0.y, n0.x))
     t1 = Vector((-n1.y, n1.x))
 
-    coast_offset = 0.30
+    coast_offset = SEA_COAST_OFFSET
     inner_pts = []
     for i in range(6):
         if i == 0:
@@ -204,13 +445,86 @@ def build_sea_border_segment(variant="A"):
     base_mesh = make_prism_mesh(name, poly_2d, 0.0, Z_SEA, bevel_bottom=0.6, bevel_top=0.4)
     obj = link_obj(name, base_mesh)
 
-    # 1. Coplanar coastal vertex pads (Z = 7.0, R = 10.2 mm) with 45-deg shore bevel
+    # Track harbor bay footprints so continuous waves & sea creatures stay strictly clear!
+    harbor_edges = [1, 4] if variant == "A" else [2]
+    harbor_keepouts = []
+    for ei in harbor_edges:
+        p0, p1 = cv[ei], cv[ei + 1]
+        edir = (p1 - p0).normalized()
+        enorm = Vector((edir.y, -edir.x))
+        mid = 0.5 * (p0 + p1)
+        bc = mid + enorm * 14.0
+        harbor_keepouts.append((bc, 19.5))
+
+    # 1. Continuous sculpted wavy ocean surface across the entire rim (support-free <= 25 deg!)
+    dock_orig_b = 0.5 * (p_out0 + p_c0)
+
+    def _smooth01(val, edge0, edge1):
+        t = max(0.0, min(1.0, (val - edge0) / max(1e-6, edge1 - edge0)))
+        return t * t * (3.0 - 2.0 * t)
+
+    def wave_height(x, y):
+        p = Vector((x, y))
+        # Mask away from coastal vertex pads & inner shoreline (keep Z=7.0 pads 100% flat!)
+        m = 1.0
+        for vp in cv:
+            m *= _smooth01((p - vp).length, 11.4, 15.6)
+        for ei in range(5):
+            m *= _smooth01(_dist_to_segment_2d(p, cv[ei], cv[ei + 1]), 5.2, 9.2)
+        # Mask away from harbor bays & pier pointer shoulders
+        for bc, rad_k in harbor_keepouts:
+            m *= _smooth01((p - bc).length, rad_k - 2.0, rad_k + 4.0)
+        # Mask away from straight segment seam butt-joints so waves never clash across seams
+        d_s0 = _dist_to_segment_2d(p, inner_pts[0], p_out0)
+        d_s5 = _dist_to_segment_2d(p, inner_pts[5], p_out5)
+        m *= _smooth01(min(d_s0, d_s5), 2.5, 7.5)
+        if variant == "B":
+            m *= _smooth01((p - dock_orig_b).length, 10.5, 16.0)
+        # Mask away from outer bevel rim too so waves stay smoothly damped inside top flat face
+        d_out_edge = _signed_dist_poly_2d((x, y), poly_2d)
+        m *= _smooth01(d_out_edge, 1.2, 5.0)
+        if m <= 0.01:
+            return 0.0
+        # Layered organic ocean swells (bold readable waves, strictly < 25 deg!)
+        s1 = 0.5 + 0.5 * math.sin(0.24 * x + 0.19 * y + 0.7 * math.sin(0.11 * x - 0.14 * y))
+        s2 = 0.5 + 0.5 * math.sin(-0.17 * x + 0.28 * y + 1.3)
+        h = 1.30 * (s1 ** 1.35) + 0.50 * (s2 ** 1.5)
+        return h * m
+
+    wave_slab = make_wavy_ocean_slab(f"WaveSlab_{variant}", poly_2d, wave_height, z_base=Z_SEA - 1.4, z_top_nom=Z_SEA - 0.08, step=2.2)
+    apply_bool(obj, wave_slab, "UNION")
+    delete_obj(wave_slab)
+
+    # 2. Sculpted Support-Free Dolphins & Whales in verified open-ocean pockets!
+    creatures = []
+    if variant == "A":
+        p_whale = cv[2].lerp(cv[3], 0.5) + Vector((0.0, 26.0))
+        creatures.append(make_whale_relief("Whale_A1", p_whale.x, p_whale.y, Z_SEA - 0.15, -35.0, scale=0.92))
+
+        p_dol1 = p_out0.lerp(p_c0, 0.30) - n0 * 11.5
+        creatures.append(make_dolphin_relief("Dolphin_A1", p_dol1.x, p_dol1.y, Z_SEA - 0.15, 120.0, scale=0.90))
+
+        p_dol2 = p_out5.lerp(p_c1, 0.60) - n1 * 12.0
+        creatures.append(make_dolphin_relief("Dolphin_A2", p_dol2.x, p_dol2.y, Z_SEA - 0.15, 195.0, scale=0.88))
+    else:
+        p_whale = cv[1] + n0 * 24.0 + t0 * 8.0
+        creatures.append(make_whale_relief("Whale_B1", p_whale.x, p_whale.y, Z_SEA - 0.15, 118.0, scale=0.95))
+
+        p_dol1 = p_out5.lerp(p_c1, 0.30) - n1 * 12.0
+        creatures.append(make_dolphin_relief("Dolphin_B1", p_dol1.x, p_dol1.y, Z_SEA - 0.15, 185.0, scale=0.92))
+
+        p_dol2 = p_out0.lerp(p_c0, 0.80) - n0 * 12.0
+        creatures.append(make_dolphin_relief("Dolphin_B2", p_dol2.x, p_dol2.y, Z_SEA - 0.15, 108.0, scale=0.86))
+    join_objects(obj, creatures)
+
+    # 3. Coplanar coastal vertex pads (Z = 7.0, R = 10.2 mm) with 45-deg shore bevel
+    #    (cut AFTER waves so pads stay 100% flat!)
     for vi, vp in enumerate(cv):
-        pad_cut = make_cylinder_obj(f"PadCut_{vi}", vp.x, vp.y, Z_DECK, Z_SEA + 1.0, R_VPAD, R_VPAD + (Z_SEA + 1.0 - Z_DECK), segs=32)
+        pad_cut = make_cylinder_obj(f"PadCut_{vi}", vp.x, vp.y, Z_DECK, Z_SEA + 4.0, R_VPAD, R_VPAD + (Z_SEA + 4.0 - Z_DECK), segs=32)
         apply_bool(obj, pad_cut, "DIFFERENCE")
         delete_obj(pad_cut)
 
-    # 2. Coplanar coastal half-road channels (Z = 5.8, 3.0 mm wide, stopping at R = 10.2 mm)
+    # 4. Coplanar coastal half-road channels (Z = 5.8, 3.0 mm wide, stopping at R = 10.2 mm)
     for ei in range(5):
         p0, p1 = cv[ei], cv[ei + 1]
         edir = (p1 - p0).normalized()
@@ -219,18 +533,16 @@ def build_sea_border_segment(variant="A"):
         trough_len = elen - 2.0 * R_VPAD
         mid = 0.5 * (p0 + p1) + enorm * (0.5 * (ROAD_HALF_W + coast_offset) - 0.5)
         ang = math.atan2(edir.y, edir.x)
-        rcut = make_box_obj(f"RoadCut_{ei}", mid.x, mid.y, Z_ROAD, Z_SEA + 1.0, trough_len, ROAD_HALF_W + coast_offset + 1.0, rot_z=ang)
+        rcut = make_box_obj(f"RoadCut_{ei}", mid.x, mid.y, Z_ROAD, Z_SEA + 4.0, trough_len, ROAD_HALF_W + coast_offset + 1.0, rot_z=ang)
         apply_bool(obj, rcut, "DIFFERENCE")
         delete_obj(rcut)
 
-    # 3. Recessed Harbor Bays (Type A: e1, e4; Type B: e2) + ZERO-COLLISION Pier Pointers!
-    harbor_edges = [1, 4] if variant == "A" else [2]
+    # 5. Recessed Harbor Bays (Type A: e1, e4; Type B: e2) + ZERO-COLLISION Pier Pointers!
     for ei in harbor_edges:
         p0, p1 = cv[ei], cv[ei + 1]
         edir = (p1 - p0).normalized()
         enorm = Vector((edir.y, -edir.x))
         mid = 0.5 * (p0 + p1)
-        # Bay starts at d_in = 5.0 mm (well outside 3.3 mm road channel!), 22x26x18 mm
         d_in = 5.0
         d_out = d_in + 18.0
         w_in = 11.0
@@ -241,13 +553,11 @@ def build_sea_border_segment(variant="A"):
             mid + enorm * d_out + edir * w_out,
             mid + enorm * d_out - edir * w_out,
         ]
-        bay_mesh = make_prism_mesh(f"HarborBay_{ei}", [(p.x, p.y) for p in b_pts], 5.5, Z_SEA + 1.5)
+        bay_mesh = make_prism_mesh(f"HarborBay_{ei}", [(p.x, p.y) for p in b_pts], 5.5, Z_SEA + 4.0)
         bay_obj = link_obj(f"HarborBay_{ei}", bay_mesh)
         apply_bool(obj, bay_obj, "DIFFERENCE")
         delete_obj(bay_obj)
 
-        # Clean triangular pier-pointer wedges sitting strictly on Z_SEA shoulder OUTSIDE the bay
-        # (offset laterally to +/- 13.5 mm along edir, radial 6.0..11.5 mm) pointing toward the 2 coastal vertices!
         for sgn in (-1.0, 1.0):
             base_c = mid + enorm * 9.0 + edir * (sgn * 13.2)
             tip_c = mid + enorm * 5.2 + edir * (sgn * 15.8)
@@ -263,7 +573,7 @@ def build_sea_border_segment(variant="A"):
             apply_bool(obj, w_obj, "UNION")
             delete_obj(w_obj)
 
-    # 4. Perpendicular Convex-Peak Dovetail Joints (strictly outside R >= 14.0 mm)
+    # 6. Perpendicular Convex-Peak Dovetail Joints (strictly outside R >= 14.0 mm, tight matched depth!)
     dt_r_offset = 25.5
     male_orig = cv[0] + n0 * dt_r_offset
     male_dt = make_dovetail_prism("MaleDT", male_orig, n0, -t0, 0.0, Z_SEA, is_female=False)
@@ -275,53 +585,55 @@ def build_sea_border_segment(variant="A"):
     apply_bool(obj, fem_dt, "DIFFERENCE")
     delete_obj(fem_dt)
 
-    # 5. Exterior Barbarian Track Female Dovetail Dock on Type B (non-harbor straight outer edge along side 0)
+    # 7. Exterior Barbarian Track Female Dovetail Dock on Type B (non-harbor straight outer edge along side 0)
     if variant == "B":
-        dock_orig = 0.5 * (p_out0 + p_c0)
-        barb_fem = make_dovetail_prism("BarbDockFem", dock_orig, t0, -n0, -0.5, Z_SEA + 0.5, is_female=True)
+        barb_fem = make_dovetail_prism("BarbDockFem", dock_orig_b, t0, -n0, -0.5, Z_SEA + 0.5, is_female=True)
         apply_bool(obj, barb_fem, "DIFFERENCE")
         delete_obj(barb_fem)
-
-    # 6. Flowing Sinusoidal Wave Crests on outer rim (no straight rectangular bars!)
-    wave_objs = []
-    for side_idx, (pa, pb, nn, tt) in enumerate([(p_out0, p_c0, n0, t0), (p_out5, p_c1, n1, -t1)]):
-        for k in range(3):
-            frac = 0.22 + 0.28 * k
-            if variant == "B" and side_idx == 0 and abs(frac - 0.5) < 0.20:
-                continue
-            center = pa.lerp(pb, frac) - nn * 8.0
-            pts, hws, hs = [], [], []
-            for s in range(9):
-                u = (s / 8.0 - 0.5) * 20.0
-                v = 1.8 * math.sin(u * 0.35)
-                p = center + tt * u + nn * v
-                pts.append((p.x, p.y))
-                env = math.sin(math.pi * s / 8.0)
-                hws.append(0.5 + 1.3 * env)
-                hs.append(0.2 + 0.65 * env)
-            wave_objs.append(make_curved_ridge_obj(f"SeaWave_{side_idx}_{k}", pts, hws, hs, Z_SEA - 0.2))
-    join_objects(obj, wave_objs)
 
     return obj
 
 
 def build_sea_border_straight_1x():
     name = "Sea_Border_Straight_1x"
-    dy_v = -0.5 * R_PITCH
-    cv = [Vector((0.0, 0.0)), Vector((40.0, dy_v)), Vector((80.0, 0.0))]
-    coast_off = 0.30
+    r_sea = SEA_BORDER_PITCH / math.sqrt(3.0)
+    dy_v = -0.5 * r_sea
+    cv = [Vector((0.0, 0.0)), Vector((0.5 * SEA_BORDER_PITCH, dy_v)), Vector((SEA_BORDER_PITCH, 0.0))]
+    coast_off = SEA_COAST_OFFSET
 
     inner_pts = [
         Vector((0.0, coast_off / math.cos(math.radians(30)))),
-        Vector((40.0, dy_v + coast_off / math.cos(math.radians(30)))),
-        Vector((80.0, coast_off / math.cos(math.radians(30)))),
+        Vector((0.5 * SEA_BORDER_PITCH, dy_v + coast_off / math.cos(math.radians(30)))),
+        Vector((SEA_BORDER_PITCH, coast_off / math.cos(math.radians(30)))),
     ]
-    poly_2d = [(p.x, p.y) for p in inner_pts] + [(80.0, SEA_RIM_OUT), (0.0, SEA_RIM_OUT)]
+    poly_2d = [(p.x, p.y) for p in inner_pts] + [(SEA_BORDER_PITCH, SEA_RIM_OUT), (0.0, SEA_RIM_OUT)]
     mesh = make_prism_mesh(name, poly_2d, 0.0, Z_SEA, bevel_bottom=0.6, bevel_top=0.4)
     obj = link_obj(name, mesh)
 
+    # Continuous wavy ocean surface + 1 playful dolphin!
+    def wave_s(x, y):
+        p = Vector((x, y))
+        m = 1.0
+        for vp in cv:
+            t = max(0.0, min(1.0, ((p - vp).length - 11.4) / 4.2))
+            m *= t * t * (3.0 - 2.0 * t)
+        for edge_x in (x, SEA_BORDER_PITCH - x):
+            t = max(0.0, min(1.0, (edge_x - 2.5) / 5.0))
+            m *= t * t * (3.0 - 2.0 * t)
+        if m <= 0.01:
+            return 0.0
+        s1 = 0.5 + 0.5 * math.sin(0.24 * x + 0.19 * y)
+        return (1.25 * (s1 ** 1.35)) * m
+
+    wslab = make_wavy_ocean_slab("WaveSlab_S1x", poly_2d, wave_s, z_base=Z_SEA - 1.4, z_top_nom=Z_SEA - 0.08, step=2.2)
+    apply_bool(obj, wslab, "UNION")
+    delete_obj(wslab)
+
+    dol = make_dolphin_relief("Dolphin_S1x", 0.5 * SEA_BORDER_PITCH, 20.0, Z_SEA - 0.15, 8.0, scale=0.92)
+    join_objects(obj, [dol])
+
     for vi, vp in enumerate(cv):
-        pc = make_cylinder_obj(f"SPad_{vi}", vp.x, vp.y, Z_DECK, Z_SEA + 1.0, R_VPAD, R_VPAD + (Z_SEA + 1.0 - Z_DECK), segs=32)
+        pc = make_cylinder_obj(f"SPad_{vi}", vp.x, vp.y, Z_DECK, Z_SEA + 4.0, R_VPAD, R_VPAD + (Z_SEA + 4.0 - Z_DECK), segs=32)
         apply_bool(obj, pc, "DIFFERENCE")
         delete_obj(pc)
 
@@ -332,15 +644,13 @@ def build_sea_border_straight_1x():
         elen = (p1 - p0).length
         mid = 0.5 * (p0 + p1) + enorm * (0.5 * (ROAD_HALF_W + coast_off) - 0.5)
         ang = math.atan2(edir.y, edir.x)
-        rc = make_box_obj(f"SRoad_{ei}", mid.x, mid.y, Z_ROAD, Z_SEA + 1.0, elen - 2.0 * R_VPAD, ROAD_HALF_W + coast_off + 1.0, rot_z=ang)
+        rc = make_box_obj(f"SRoad_{ei}", mid.x, mid.y, Z_ROAD, Z_SEA + 4.0, elen - 2.0 * R_VPAD, ROAD_HALF_W + coast_off + 1.0, rot_z=ang)
         apply_bool(obj, rc, "DIFFERENCE")
         delete_obj(rc)
 
-    # CW back end at X=80 is MALE protruding +X; CCW front end at X=0 is FEMALE cut +X
-    # (Exact match to Sea_Border_A/B winding with ocean on right when walking CCW!)
     n_y = Vector((0.0, 1.0))
     t_x = Vector((1.0, 0.0))
-    male_dt = make_dovetail_prism("SMaleDT", Vector((80.0, 25.5)), n_y, t_x, 0.0, Z_SEA, is_female=False)
+    male_dt = make_dovetail_prism("SMaleDT", Vector((SEA_BORDER_PITCH, 25.5)), n_y, t_x, 0.0, Z_SEA, is_female=False)
     apply_bool(obj, male_dt, "UNION")
     delete_obj(male_dt)
 
@@ -349,6 +659,42 @@ def build_sea_border_straight_1x():
     delete_obj(fem_dt)
 
     return obj
+
+
+def build_dovetail_tight_ladder():
+    """
+    Fast ~15 min Fit-First test coupon (same Z=8.5 mm height, bevels, and 10.0 mm depth as final Sea Border!):
+      - Female block with 3 sockets:
+          1 notch  = 0.00 mm CAD gap/side (~0.20 mm real plastic w/ xy_offset=-0.10) — TIGHT
+          2 notches = 0.12 mm CAD gap/side (~0.32 mm real plastic, DEFAULT)         — SNUG
+          3 notches = 0.24 mm CAD gap/side (~0.44 mm real plastic)                  — SLIDE
+      - 3 matching male plugs labeled with 1 / 2 / 3 notches on top face!
+    """
+    name = "Test_Dovetail_Tight_Ladder"
+    fem_bar = make_box_obj(name, 0.0, 0.0, 0.0, Z_SEA, 76.0, 24.0)
+    adds = []
+    # Sockets cut into +Y edge at X = -24, 0, +24
+    specs = [(-24.0, 0.00, 1), (0.0, 0.06, 2), (24.0, 0.12, 3)]
+    for sx, c_abs, n_notch in specs:
+        fc = make_dovetail_prism(f"LFem_{n_notch}", Vector((sx, 12.0)), Vector((1.0, 0.0)), Vector((0.0, -1.0)), -0.5, Z_SEA + 0.5, is_female=True, clear_override=c_abs)
+        apply_bool(fem_bar, fc, "DIFFERENCE")
+        delete_obj(fc)
+        # Visual count label on female bar
+        adds.append(make_text_extrusion_obj(f"LFemLbl_{n_notch}", str(n_notch), 5.0, Z_SEA - 0.2, Z_SEA + 0.6, cx=sx, cy=-6.0))
+    join_objects(fem_bar, adds)
+
+    plugs = []
+    for sx, c_abs, n_notch in specs:
+        p = make_box_obj(f"LPlug_{n_notch}", sx, 30.0, 0.0, Z_SEA, 16.0, 9.0)
+        mp = make_dovetail_prism(f"LMale_{n_notch}", Vector((sx, 25.5)), Vector((1.0, 0.0)), Vector((0.0, -1.0)), 0.0, Z_SEA, is_female=False, clear_override=c_abs)
+        apply_bool(p, mp, "UNION")
+        delete_obj(mp)
+        lbl = make_text_extrusion_obj(f"LMaleLbl_{n_notch}", str(n_notch), 5.0, Z_SEA - 0.2, Z_SEA + 0.6, cx=sx, cy=30.0)
+        apply_bool(p, lbl, "UNION")
+        delete_obj(lbl)
+        plugs.append(p)
+    join_objects(fem_bar, plugs)
+    return fem_bar
 
 
 def build_sea_border_dock_plug():
@@ -847,8 +1193,16 @@ def build_hex_gold_river():
 PIPS_MAP = {2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 8: 5, 9: 4, 10: 3, 11: 2, 12: 1}
 
 
-def build_number_token(num):
-    name = f"Token_Num_{num}"
+# Official 4-player Catan spiral A-R mapping (verified against playtest photo 3635.jpg)
+TOKEN_SPIRAL_AR = [
+    ("A", 5), ("B", 2), ("C", 6), ("D", 3), ("E", 8), ("F", 10),
+    ("G", 9), ("H", 12), ("I", 11), ("J", 4), ("K", 8), ("L", 10),
+    ("M", 9), ("N", 4), ("O", 5), ("P", 6), ("Q", 3), ("R", 11),
+]
+
+
+def build_number_token(num, letter=None):
+    name = f"Token_Num_{letter}_{num}" if letter else f"Token_Num_{num}"
     # 3.40 mm base + 0.60 mm raised relief (4.00 mm total) — matches Harbor_*.stl exact swap height!
     obj = make_cylinder_obj(name, 0.0, 0.0, 0.0, 3.4, 12.6, 13.0, segs=48)
 
@@ -857,17 +1211,32 @@ def build_number_token(num):
     apply_bool(rim, rim_in, "DIFFERENCE")
     delete_obj(rim_in)
 
-    txt_size = 11.5 if num < 10 else 10.2
-    txt = make_text_extrusion_obj(f"NumTxt_{num}", str(num), txt_size, 3.2, 4.0, cx=0.0, cy=1.6)
+    add_objs = [rim]
+    if letter:
+        # Raised top setup letter (A-R) for M600 white->black/red orientation during setup!
+        # Bold 4.1 mm letter at Y = +6.9 mm, numeral shifted cleanly to Y = +0.5 mm, pips at Y = -6.0 mm.
+        add_objs.append(make_text_extrusion_obj(f"LetTxt_{letter}", letter, 4.1, 3.2, 4.0, cx=0.0, cy=6.9))
+        txt_size = 9.6 if num < 10 else 8.4
+        txt_cy = 0.5
+        pip_cy = -6.0
+        pip_spacing = 2.7
+        pip_r = 0.95
+    else:
+        txt_size = 11.5 if num < 10 else 10.2
+        txt_cy = 1.6
+        pip_cy = -6.2
+        pip_spacing = 3.0
+        pip_r = 1.05
+
+    txt = make_text_extrusion_obj(f"NumTxt_{num}", str(num), txt_size, 3.2, 4.0, cx=0.0, cy=txt_cy)
+    add_objs.append(txt)
 
     n_pips = PIPS_MAP[num]
-    pip_objs = []
-    pip_spacing = 3.0
     x0 = -0.5 * (n_pips - 1) * pip_spacing
     for i in range(n_pips):
-        pip_objs.append(make_cylinder_obj(f"Pip_{i}", x0 + i * pip_spacing, -6.2, 3.2, 4.0, 1.05, 0.95, segs=16))
+        add_objs.append(make_cylinder_obj(f"Pip_{i}", x0 + i * pip_spacing, pip_cy, 3.2, 4.0, pip_r, pip_r - 0.08, segs=16))
 
-    join_objects(obj, [rim, txt] + pip_objs)
+    join_objects(obj, add_objs)
     return obj
 
 
@@ -1023,6 +1392,10 @@ def main():
     all_stats.append(export_stl(plug, "Sea_Border_Dock_Plug.stl", center_xy=True))
     delete_obj(plug)
 
+    dt_lad = build_dovetail_tight_ladder()
+    all_stats.append(export_stl(dt_lad, "Test_Dovetail_Tight_Ladder.stl", center_xy=True))
+    delete_obj(dt_lad)
+
     barb = build_barbarian_track()
     all_stats.append(export_stl(barb, "CK_Barbarian_Track.stl", center_xy=True))
     delete_obj(barb)
@@ -1041,8 +1414,8 @@ def main():
         all_stats.append(export_stl(hx, f"{hx.name}.stl", center_xy=True))
         delete_obj(hx)
 
-    for num in (2, 3, 4, 5, 6, 8, 9, 10, 11, 12):
-        tok = build_number_token(num)
+    for letter, num in TOKEN_SPIRAL_AR:
+        tok = build_number_token(num, letter=letter)
         all_stats.append(export_stl(tok, f"{tok.name}.stl", center_xy=True))
         delete_obj(tok)
 

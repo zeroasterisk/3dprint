@@ -1,10 +1,10 @@
 [
   {
     "file": "Tray_Numbers_And_Harbors_27x.stl",
-    "tris": 33984,
-    "size_kb": 1659.5,
+    "tris": 35032,
+    "size_kb": 1710.6,
     "dims": [
-      218.0,
+      250.0,
       113.4,
       4.0
     ],
@@ -15,12 +15,12 @@
     "filament": "White PLA \u2192 Black PLA @ L21 (~40.5g \u00b7 4h 58m)",
     "layer_height": "0.16mm",
     "m600": "3.40mm (L21 @pause)",
-    "desc": "All 18 Number Tokens (with 1-5 probability pips) + all 9 Harbor Emblems unified to 3.40mm base / 4.00mm total for one single White->Black filament swap."
+    "desc": "All 18 lettered A-R Number Tokens + 9 Harbor Emblems unified to 3.40mm base / 4.00mm total for one White->Black swap."
   },
   {
     "file": "Tray_Forest_4x.stl",
-    "tris": 13896,
-    "size_kb": 678.6,
+    "tris": 7488,
+    "size_kb": 365.7,
     "dims": [
       167.0,
       191.6,
@@ -55,12 +55,12 @@
   },
   {
     "file": "Tray_Catan_Player_Set_33x.stl",
-    "tris": 11216,
-    "size_kb": 547.7,
+    "tris": 11740,
+    "size_kb": 573.3,
     "dims": [
-      218.0,
+      246.6,
       60.2,
-      29.4
+      20.5
     ],
     "title": "Tray: Full Catan Player Set (33 pcs \u2014 Any Color)",
     "category": "Print Trays",
@@ -69,7 +69,7 @@
     "filament": "Any Player Color PLA (~34.7g \u00b7 4h 24m)",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "Complete single-color Catan player tray: 15x Road, 5x Settlement, 4x City, 3x City Wall, 6x v3 Spear-Knights (2x Lv1/2/3). Brimless, --bottom-layers 12."
+    "desc": "Complete single-color Catan player tray with v4 City-sized Spear-Knights (15 Roads, 5 Settl., 4 Cities, 3 Walls, 6 Knights)."
   },
   {
     "file": "Tray_Harbors_9x.stl",
@@ -109,11 +109,11 @@
   },
   {
     "file": "CK_Barbarian_Track.stl",
-    "tris": 6006,
-    "size_kb": 293.3,
+    "tris": 5526,
+    "size_kb": 269.9,
     "dims": [
       188.0,
-      55.9,
+      56.0,
       9.3
     ],
     "title": "8-Space Barbarian Track",
@@ -123,7 +123,7 @@
     "filament": "Ocean Blue",
     "layer_height": "0.20mm",
     "m600": null,
-    "desc": "Official 7-move (8-space) clip-on sea track with START, chevrons & RAID! crossed-axes bay."
+    "desc": "8-space Barbarian raid track with v4 tight matched-depth dovetail."
   },
   {
     "file": "CK_City_Wall.stl",
@@ -145,8 +145,8 @@
   },
   {
     "file": "CK_Defender_VP.stl",
-    "tris": 964,
-    "size_kb": 47.2,
+    "tris": 796,
+    "size_kb": 38.9,
     "dims": [
       24.0,
       24.0,
@@ -181,12 +181,12 @@
   },
   {
     "file": "CK_Knight_Active_Spear.stl",
-    "tris": 218,
-    "size_kb": 10.7,
+    "tris": 210,
+    "size_kb": 10.3,
     "dims": [
-      14.1,
-      41.5,
-      4.0
+      9.5,
+      21.8,
+      2.8
     ],
     "title": "Active Knight Spear (Universal)",
     "category": "Knights & Spears",
@@ -195,16 +195,16 @@
     "filament": "Silk Gold (Universal)",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "41.5 mm chunky flat-printed Silk Gold war-spear with proven 2.8\u00b0 collarless taper (zero wobble, prints brimless!), diamond lance head & swallowtail pinch pennant."
+    "desc": "v4 half-size (21.8mm) flat-printed Silk Gold war-spear with swallowtail pennant & continuous ~3\u00b0 taper."
   },
   {
     "file": "CK_Knight_Lv1_Spear.stl",
-    "tris": 936,
-    "size_kb": 45.8,
+    "tris": 980,
+    "size_kb": 47.9,
     "dims": [
-      18.0,
-      18.0,
-      21.9
+      14.2,
+      14.2,
+      18.4
     ],
     "title": "Spear-Knight Lv1 (Basic)",
     "category": "Knights & Spears",
@@ -213,16 +213,16 @@
     "filament": "4 Player Colors",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "21.9 mm Lv1 Knight offset on a counterbalanced \u00d818 mm beveled plinth (32.2\u00b0 real-mass armed tip stability, zero brim, 0.0 mm\u00b2 overhangs) with 14.5\u00b0 diagonal through-body 2.8\u00b0 tapered socket & shield (I)."
+    "desc": "v4 City-sized Lv1 Knight (\u00d814.2mm plinth, 1-point conical helm, I shield, cross-body ~3\u00b0 tapered bore)."
   },
   {
     "file": "CK_Knight_Lv2_Spear.stl",
-    "tris": 1030,
-    "size_kb": 50.4,
+    "tris": 1250,
+    "size_kb": 61.1,
     "dims": [
-      18.0,
-      18.0,
-      25.8
+      14.2,
+      14.2,
+      19.7
     ],
     "title": "Spear-Knight Lv2 (Strong)",
     "category": "Knights & Spears",
@@ -231,16 +231,16 @@
     "filament": "4 Player Colors",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "25.8 mm Lv2 Knight on counterbalanced \u00d818 mm beveled plinth (31.3\u00b0 real-mass armed tip stability, zero brim, 0.0 mm\u00b2 overhangs) with mohawk crest, unified left pauldron, 14.5\u00b0 diagonal through-body socket & shield (II)."
+    "desc": "v4 City-sized Lv2 Knight (\u00d814.2mm plinth, 2 big Viking horns, II shield, cross-body ~3\u00b0 tapered bore)."
   },
   {
     "file": "CK_Knight_Lv3_Spear.stl",
-    "tris": 1268,
-    "size_kb": 62.0,
+    "tris": 1266,
+    "size_kb": 61.9,
     "dims": [
-      18.0,
-      18.0,
-      29.4
+      14.2,
+      14.2,
+      20.5
     ],
     "title": "Spear-Knight Lv3 (Mighty)",
     "category": "Knights & Spears",
@@ -249,16 +249,16 @@
     "filament": "4 Player Colors",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "29.4 mm Lv3 Royal Knight on counterbalanced \u00d818 mm beveled plinth (30.6\u00b0 real-mass armed tip stability, zero brim, 0.0 mm\u00b2 overhangs) with rooted 3-point crown, plume, cape, 14.5\u00b0 diagonal through-body socket & greatshield (III)."
+    "desc": "v4 City-sized Lv3 Knight (\u00d814.2mm plinth, 3-point royal great-helm, III shield, cross-body ~3\u00b0 tapered bore)."
   },
   {
     "file": "CK_Spear_Armory_Stand.stl",
     "tris": 920,
     "size_kb": 45.0,
     "dims": [
-      109.6,
-      41.6,
-      15.5
+      79.6,
+      31.6,
+      11.2
     ],
     "title": "Spear Armory Stand (12-Slot)",
     "category": "Knights & Spears",
@@ -267,16 +267,16 @@
     "filament": "Charcoal / Black",
     "layer_height": "0.20mm",
     "m600": null,
-    "desc": "Anti-loss medieval weapons rack holding 12\u00d7 Active Spears upright in matching 2.8\u00b0 tapered funnel sockets (16 mm pitch) for zero wobble & instant box count."
+    "desc": "Compact 12-slot upright weapons rack sized for v4 21.8mm half-size spears."
   },
   {
     "file": "CK_Merchant.stl",
-    "tris": 614,
-    "size_kb": 30.1,
+    "tris": 1070,
+    "size_kb": 52.3,
     "dims": [
       13.0,
       13.0,
-      22.0
+      20.1
     ],
     "title": "Merchant",
     "category": "Shared Figures",
@@ -285,7 +285,7 @@
     "filament": "Purple",
     "layer_height": "0.16mm",
     "m600": null,
-    "desc": "Hooded merchant pawn with flared coin-pouch satchel (flat base for coplanar tokens)."
+    "desc": "Watertight compact traveling Merchant (wide-brim cap, belted robe, coin pouch & travel pack)."
   },
   {
     "file": "CK_Metropolis_Politics.stl",
@@ -361,8 +361,8 @@
   },
   {
     "file": "Harbor_3to1.stl",
-    "tris": 920,
-    "size_kb": 45.0,
+    "tris": 856,
+    "size_kb": 41.9,
     "dims": [
       25.4,
       17.4,
@@ -379,8 +379,8 @@
   },
   {
     "file": "Harbor_Brick.stl",
-    "tris": 2108,
-    "size_kb": 103.0,
+    "tris": 1664,
+    "size_kb": 81.3,
     "dims": [
       25.4,
       17.4,
@@ -397,8 +397,8 @@
   },
   {
     "file": "Harbor_Ore.stl",
-    "tris": 1520,
-    "size_kb": 74.3,
+    "tris": 1220,
+    "size_kb": 59.7,
     "dims": [
       25.4,
       17.4,
@@ -415,8 +415,8 @@
   },
   {
     "file": "Harbor_Wheat.stl",
-    "tris": 840,
-    "size_kb": 41.1,
+    "tris": 688,
+    "size_kb": 33.7,
     "dims": [
       25.4,
       17.4,
@@ -433,8 +433,8 @@
   },
   {
     "file": "Harbor_Wood.stl",
-    "tris": 1940,
-    "size_kb": 94.8,
+    "tris": 1592,
+    "size_kb": 77.8,
     "dims": [
       25.4,
       17.4,
@@ -451,8 +451,8 @@
   },
   {
     "file": "Harbor_Wool.stl",
-    "tris": 1556,
-    "size_kb": 76.1,
+    "tris": 1304,
+    "size_kb": 63.8,
     "dims": [
       25.4,
       17.4,
@@ -617,8 +617,8 @@
   },
   {
     "file": "Hex_Forest.stl",
-    "tris": 3474,
-    "size_kb": 169.7,
+    "tris": 1872,
+    "size_kb": 91.5,
     "dims": [
       79.5,
       91.8,
@@ -797,12 +797,12 @@
   },
   {
     "file": "Sea_Border_A.stl",
-    "tris": 1202,
-    "size_kb": 58.8,
+    "tris": 7502,
+    "size_kb": 366.4,
     "dims": [
-      89.9,
-      228.5,
-      9.1
+      89.8,
+      227.8,
+      13.9
     ],
     "title": "Sea Border A (2-Harbor)",
     "category": "Sea Frame & Track",
@@ -811,16 +811,16 @@
     "filament": "Ocean Blue",
     "layer_height": "0.20mm",
     "m600": null,
-    "desc": "Serrated 5-edge coastal frame with 2 recessed harbor bays & convex-peak dovetails."
+    "desc": "v4 tight wavy 5-edge coastal frame (0.12mm CAD dovetail, 79.62mm pitch) with 2 harbor bays, 1 whale & 2 dolphins."
   },
   {
     "file": "Sea_Border_B.stl",
-    "tris": 1092,
-    "size_kb": 53.4,
+    "tris": 7904,
+    "size_kb": 386.0,
     "dims": [
-      89.9,
-      228.5,
-      9.1
+      89.8,
+      227.8,
+      14.0
     ],
     "title": "Sea Border B (1-Harbor + Dock)",
     "category": "Sea Frame & Track",
@@ -829,7 +829,7 @@
     "filament": "Ocean Blue",
     "layer_height": "0.20mm",
     "m600": null,
-    "desc": "Serrated 5-edge coastal frame with 1 harbor bay & exterior Barbarian Track dock."
+    "desc": "v4 tight wavy 5-edge coastal frame (0.12mm CAD dovetail, 79.62mm pitch) with 1 harbor bay, Barbarian Track dock, 1 whale & 2 dolphins."
   },
   {
     "file": "Sea_Border_Dock_Plug.stl",
@@ -837,7 +837,7 @@
     "size_kb": 2.1,
     "dims": [
       16.0,
-      11.9,
+      12.0,
       8.5
     ],
     "title": "Sea Border Dock Plug",
@@ -847,16 +847,16 @@
     "filament": "Ocean Blue",
     "layer_height": "0.20mm",
     "m600": null,
-    "desc": "Flush dovetail cap for closing the 2 unused exterior Barbarian Track docks."
+    "desc": "v4 tight flush dovetail cap for unused Type B Barbarian Track docks."
   },
   {
     "file": "Sea_Border_Straight_1x.stl",
-    "tris": 298,
-    "size_kb": 14.6,
+    "tris": 2966,
+    "size_kb": 144.9,
     "dims": [
-      89.9,
-      60.7,
-      8.5
+      89.6,
+      60.8,
+      14.0
     ],
     "title": "Seafarers Straight Border (1x)",
     "category": "Seafarers & Bonus",
@@ -865,7 +865,7 @@
     "filament": "Ocean Blue",
     "layer_height": "0.20mm",
     "m600": null,
-    "desc": "80 mm pitch straight sea extension with matching convex-peak perpendicular dovetails."
+    "desc": "v4 tight wavy straight sea extension with matching dovetails & 1 dolphin."
   },
   {
     "file": "Test_RollingMagnet_12x5x3_Base.stl",
@@ -904,183 +904,363 @@
     "desc": "Snap-in bottom retention ring with 6 gentle press-fit friction nubs."
   },
   {
-    "file": "Token_Num_10.stl",
-    "tris": 1336,
-    "size_kb": 65.3,
+    "file": "Token_Num_A_5.stl",
+    "tris": 1284,
+    "size_kb": 62.8,
     "dims": [
       26.0,
       26.0,
       4.0
     ],
-    "title": "Number Token 10",
-    "category": "Board Tokens",
-    "qty": 2,
-    "color": "#e8e0cc",
-    "filament": "Cream + Black",
-    "layer_height": "0.16mm",
-    "m600": "3.40mm (L21)",
-    "desc": "\u00d826 mm coplanar-rim number token (10) with probability pips \u2014 Robber/Merchant stand 100% flat."
-  },
-  {
-    "file": "Token_Num_11.stl",
-    "tris": 884,
-    "size_kb": 43.2,
-    "dims": [
-      26.0,
-      26.0,
-      4.0
-    ],
-    "title": "Number Token 11",
-    "category": "Board Tokens",
-    "qty": 2,
-    "color": "#e8e0cc",
-    "filament": "Cream + Black",
-    "layer_height": "0.16mm",
-    "m600": "3.40mm (L21)",
-    "desc": "\u00d826 mm coplanar-rim number token (11) with probability pips \u2014 Robber/Merchant stand 100% flat."
-  },
-  {
-    "file": "Token_Num_12.stl",
-    "tris": 1152,
-    "size_kb": 56.3,
-    "dims": [
-      26.0,
-      26.0,
-      4.0
-    ],
-    "title": "Number Token 12",
+    "title": "Number Token A (5)",
     "category": "Board Tokens",
     "qty": 1,
     "color": "#e8e0cc",
-    "filament": "Cream + Black",
+    "filament": "Cream + Black (M600)",
     "layer_height": "0.16mm",
     "m600": "3.40mm (L21)",
-    "desc": "\u00d826 mm coplanar-rim number token (12) with probability pips \u2014 Robber/Merchant stand 100% flat."
+    "desc": "Lettered setup token A = 5 with raised top orientation letter, coplanar rim & probability pips."
   },
   {
-    "file": "Token_Num_2.stl",
-    "tris": 1060,
-    "size_kb": 51.8,
+    "file": "Token_Num_B_2.stl",
+    "tris": 1372,
+    "size_kb": 67.1,
     "dims": [
       26.0,
       26.0,
       4.0
     ],
-    "title": "Number Token 2",
+    "title": "Number Token B (2)",
     "category": "Board Tokens",
     "qty": 1,
     "color": "#e8e0cc",
-    "filament": "Cream + Black",
+    "filament": "Cream + Black (M600)",
     "layer_height": "0.16mm",
     "m600": "3.40mm (L21)",
-    "desc": "\u00d826 mm coplanar-rim number token (2) with probability pips \u2014 Robber/Merchant stand 100% flat."
+    "desc": "Lettered setup token B = 2 with raised top orientation letter, coplanar rim & probability pips."
   },
   {
-    "file": "Token_Num_3.stl",
-    "tris": 1312,
-    "size_kb": 64.1,
+    "file": "Token_Num_C_6.stl",
+    "tris": 1880,
+    "size_kb": 91.9,
     "dims": [
       26.0,
       26.0,
       4.0
     ],
-    "title": "Number Token 3",
+    "title": "Number Token C (6)",
     "category": "Board Tokens",
-    "qty": 2,
+    "qty": 1,
     "color": "#e8e0cc",
-    "filament": "Cream + Black",
+    "filament": "Cream + Red (M600)",
     "layer_height": "0.16mm",
     "m600": "3.40mm (L21)",
-    "desc": "\u00d826 mm coplanar-rim number token (3) with probability pips \u2014 Robber/Merchant stand 100% flat."
+    "desc": "Lettered setup token C = 6 with raised top orientation letter, coplanar rim & probability pips."
   },
   {
-    "file": "Token_Num_4.stl",
-    "tris": 824,
-    "size_kb": 40.3,
+    "file": "Token_Num_D_3.stl",
+    "tris": 1612,
+    "size_kb": 78.8,
     "dims": [
       26.0,
       26.0,
       4.0
     ],
-    "title": "Number Token 4",
+    "title": "Number Token D (3)",
     "category": "Board Tokens",
-    "qty": 2,
+    "qty": 1,
     "color": "#e8e0cc",
-    "filament": "Cream + Black",
+    "filament": "Cream + Black (M600)",
     "layer_height": "0.16mm",
     "m600": "3.40mm (L21)",
-    "desc": "\u00d826 mm coplanar-rim number token (4) with probability pips \u2014 Robber/Merchant stand 100% flat."
+    "desc": "Lettered setup token D = 3 with raised top orientation letter, coplanar rim & probability pips."
   },
   {
-    "file": "Token_Num_5.stl",
-    "tris": 1204,
-    "size_kb": 58.9,
+    "file": "Token_Num_E_8.stl",
+    "tris": 1712,
+    "size_kb": 83.7,
     "dims": [
       26.0,
       26.0,
       4.0
     ],
-    "title": "Number Token 5",
+    "title": "Number Token E (8)",
     "category": "Board Tokens",
-    "qty": 2,
+    "qty": 1,
     "color": "#e8e0cc",
-    "filament": "Cream + Black",
+    "filament": "Cream + Red (M600)",
     "layer_height": "0.16mm",
     "m600": "3.40mm (L21)",
-    "desc": "\u00d826 mm coplanar-rim number token (5) with probability pips \u2014 Robber/Merchant stand 100% flat."
+    "desc": "Lettered setup token E = 8 with raised top orientation letter, coplanar rim & probability pips."
   },
   {
-    "file": "Token_Num_6.stl",
-    "tris": 1456,
-    "size_kb": 71.2,
+    "file": "Token_Num_F_10.stl",
+    "tris": 1240,
+    "size_kb": 60.6,
     "dims": [
       26.0,
       26.0,
       4.0
     ],
-    "title": "Number Token 6",
+    "title": "Number Token F (10)",
     "category": "Board Tokens",
-    "qty": 2,
-    "color": "#c82620",
-    "filament": "Cream + Red",
-    "layer_height": "0.16mm",
-    "m600": "3.40mm (L21)",
-    "desc": "\u00d826 mm coplanar-rim number token (6) with probability pips \u2014 Robber/Merchant stand 100% flat."
-  },
-  {
-    "file": "Token_Num_8.stl",
-    "tris": 1660,
-    "size_kb": 81.1,
-    "dims": [
-      26.0,
-      26.0,
-      4.0
-    ],
-    "title": "Number Token 8",
-    "category": "Board Tokens",
-    "qty": 2,
-    "color": "#c82620",
-    "filament": "Cream + Red",
-    "layer_height": "0.16mm",
-    "m600": "3.40mm (L21)",
-    "desc": "\u00d826 mm coplanar-rim number token (8) with probability pips \u2014 Robber/Merchant stand 100% flat."
-  },
-  {
-    "file": "Token_Num_9.stl",
-    "tris": 1388,
-    "size_kb": 67.9,
-    "dims": [
-      26.0,
-      26.0,
-      4.0
-    ],
-    "title": "Number Token 9",
-    "category": "Board Tokens",
-    "qty": 2,
+    "qty": 1,
     "color": "#e8e0cc",
-    "filament": "Cream + Black",
+    "filament": "Cream + Black (M600)",
     "layer_height": "0.16mm",
     "m600": "3.40mm (L21)",
-    "desc": "\u00d826 mm coplanar-rim number token (9) with probability pips \u2014 Robber/Merchant stand 100% flat."
+    "desc": "Lettered setup token F = 10 with raised top orientation letter, coplanar rim & probability pips."
+  },
+  {
+    "file": "Token_Num_G_9.stl",
+    "tris": 1828,
+    "size_kb": 89.3,
+    "dims": [
+      26.0,
+      26.0,
+      4.0
+    ],
+    "title": "Number Token G (9)",
+    "category": "Board Tokens",
+    "qty": 1,
+    "color": "#e8e0cc",
+    "filament": "Cream + Black (M600)",
+    "layer_height": "0.16mm",
+    "m600": "3.40mm (L21)",
+    "desc": "Lettered setup token G = 9 with raised top orientation letter, coplanar rim & probability pips."
+  },
+  {
+    "file": "Token_Num_H_12.stl",
+    "tris": 1044,
+    "size_kb": 51.1,
+    "dims": [
+      26.0,
+      26.0,
+      4.0
+    ],
+    "title": "Number Token H (12)",
+    "category": "Board Tokens",
+    "qty": 1,
+    "color": "#e8e0cc",
+    "filament": "Cream + Black (M600)",
+    "layer_height": "0.16mm",
+    "m600": "3.40mm (L21)",
+    "desc": "Lettered setup token H = 12 with raised top orientation letter, coplanar rim & probability pips."
+  },
+  {
+    "file": "Token_Num_I_11.stl",
+    "tris": 808,
+    "size_kb": 39.5,
+    "dims": [
+      26.0,
+      26.0,
+      4.0
+    ],
+    "title": "Number Token I (11)",
+    "category": "Board Tokens",
+    "qty": 1,
+    "color": "#e8e0cc",
+    "filament": "Cream + Black (M600)",
+    "layer_height": "0.16mm",
+    "m600": "3.40mm (L21)",
+    "desc": "Lettered setup token I = 11 with raised top orientation letter, coplanar rim & probability pips."
+  },
+  {
+    "file": "Token_Num_J_4.stl",
+    "tris": 948,
+    "size_kb": 46.4,
+    "dims": [
+      26.0,
+      26.0,
+      4.0
+    ],
+    "title": "Number Token J (4)",
+    "category": "Board Tokens",
+    "qty": 1,
+    "color": "#e8e0cc",
+    "filament": "Cream + Black (M600)",
+    "layer_height": "0.16mm",
+    "m600": "3.40mm (L21)",
+    "desc": "Lettered setup token J = 4 with raised top orientation letter, coplanar rim & probability pips."
+  },
+  {
+    "file": "Token_Num_K_8.stl",
+    "tris": 1708,
+    "size_kb": 83.5,
+    "dims": [
+      26.0,
+      26.0,
+      4.0
+    ],
+    "title": "Number Token K (8)",
+    "category": "Board Tokens",
+    "qty": 1,
+    "color": "#e8e0cc",
+    "filament": "Cream + Red (M600)",
+    "layer_height": "0.16mm",
+    "m600": "3.40mm (L21)",
+    "desc": "Lettered setup token K = 8 with raised top orientation letter, coplanar rim & probability pips."
+  },
+  {
+    "file": "Token_Num_L_10.stl",
+    "tris": 1220,
+    "size_kb": 59.7,
+    "dims": [
+      26.0,
+      26.0,
+      4.0
+    ],
+    "title": "Number Token L (10)",
+    "category": "Board Tokens",
+    "qty": 1,
+    "color": "#e8e0cc",
+    "filament": "Cream + Black (M600)",
+    "layer_height": "0.16mm",
+    "m600": "3.40mm (L21)",
+    "desc": "Lettered setup token L = 10 with raised top orientation letter, coplanar rim & probability pips."
+  },
+  {
+    "file": "Token_Num_M_9.stl",
+    "tris": 1460,
+    "size_kb": 71.4,
+    "dims": [
+      26.0,
+      26.0,
+      4.0
+    ],
+    "title": "Number Token M (9)",
+    "category": "Board Tokens",
+    "qty": 1,
+    "color": "#e8e0cc",
+    "filament": "Cream + Black (M600)",
+    "layer_height": "0.16mm",
+    "m600": "3.40mm (L21)",
+    "desc": "Lettered setup token M = 9 with raised top orientation letter, coplanar rim & probability pips."
+  },
+  {
+    "file": "Token_Num_N_4.stl",
+    "tris": 868,
+    "size_kb": 42.5,
+    "dims": [
+      26.0,
+      26.0,
+      4.0
+    ],
+    "title": "Number Token N (4)",
+    "category": "Board Tokens",
+    "qty": 1,
+    "color": "#e8e0cc",
+    "filament": "Cream + Black (M600)",
+    "layer_height": "0.16mm",
+    "m600": "3.40mm (L21)",
+    "desc": "Lettered setup token N = 4 with raised top orientation letter, coplanar rim & probability pips."
+  },
+  {
+    "file": "Token_Num_O_5.stl",
+    "tris": 1624,
+    "size_kb": 79.4,
+    "dims": [
+      26.0,
+      26.0,
+      4.0
+    ],
+    "title": "Number Token O (5)",
+    "category": "Board Tokens",
+    "qty": 1,
+    "color": "#e8e0cc",
+    "filament": "Cream + Black (M600)",
+    "layer_height": "0.16mm",
+    "m600": "3.40mm (L21)",
+    "desc": "Lettered setup token O = 5 with raised top orientation letter, coplanar rim & probability pips."
+  },
+  {
+    "file": "Token_Num_P_6.stl",
+    "tris": 1708,
+    "size_kb": 83.5,
+    "dims": [
+      26.0,
+      26.0,
+      4.0
+    ],
+    "title": "Number Token P (6)",
+    "category": "Board Tokens",
+    "qty": 1,
+    "color": "#e8e0cc",
+    "filament": "Cream + Red (M600)",
+    "layer_height": "0.16mm",
+    "m600": "3.40mm (L21)",
+    "desc": "Lettered setup token P = 6 with raised top orientation letter, coplanar rim & probability pips."
+  },
+  {
+    "file": "Token_Num_Q_3.stl",
+    "tris": 1700,
+    "size_kb": 83.1,
+    "dims": [
+      26.0,
+      26.0,
+      4.0
+    ],
+    "title": "Number Token Q (3)",
+    "category": "Board Tokens",
+    "qty": 1,
+    "color": "#e8e0cc",
+    "filament": "Cream + Black (M600)",
+    "layer_height": "0.16mm",
+    "m600": "3.40mm (L21)",
+    "desc": "Lettered setup token Q = 3 with raised top orientation letter, coplanar rim & probability pips."
+  },
+  {
+    "file": "Token_Num_R_11.stl",
+    "tris": 1124,
+    "size_kb": 55.0,
+    "dims": [
+      26.0,
+      26.0,
+      4.0
+    ],
+    "title": "Number Token R (11)",
+    "category": "Board Tokens",
+    "qty": 1,
+    "color": "#e8e0cc",
+    "filament": "Cream + Black (M600)",
+    "layer_height": "0.16mm",
+    "m600": "3.40mm (L21)",
+    "desc": "Lettered setup token R = 11 with raised top orientation letter, coplanar rim & probability pips."
+  },
+  {
+    "file": "Test_Dovetail_Tight_Ladder.stl",
+    "tris": 2098,
+    "size_kb": 102.5,
+    "dims": [
+      76.0,
+      46.5,
+      9.1
+    ],
+    "title": "Fit-First: 3-Step Tight Dovetail Ladder",
+    "category": "Fit-First Tests",
+    "qty": 1,
+    "color": "#2b6cb0",
+    "filament": "Matte Blue PLA (~20-30m)",
+    "layer_height": "0.20mm",
+    "m600": null,
+    "desc": "15-min Matte Blue coupon: 1=0.00mm, 2=0.12mm (default), 3=0.24mm CAD/side gap (add ~0.20mm for xy_offset=-0.10)."
+  },
+  {
+    "file": "Test_V4_FitFirst_Plate.stl",
+    "tris": 3558,
+    "size_kb": 173.8,
+    "dims": [
+      115.7,
+      46.5,
+      19.7
+    ],
+    "title": "Fit-First: v4 Combined Test Plate (Dovetail + Lv2 Knight + Half Spear)",
+    "category": "Fit-First Tests",
+    "qty": 1,
+    "color": "#2b6cb0",
+    "filament": "Matte Blue PLA (~20-30m)",
+    "layer_height": "0.20mm",
+    "m600": null,
+    "desc": "Fast combined test plate: 3-step tight dovetail ladder + 1x City-sized Lv2 Knight + 1x 21.8mm half-size Spear."
   }
 ]

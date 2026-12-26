@@ -1,4 +1,12 @@
-# Catan: Cities & Knights — 3D Printable Master Design Specification (v3.0)
+# Catan: Cities & Knights — 3D Printable Master Design Specification (v3.0 + v4.0 Draft)
+
+> [!IMPORTANT]
+> **v4.0 Playtest-Feedback Draft (Branch `feat/catan-v4-playtest-feedback`, Refs #1 — NOT YET MERGED):**
+> This branch updates four subsystems based on playtest feedback; verify physically with `Test_V4_FitFirst_Plate.stl` and measure **5 tight-packed printed hexes** before committing to the full 6-segment wavy Sea Border print.
+> - **Sea Border (all new matched system):** Tightened dovetails (`DOVETAIL_CLEAR_FEM = 0.06`, `DOVETAIL_CLEAR_MALE = -0.06`, `0.12 mm` CAD/side), tightened inner coastline (`SEA_BORDER_PITCH = 79.62`, `SEA_COAST_OFFSET = 0.12`, pocket `398.34 mm`), smooth boolean-`INTERSECT` clipped wavy ocean top, support-free whale & dolphin reliefs.
+> - **City-Sized Spear-Knights & Half-Size Spears:** Scaled plinth to `Ø14.2 mm` (`BASE_R = 7.1`, `KNIGHT_X = -1.15`), distinct full helmets (`Lv1` 1-point conical, `Lv2` 2 big curved horns, `Lv3` 3 crown points), unified `14.5°` diagonal through-body bore, `21.8 mm` flat spear (`SEAT_DEPTH = 8.4`, `TAPER_CLEAR = 0.10`), and compact `79.6 × 31.6 × 11.2 mm` 2×6 armory stand.
+> - **Merchant (`CK_Merchant.stl`):** Watertight redesign (`13.0 × 13.0 × 20.1 mm`, `non_manifold=0`, `0.00 mm²` overhangs) with wide-brim hat + tilted beret, belted robe, bulging coin pouch, and travel pack.
+> - **Lettered Number Discs (`Token_Num_A_5.stl` .. `Token_Num_R_11.stl`):** Expanded from 10 unlettered discs to 18 unique `Ø26.0 × 4.0 mm` discs (`3.40 mm` base + `0.60 mm` raised top relief, `M600` at `Z = 3.40 mm` / Layer 21) matching the official `A`–`R` spiral with bold `4.1 mm` orientation letters.
 
 ## 1. Design Goals & Hardware Constraints
 - **Target Game:** Settlers of Catan + **Cities & Knights** expansion (**4-player P0**), with modular future expansion support for **Seafarers**. Retail Catan/C&K **cards** (Resources, Commodities, Progress Cards) and **dice** (2 numbered + 1 Event Die) are reused.

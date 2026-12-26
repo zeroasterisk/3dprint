@@ -10,7 +10,7 @@ import bpy
 import bmesh
 from mathutils import Vector, Matrix
 
-WORKSPACE = "/Users/alanblount/Workspaces/3dprint/catan"
+WORKSPACE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STL_DIR = os.path.join(WORKSPACE, "stl")
 BLEND_DIR = os.path.join(WORKSPACE, "blender")
 RENDER_DIR = os.path.join(WORKSPACE, "renders")
@@ -259,7 +259,12 @@ def join_objects(target_obj, other_objs, solver="MANIFOLD"):
         delete_obj(ob)
 
 
-_BOLD_FONT_PATH = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
+_FONT_CANDIDATES = (
+    "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+)
+_BOLD_FONT_PATH = next((p for p in _FONT_CANDIDATES if os.path.exists(p)), "")
 
 
 def make_text_extrusion_obj(name, text_str, size, z0, z1, cx=0.0, cy=0.0, rot_z=0.0, extrude_bold=0.0):
@@ -342,6 +347,17 @@ def export_stl(obj, filename, center_xy=True, rotate_z_deg=0.0):
         v.co.x -= cx
         v.co.y -= cy
         v.co.z -= zmin
+    copy_mesh.update()
+
+    # Weld float-precision near-duplicates & dissolve degenerate slivers before STL export
+    bm_exp = bmesh.new()
+    bm_exp.from_mesh(copy_mesh)
+    bmesh.ops.remove_doubles(bm_exp, verts=bm_exp.verts, dist=0.001)
+    bmesh.ops.dissolve_degenerate(bm_exp, dist=0.001, edges=bm_exp.edges)
+    bmesh.ops.triangulate(bm_exp, faces=bm_exp.faces, quad_method="BEAUTY", ngon_method="BEAUTY")
+    bmesh.ops.recalc_face_normals(bm_exp, faces=bm_exp.faces)
+    bm_exp.to_mesh(copy_mesh)
+    bm_exp.free()
     copy_mesh.update()
 
     tmp_obj = link_obj("ExportTmp", copy_mesh)
