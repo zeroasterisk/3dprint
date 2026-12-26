@@ -11,6 +11,7 @@
 - **Loaded Spool:** **Tan / Sand PLA** (`210 °C`, bed `65 °C → 60 °C`, `100%` flow, `90%` fan, `xy_offset = -0.10 mm`).
 - **Active Print (Dec 11, 2026 ~18:55 EST):** `ASX2_Tan_2x_WT_Towers_v2_2wall.gcode` (`5h 03m`, `~47.1 g`, `0.20 mm` layers, `2` walls + `15%` gyroid infill core, `--brim 0`) — **`2×` Wandering Towers v2 Test Pair (`1×` Raven Tower v2 + `1×` Plain Tower v2)** to physically verify stacking & strength! ETA **~11:58 PM EST**.
 - **Next Action:** After the `2×` test pair finishes & passes stacking test, print the remaining **`7×` Tan Towers v2** (`4×` Raven + `3×` Plain, `~17.5 h`, `~165 g`) in Tan PLA, then swap to **White / Ivory PLA** (Pasta Bowl + `2×` Ketchup Bottle Caps + Catan White Set).
+- **Pending Catan v4 Fit-First Gate (branch `feat/catan-v4-playtest-feedback`, Refs #1):** Before committing to the full 6-segment wavy Sea Border reprint, **measure 5 tight-packed printed hexes** across flats with calipers (to confirm against the `398.34 mm` inner pocket) and print **`catan/stl/Test_V4_FitFirst_Plate.stl`** (`Test_Dovetail_Tight_Ladder.stl` + `CK_Knight_Lv2_Spear.stl` + `CK_Knight_Active_Spear.stl`).
 
 ---
 
@@ -111,10 +112,10 @@
   - Pasta Playset Bowl (`~2.5 h`, `0.20 mm`).
   - Wandering Towers `24×` Wizards (`~3.5 h`, `0.16 mm`).
   - Catan **White Player Set** (`~4 h`, 33 pcs: `15×` Road, `5×` Settlement, `4×` City, `3×` City Wall, `6×` v3 Spear-Knights — `--preset tall --brim 0`!).
-  - `M600` Tokens & Harbors (`0.16 mm`):
-    - `14×` Black Number Tokens (Cream → Black, `Z = 2.20 mm` / L15).
-    - `4×` Red Number Tokens `6 & 8` (Cream → Red, `Z = 2.20 mm` / L15).
-    - `9×` Harbor Tokens (Cream → Ocean Blue, `Z = 3.40 mm` / L23).
+  - `M600` Tokens & Harbors (`0.16 mm`, confirm first relief-only layer at `Z = 3.40 mm` / `L22` since `0.24 + 20×0.16 = 3.44 mm`):
+    - `14×` Black Lettered Number Tokens `Token_Num_<L>_<N>.stl` (Cream → Black, `Z = 3.40 mm` / L22).
+    - `4×` Red Lettered Number Tokens `C_6, E_8, K_8, P_6` (Cream → Red, `Z = 3.40 mm` / L22).
+    - `9×` Harbor Tokens (Cream → Ocean Blue, `Z = 3.40 mm` / L22).
 - [x] **Bright Red — COMPLETE!**
   - [x] **Done (`4h 57m`, `~34.6 g`, `--preset tall --brim 0 --bottom-layers 12`):** Catan **Red Player Set** (`33` pcs: `15×` Road, `5×` Settlement, `4×` City, `3×` City Wall, `6×` v3 Spear-Knights).
   - [x] **Done (`15h 42m`, `~151.0 g`, `0.20 mm`, `--brim 4 --bottom-layers 10`, `68°` buildplate tree supports):** `2×` Red **Ketchup Bottles** (`Flasche_V2`) + Wandering Towers **Red Player Set** (`5×` Wizards v3 + `6×` Option 1 Clamshell Potion Full Halves).
